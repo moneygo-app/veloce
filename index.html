@@ -1,0 +1,2713 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <meta name="theme-color" content="#050505" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta http-equiv="X-Content-Type-Options" content="nosniff" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <title>Veloce — Monochrome Tasks, Surveys & Rewards</title>
+  <link rel="icon" type="image/png" href="./icon.png" />
+  <link rel="apple-touch-icon" href="./icon.png" />
+  <link rel="manifest" href="./manifest.json" />
+  <style>
+    :root {
+      --bg: #050505;
+      --surface: #111111;
+      --surface-2: #1c1c1c;
+      --border: rgba(255, 255, 255, 0.14);
+      --text: #ffffff;
+      --muted: #a3a3a3;
+      --accent: #ffffff;
+      --accent-2: #d4d4d4;
+      --ink-on-accent: #050505;
+      --gold: #f5f5f5;
+      --danger: #ff5252;
+      --info: #e5e5e5;
+      --radius: 18px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 480px;
+      min-height: 100vh;
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      padding-bottom: 86px;
+      border-left: 1px solid rgba(255, 255, 255, 0.05);
+      border-right: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(5, 5, 5, 0.92);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      padding: 13px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-logo {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: #ffffff;
+      color: #050505;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      line-height: 1.1;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .coin-pill {
+      background: #181818;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #ffffff;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .install-btn {
+      background: #ffffff;
+      color: #050505;
+      border: none;
+      border-radius: 999px;
+      padding: 6px 11px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .lang-select {
+      width: auto;
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .content {
+      padding: 16px;
+      flex: 1;
+    }
+
+    .mono-hero {
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      margin-bottom: 14px;
+      background: #0c0c0c;
+    }
+
+    .mono-hero-banner {
+      width: 100%;
+      height: 168px;
+      object-fit: cover;
+      filter: grayscale(100%) contrast(125%) brightness(72%);
+      display: block;
+    }
+
+    .mono-hero-overlay {
+      position: inset 0;
+      padding: 16px;
+      background: linear-gradient(180deg, rgba(5, 5, 5, 0.35) 0%, rgba(5, 5, 5, 0.92) 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      min-height: 168px;
+    }
+
+    .mono-kicker {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      color: #d4d4d4;
+      margin-bottom: 4px;
+    }
+
+    .mono-hero-quote {
+      font-size: 15px;
+      font-weight: 800;
+      line-height: 1.35;
+      color: #ffffff;
+      margin-bottom: 10px;
+    }
+
+    .mono-hero-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .user-box {
+      background: var(--surface);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    .user-box-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .cat-group {
+      background: #0d0d0d;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+    }
+
+    .cat-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .cat-group-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .cat-group-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .card-title {
+      font-size: 15px;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .muted {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 999px;
+      border: none;
+      font-weight: 800;
+      font-size: 14px;
+      cursor: pointer;
+      transition: transform 0.12s ease, opacity 0.15s ease, background 0.15s ease;
+    }
+
+    .btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .btn:active:not(:disabled) {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: #ffffff;
+      color: #050505;
+    }
+
+    .btn-secondary {
+      background: var(--surface-2);
+      color: #ffffff;
+      border: 1px solid var(--border);
+    }
+
+    .btn-danger-text {
+      background: var(--surface-2);
+      color: var(--danger);
+      border: 1px solid var(--border);
+    }
+
+    .btn-danger {
+      background: rgba(255, 82, 82, 0.14);
+      color: #ff9e9e;
+      border: 1px solid rgba(255, 82, 82, 0.35);
+    }
+
+    .btn-sm {
+      width: auto;
+      padding: 8px 14px;
+      font-size: 12px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+
+    .quick-payout-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .quick-payout-btn {
+      padding: 9px 8px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .quick-payout-btn.active {
+      border-color: #ffffff;
+      background: #ffffff;
+      color: #050505;
+    }
+
+    .captcha-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+
+    .captcha-code-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .captcha-challenge {
+      font-family: monospace;
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: 3px;
+      color: #ffffff;
+      background: #050505;
+      border: 1px dashed rgba(255, 255, 255, 0.45);
+      padding: 8px 14px;
+      border-radius: 10px;
+      user-select: none;
+    }
+
+    .input-group {
+      margin-bottom: 12px;
+    }
+
+    .input-group label {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+
+    .input, select, textarea {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 14px;
+      outline: none;
+    }
+
+    .input:focus, select:focus, textarea:focus {
+      border-color: #ffffff;
+    }
+
+    .terms-box {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 11px 12px;
+      border-radius: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      margin-bottom: 10px;
+    }
+
+    .terms-box input[type="checkbox"] {
+      width: 17px;
+      height: 17px;
+      margin-top: 2px;
+      accent-color: #ffffff;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .policy-btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .policy-open-btn {
+      width: 100%;
+      padding: 9px 10px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.06);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .terms-scroll {
+      max-height: 360px;
+      overflow-y: auto;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 12.5px;
+      line-height: 1.65;
+      color: #e5e5e5;
+      margin-bottom: 14px;
+    }
+
+    .terms-scroll h3 {
+      color: #ffffff;
+      font-size: 14px;
+      margin: 0 0 10px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .terms-scroll h4 {
+      color: #d4d4d4;
+      font-size: 13px;
+      margin: 12px 0 5px;
+    }
+
+    .terms-scroll p {
+      margin-bottom: 8px;
+    }
+
+    .task-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px;
+      border-radius: 14px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      margin-bottom: 8px;
+    }
+
+    .task-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .badge-info {
+      background: rgba(255, 255, 255, 0.08);
+      color: #e5e5e5;
+    }
+
+    .badge-danger {
+      background: rgba(255, 82, 82, 0.16);
+      color: #ff9e9e;
+      border-color: rgba(255, 82, 82, 0.35);
+    }
+
+    .tabs-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .tab-toggle {
+      padding: 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .tab-toggle.active {
+      background: #ffffff;
+      color: #050505;
+      border-color: #ffffff;
+    }
+
+    .ref-box {
+      background: var(--surface-2);
+      border: 1px dashed rgba(255, 255, 255, 0.4);
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin: 10px 0 12px;
+    }
+
+    .ref-code {
+      font-size: 16px;
+      font-weight: 900;
+      letter-spacing: 1.5px;
+      color: #ffffff;
+    }
+
+    .share-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .quote-box {
+      background: #161616;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 14px;
+      padding: 12px;
+      margin-top: 8px;
+    }
+
+    .ad-slot-box {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 60px;
+      margin-top: 10px;
+      overflow: hidden;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.03);
+      filter: grayscale(100%);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.85);
+      backdrop-filter: blur(6px);
+      z-index: 90;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 430px;
+      background: var(--surface);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 20px;
+      padding: 18px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8);
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      padding: 11px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-bottom: 8px;
+    }
+
+    .option-btn.selected {
+      border-color: #ffffff;
+      background: #ffffff;
+      color: #050505;
+    }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 480px;
+      background: rgba(8, 8, 8, 0.96);
+      backdrop-filter: blur(14px);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 8px 6px 12px;
+      z-index: 30;
+    }
+
+    .bottom-nav.admin-nav {
+      grid-template-columns: repeat(5, 1fr);
+    }
+
+    .nav-btn {
+      background: none;
+      border: none;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 4px;
+    }
+
+    .nav-btn.active {
+      color: #ffffff;
+      font-weight: 800;
+    }
+
+    .toast {
+      position: fixed;
+      top: 72px;
+      left: 50%;
+      transform: translateX(-50%);
+      max-width: 420px;
+      width: calc(100% - 32px);
+      background: #171717;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      color: #ffffff;
+      padding: 11px 14px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 600;
+      z-index: 110;
+      display: none;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.7);
+    }
+
+    .toast.error {
+      border-color: rgba(255, 82, 82, 0.65);
+      background: #241010;
+    }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .stat-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+    }
+
+    .stat-val {
+      font-size: 18px;
+      font-weight: 900;
+      color: #ffffff;
+      margin-top: 4px;
+    }
+
+    .code-box {
+      background: #050505;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      font-family: monospace;
+      font-size: 11px;
+      color: #d4d4d4;
+      white-space: pre-wrap;
+      word-break: break-all;
+      margin-top: 8px;
+    }
+
+    .row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#050505" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 6l8 13L20 6" />
+            <path d="M8 6l4 6 4-6" />
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">VELOCE</div>
+          <div class="brand-sub" id="modeLabel">Live Ready Mode</div>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:6px;">
+        <select class="lang-select" id="langSelect" aria-label="Language" onchange="setLanguage(this.value)">
+          <option value="en">EN</option>
+          <option value="ml">മലയാളം</option>
+          <option value="hi">हिन्दी</option>
+          <option value="ar">العربية</option>
+          <option value="es">ES</option>
+          <option value="fr">FR</option>
+        </select>
+        <button class="install-btn" id="installAppBtn" style="display:none;">Install</button>
+        <div class="coin-pill" id="headerCoins">🪙 0</div>
+      </div>
+    </header>
+
+    <div class="toast" id="toastBox"></div>
+    <main class="content" id="appRoot">
+      <div class="card">
+        <div class="card-title">Loading Veloce...</div>
+        <p class="muted">Preparing your monochrome workspace...</p>
+      </div>
+    </main>
+
+    <div class="modal-backdrop" id="activityModal">
+      <div class="modal-card" id="activityModalCard"></div>
+    </div>
+
+    <nav class="bottom-nav" id="bottomNav" style="display:none;">
+      <button class="nav-btn active" data-tab="home" onclick="switchTab('home')">
+        <span>🏠</span><span data-i18n="navHome">Home</span>
+      </button>
+      <button class="nav-btn" data-tab="earn" onclick="switchTab('earn')">
+        <span>◎</span><span data-i18n="navEarn">Earn</span>
+      </button>
+      <button class="nav-btn" data-tab="wallet" onclick="switchTab('wallet')">
+        <span>💳</span><span data-i18n="navWallet">Wallet</span>
+      </button>
+      <button class="nav-btn" data-tab="profile" onclick="switchTab('profile')">
+        <span>☺</span><span data-i18n="navProfile">Profile</span>
+      </button>
+      <button class="nav-btn" id="adminNavBtn" data-tab="admin" style="display:none;" onclick="switchTab('admin')">
+        <span>♛</span><span data-i18n="navAdmin">Admin</span>
+      </button>
+    </nav>
+  </div>
+
+  <script>
+    window.addEventListener("error", function (ev) {
+      const root = document.getElementById("appRoot");
+      if (root && !root.dataset.renderedOk) {
+        root.innerHTML = `<div class="card"><div class="card-title" style="color:var(--danger);">Script Error</div><p class="muted" style="margin-bottom:10px;">${String(ev.message || "Unknown error")} (Line: ${ev.lineno || "?"})</p><button type="button" class="btn btn-primary" onclick="localStorage.clear();location.reload();">Reset & Reload</button></div>`;
+      }
+    });
+  </script>
+
+  <script>
+    const ADMIN_EMAIL = "adheeb064@gmail.com";
+    const SUPPORT_EMAIL = "moneygo.support.help@gmail.com";
+
+    const ADSTERRA_SMARTLINK = "https://arwf.org/4/f596092fd73703d7d870e3397c1c94a5";
+    const ADSTERRA_BANNER_300X250 = {
+      key: "1000025adce00a8eaa73bc84ff31a6cf",
+      format: "iframe",
+      height: 250,
+      width: 300,
+      src: "https://bicea.org/22/1000025adce00a8eaa73bc84ff31a6cf"
+    };
+    const ADSTERRA_BANNER_320X50 = {
+      key: "bed6bb53445aa0660d9f1323a7e571fd",
+      format: "iframe",
+      height: 50,
+      width: 320,
+      src: "https://bicea.org/22/bed6bb53445aa0660d9f1323a7e571fd"
+    };
+
+    const DEFAULT_SUPABASE_URL = "https://tdmfhzmwksedrpdqwixv.supabase.co";
+    const DEFAULT_SUPABASE_ANON_KEY = "sb_publishable_Qpkml_Bfh94cgt3deouA3A_UpWkvXMN";
+    const DEFAULT_APP_SHARE_URL = "https://moneygo-app.github.io/moneygo/";
+
+    const MOTIVATIONAL_ART_DATA_URI = "data:image/svg+xml;utf8," + encodeURIComponent(
+      `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="400" viewBox="0 0 800 400">
+        <rect width="800" height="400" fill="#090909"/>
+        <circle cx="640" cy="120" r="140" fill="none" stroke="#ffffff" stroke-opacity="0.14" stroke-width="2"/>
+        <circle cx="640" cy="120" r="92" fill="none" stroke="#ffffff" stroke-opacity="0.22" stroke-width="1.5"/>
+        <line x1="0" y1="330" x2="800" y2="90" stroke="#ffffff" stroke-opacity="0.16" stroke-width="2"/>
+        <rect x="44" y="42" width="120" height="4" fill="#ffffff"/>
+      </svg>`
+    );
+
+    const STORAGE_KEYS = {
+      USERS: "veloce_users_v1",
+      SESSION: "veloce_session_v1",
+      CONFIG: "veloce_config_v1",
+      ROTATION: "veloce_rotation_v2"
+    };
+
+    const CATEGORY_META = {
+      check_in: { label: "📅 Daily Check-In" },
+      daily_ad: { label: "📺 Daily Ads" },
+      survey: { label: "📝 Surveys & Polls" },
+      task: { label: "⚡ Tasks & Offers" },
+      game: { label: "🎮 Games" },
+      referral_bonus: { label: "🎁 Referral & Signup" },
+      payout: { label: "💳 Wallet / Payout" },
+      other: { label: "📌 Other" }
+    };
+
+    const CATEGORY_ORDER = ["check_in", "daily_ad", "survey", "task", "game", "referral_bonus", "payout", "other"];
+
+    const ENGLISH_QUOTES = [
+      "Discipline is quiet, consistent, and unstoppable. Finish one focused step today.",
+      "Every small coin earned with patience builds real momentum over time.",
+      "Clarity beats speed. Show up daily and let compound progress work for you.",
+      "Turn ordinary minutes into deliberate progress — stay sharp and steady.",
+      "Focus on what you can execute right now; results follow consistency.",
+      "Resilience is built on ordinary days when you still choose to move forward."
+    ];
+
+    const SURVEY_POOL = [
+      { id: "surv_bitlabs", provider: "bitlabs", title: "BitLabs Surveys", sub: "High-paying partner surveys • Open & claim", coins: 40 },
+      { id: "surv_cpx", provider: "cpx", title: "CPX Research Surveys", sub: "Global opinion surveys & polls • Open & claim", coins: 40 },
+      { id: "surv_1", title: "Shopping & Brand Poll", sub: "Quick 2-question poll — replaced after completion", coins: 20, q1: "How often do you shop online?", o1: ["Weekly", "Monthly", "Occasionally"], q2: "What matters most when buying?", o2: ["Price & Offers", "Quality & Reviews", "Fast Delivery"] },
+      { id: "surv_2", title: "Mobile & App Usage Survey", sub: "Quick 2-question survey — replaced after completion", coins: 30, q1: "Which category do you open most on your phone?", o1: ["Messaging & Social", "Games & Entertainment", "Utilities & Learning"], q2: "Preferred screen mode?", o2: ["Dark Mode", "Light Mode", "Auto"] },
+      { id: "surv_3", title: "Weekend Entertainment Poll", sub: "Quick 2-question poll — replaced after completion", coins: 40, q1: "How do you usually unwind on weekends?", o1: ["Mini Games & Puzzles", "Videos & Shows", "Outdoor / Sports"], q2: "Ideal quick session length?", o2: ["5–10 mins", "15–30 mins", "30+ mins"] },
+      { id: "surv_4", title: "Digital Payments & Offers Poll", sub: "Quick 2-question poll — replaced after completion", coins: 20, q1: "Which reward format do you prefer?", o1: ["Instant UPI / Cashback", "Gift Vouchers", "Gaming Credits"], q2: "Do you check reward rules before redeeming?", o2: ["Always", "Sometimes", "Rarely"] },
+      { id: "surv_5", title: "Daily Routine & Productivity Survey", sub: "Quick 2-question survey — replaced after completion", coins: 30, q1: "When is your most active time of day?", o1: ["Morning", "Afternoon", "Evening / Night"], q2: "How do you track daily goals?", o2: ["Phone Notes / Apps", "Mental Checklist", "Written Diary"] },
+      { id: "surv_6", title: "Content & Short Video Poll", sub: "Quick 2-question poll — replaced after completion", coins: 40, q1: "What type of short content do you watch most?", o1: ["Tech & Tips", "Entertainment & Drama", "Sports & News"], q2: "Preferred video length?", o2: ["Under 1 min", "1–5 mins", "5+ mins"] },
+      { id: "surv_7", title: "Travel & Commute Habits Poll", sub: "Quick 2-question poll — replaced after completion", coins: 30, q1: "How do you usually travel short distances?", o1: ["Bike / Scooter / Car", "Public Bus / Train", "Walking / Cycle"], q2: "What helps most during travel?", o2: ["Music / Podcasts", "Maps & Live Traffic", "Quick Games"] },
+      { id: "surv_8", title: "Food Delivery & Dining Survey", sub: "Quick 2-question poll — replaced after completion", coins: 30, q1: "How often do you order food or dine out?", o1: ["Once a week", "2–3 times a month", "Rarely"], q2: "What influences your choice most?", o2: ["Combo Discounts", "Taste & Ratings", "Delivery Speed"] },
+      { id: "surv_9", title: "Learning & Skill Building Poll", sub: "Quick 2-question poll — replaced after completion", coins: 40, q1: "How do you prefer learning new skills?", o1: ["Short Video Tutorials", "Hands-on Practice", "Quick Guides & Articles"], q2: "Best time to learn something new?", o2: ["Early Morning", "Evening", "Weekends"] }
+    ];
+
+    const TASK_POOL = [
+      { id: "task_bitlabs_offer", provider: "bitlabs", title: "BitLabs Partner Offer", sub: "Explore BitLabs offers & surveys • Open & claim", coins: 30 },
+      { id: "task_cpx_offer", provider: "cpx", title: "CPX Partner Offerwall", sub: "Explore CPX offerwall tasks • Open & claim", coins: 30 },
+      { id: "captcha_task_1", isCaptchaTask: true, title: "Captcha Verification Task", sub: "Solve captcha real → Watch ad → Claim coins", coins: 30 },
+      { id: "task_1", title: "Explore App Features", sub: "Check Wallet & Activity ledger and confirm", coins: 30, confirmText: "I checked the Wallet & Activity sections and reviewed my balance." },
+      { id: "task_2", title: "Share Referral Code", sub: "Copy or share your invite code and confirm", coins: 30, confirmText: "I copied or shared my referral code with friends." },
+      { id: "task_3", title: "Profile & Link Check", sub: "Review your profile details & security shield", coins: 30, confirmText: "I reviewed my profile details, device shield, and link status." },
+      { id: "task_4", title: "Payout Rule Verification", sub: "Check minimum payout (10,000 Coins = ₹100) & 24h rule", coins: 30, confirmText: "I reviewed the minimum withdrawal rule and 24-hour credit policy." },
+      { id: "task_5", title: "Ledger Integrity Check", sub: "Inspect your SHA-256 coin ledger entries in Wallet", coins: 30, confirmText: "I inspected my transaction ledger and integrity seals in Wallet." },
+      { id: "task_6", title: "Language & Display Check", sub: "Test language selector & monochrome interface", coins: 20, confirmText: "I checked the language switcher and display settings." },
+      { id: "task_7", title: "Daily Check-In Progress Review", sub: "Check your 7-day check-in tracker and confirm", coins: 20, confirmText: "I checked my daily check-in progress and rules." },
+      { id: "task_8", title: "Policy & About Us Review", sub: "Open About Us or Terms & Conditions in Profile", coins: 20, confirmText: "I reviewed the About Us and policy information in Profile." },
+      { id: "task_9", title: "App Share Link Check", sub: "Check the App Download / Share Link card in Profile", coins: 20, confirmText: "I checked the App Download / Share Link section in Profile." }
+    ];
+
+    const GAME_POOL = [
+      { id: "gz_1", title: "Gamezop: Stack & Tap", sub: "Launch game, play for 60s, then complete claim", coins: 20, url: "https://www.gamezop.com/", secondsRequired: 60 },
+      { id: "gz_2", title: "Gamezop: Speed Puzzle", sub: "Launch puzzle, play for 60s, then complete claim", coins: 20, url: "https://www.gamezop.com/", secondsRequired: 60 },
+      { id: "gz_3", title: "Gamezop: Runner Dash", sub: "Launch runner game, play for 60s, then complete claim", coins: 20, url: "https://www.gamezop.com/", secondsRequired: 60 },
+      { id: "gz_4", title: "Gamezop: Reflex Arena", sub: "Launch arena game, play for 60s, then complete claim", coins: 30, url: "https://www.gamezop.com/", secondsRequired: 60 },
+      { id: "gz_5", title: "Gamezop: Mind Match", sub: "Launch match game, play for 60s, then complete claim", coins: 30, url: "https://www.gamezop.com/", secondsRequired: 60 },
+      { id: "gz_6", title: "Gamezop: Arcade Rush", sub: "Launch arcade game, play for 60s, then complete claim", coins: 30, url: "https://www.gamezop.com/", secondsRequired: 60 },
+      { id: "gz_7", title: "Gamezop: Brick Breaker", sub: "Launch arcade game, play for 60s, then complete claim", coins: 30, url: "https://www.gamezop.com/", secondsRequired: 60 },
+      { id: "gz_8", title: "Gamezop: Color Switch", sub: "Launch reflex game, play for 60s, then complete claim", coins: 30, url: "https://www.gamezop.com/", secondsRequired: 60 },
+      { id: "gz_9", title: "Gamezop: Tower Builder", sub: "Launch timing game, play for 60s, then complete claim", coins: 30, url: "https://www.gamezop.com/", secondsRequired: 60 }
+    ];
+
+    const QUICK_PAYOUT_TIERS = [
+      { label: "₹100 (Min)", coins: 10000 },
+      { label: "₹150", coins: 15000 },
+      { label: "₹200", coins: 20000 },
+      { label: "₹250", coins: 25000 },
+      { label: "₹500", coins: 50000 },
+      { label: "₹1,000", coins: 100000 }
+    ];
+
+    function escapeAttr(val) {
+      return String(val || "")
+        .replace(/&/g, "&amp;")
+        .replace(/"/g, "&quot;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+    }
+
+    function generateCaptchaCode() {
+      const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+      let out = "";
+      for (let i = 0; i < 6; i++) {
+        out += chars[Math.floor(Math.random() * chars.length)];
+      }
+      return out;
+    }
+
+    function detectCategoryKey(item) {
+      if (item && item.source_type && CATEGORY_META[item.source_type]) return item.source_type;
+      const titleLower = String((item && (item.title || item.reason)) || "").toLowerCase();
+      if (titleLower.includes("check-in")) return "check_in";
+      if (titleLower.includes("ad")) return "daily_ad";
+      if (titleLower.includes("survey") || titleLower.includes("poll") || titleLower.includes("bitlabs") || titleLower.includes("cpx")) return "survey";
+      if (titleLower.includes("task") || titleLower.includes("offer")) return "task";
+      if (titleLower.includes("game")) return "game";
+      if (titleLower.includes("refer") || titleLower.includes("signup")) return "referral_bonus";
+      if (titleLower.includes("payout")) return "payout";
+      return "other";
+    }
+
+    function groupEntriesByCategory(entries) {
+      const grouped = {};
+      CATEGORY_ORDER.forEach(k => { grouped[k] = []; });
+      (Array.isArray(entries) ? entries : []).forEach(entry => {
+        const cat = detectCategoryKey(entry);
+        if (!grouped[cat]) grouped[cat] = [];
+        grouped[cat].push(entry);
+      });
+      return grouped;
+    }
+
+    function renderCategoryBoxesHtml(entries, emptyText = "No entries yet.") {
+      const grouped = groupEntriesByCategory(entries);
+      const activeCats = CATEGORY_ORDER.filter(cat => grouped[cat] && grouped[cat].length > 0);
+      if (activeCats.length === 0) return `<p class="muted">${emptyText}</p>`;
+      return activeCats.map(cat => {
+        const list = grouped[cat];
+        const netCoins = list.reduce((sum, item) => sum + (Number(item.coins ?? item.delta_coins) || 0), 0);
+        const meta = CATEGORY_META[cat] || CATEGORY_META.other;
+        const rowsHtml = list.map(item => {
+          const c = Number(item.coins ?? item.delta_coins) || 0;
+          const title = item.title || item.reason || "Entry";
+          const sub = [item.time || (item.created_at ? new Date(item.created_at).toLocaleString() : ""), item.seal ? `Seal: ${item.seal}` : ""].filter(Boolean).join(" • ");
+          return `<div class="task-item"><div><div style="font-weight:700;font-size:13px;">${escapeAttr(title)}</div>${sub ? `<div class="muted">${escapeAttr(sub)}</div>` : ""}</div><div style="font-weight:800;color:${c >= 0 ? "#ffffff" : "var(--danger)"}">${c >= 0 ? "+" : ""}${c}</div></div>`;
+        }).join("");
+        return `<div class="cat-group"><div class="cat-group-head"><div class="cat-group-title">${meta.label} (${list.length})</div><span class="badge ${netCoins >= 0 ? "" : "badge-danger"}">${netCoins >= 0 ? "+" : ""}${netCoins} Coins</span></div>${rowsHtml}</div>`;
+      }).join("");
+    }
+
+    const ActivityRotator = {
+      slotDurationMs: 1000 * 60 * 30,
+      getState() {
+        try {
+          const s = JSON.parse(localStorage.getItem(STORAGE_KEYS.ROTATION)) || {};
+          return {
+            manualShift: Number(s.manualShift) || 0,
+            round: Number(s.round) || 1,
+            completedInRound: Array.isArray(s.completedInRound) ? s.completedInRound : []
+          };
+        } catch {
+          return { manualShift: 0, round: 1, completedInRound: [] };
+        }
+      },
+      saveState(next) { localStorage.setItem(STORAGE_KEYS.ROTATION, JSON.stringify(next)); },
+      getCurrentRound() { return this.getState().round; },
+      getTimeSlotIndex() { return Math.floor(Date.now() / this.slotDurationMs); },
+      pickRotatingSlice(pool, categoryKey, count = 3) {
+        if (!Array.isArray(pool) || pool.length === 0) return [];
+        const st = this.getState();
+        let remaining = pool.filter(item => !st.completedInRound.includes(item.id));
+        if (remaining.length === 0) remaining = [...pool];
+
+        const catBonus = categoryKey === "survey" ? 1 : (categoryKey === "task" ? 2 : 3);
+        const startOffset = Math.abs(this.getTimeSlotIndex() + st.manualShift + st.round + catBonus) % remaining.length;
+        const ordered = [];
+        for (let i = 0; i < remaining.length; i++) {
+          ordered.push(remaining[(startOffset + i) % remaining.length]);
+        }
+
+        const slice = ordered.slice(0, Math.min(count, ordered.length));
+        if (categoryKey === "task" && !slice.some(item => item.isCaptchaTask)) {
+          const captchaRemaining = remaining.find(item => item.isCaptchaTask);
+          if (captchaRemaining) {
+            if (slice.length < count) slice.push(captchaRemaining);
+            else slice[slice.length - 1] = captchaRemaining;
+          }
+        }
+        return slice;
+      },
+      getActiveSurveys() { return this.pickRotatingSlice(SURVEY_POOL, "survey", 3); },
+      getActiveTasks() { return this.pickRotatingSlice(TASK_POOL, "task", 3); },
+      getActiveGames() { return this.pickRotatingSlice(GAME_POOL, "game", 3); },
+      onItemCompleted(itemId) {
+        const st = this.getState();
+        const nextCompleted = st.completedInRound.includes(itemId)
+          ? st.completedInRound
+          : [...st.completedInRound, itemId];
+        const allIds = [...SURVEY_POOL, ...TASK_POOL, ...GAME_POOL].map(x => x.id);
+        const allDone = allIds.every(id => nextCompleted.includes(id));
+        if (allDone) {
+          this.saveState({ ...st, round: st.round + 1, completedInRound: [] });
+        } else {
+          this.saveState({ ...st, completedInRound: nextCompleted });
+        }
+      },
+      rotateNow() {
+        const st = this.getState();
+        this.saveState({ ...st, manualShift: st.manualShift + 1 });
+      }
+    };
+
+    const AdsterraLoader = {
+      mountBanner(containerId, bannerSpec) {
+        const host = document.getElementById(containerId);
+        if (!host || !bannerSpec) return;
+        const safeSrc = sanitizeExternalUrl(bannerSpec.src);
+        if (!safeSrc) return;
+        host.innerHTML = "";
+        window.atOptions = {
+          key: bannerSpec.key,
+          format: bannerSpec.format,
+          height: bannerSpec.height,
+          width: bannerSpec.width,
+          params: {}
+        };
+        const sc = document.createElement("script");
+        sc.async = true;
+        sc.setAttribute("data-cfasync", "false");
+        sc.src = safeSrc;
+        host.appendChild(sc);
+      }
+    };
+
+    const ABOUT_US_HTML = `<h3>ℹ️ ABOUT US — VELOCE</h3><h4>1. Monochrome Focus & Rewards</h4><p>Veloce pairs a distraction-free black-and-white interface and motivational daily prompts with surveys, BitLabs & CPX Research partners, polls, tasks, daily check-ins, advertisements, games, and referrals.</p><h4>2. Coin Conversion Rate</h4><p>Coins are virtual reward points with a reference conversion rate of <strong>100 Coins = ₹1.00</strong>.</p><h4>3. Daily Check-Ins, Ads & Continuous Activities</h4><p><strong>Daily Check-In:</strong> Up to <strong>7 days</strong> (+10 Coins/day, once per day).<br/><strong>Daily Advertisements:</strong> Maximum <strong>3 ads/day</strong> (+10 Coins per ad, up to +30 Coins/day).<br/><strong>Activities:</strong> Completed items are replaced immediately and cycle continuously.</p><h4>4. Payouts & 24-Hour Processing</h4><p>Minimum withdrawal is <strong>10,000 Coins (₹100.00)</strong>, processed with a target credit window of <strong>within 24 hours</strong>.</p><h4>5. Support</h4><p>Contact us at <strong>${SUPPORT_EMAIL}</strong>.</p>`;
+    const TERMS_ONLY_HTML = `<h3>📜 TERMS AND CONDITIONS — VELOCE</h3><h4>1. Eligibility</h4><p>Maintain one genuine personal account and follow fair-play rules.</p><h4>2. Coins & Payouts</h4><p>Reference rate: <strong>100 Coins = ₹1.00</strong>. Minimum withdrawal: <strong>10,000 Coins (₹100.00)</strong>.</p><h4>3. Anti-Abuse</h4><p>Automation, bots, emulators, or self-referrals are not permitted.</p>`;
+    const PRIVACY_ONLY_HTML = `<h3>🔒 PRIVACY POLICY — VELOCE</h3><h4>1. Data Collected</h4><p>Account details (name, mobile, email, hashed password), wallet/ledger/payout records, and device fingerprint data for security.</p><h4>2. Storage</h4><p>Stored locally in your browser and synced with Supabase tables (<code>wallets</code>, <code>coin_ledger</code>, <code>payout_requests</code>) when enabled.</p>`;
+
+    const TRANSLATIONS = {
+      en: {
+        navHome: "Home", navEarn: "Earn", navWallet: "Wallet", navProfile: "Profile", navAdmin: "Admin",
+        liveSupabase: "Live Supabase Connected", sandboxMode: "Live Ready Mode",
+        login: "Log In", signup: "Sign Up",
+        appSubtitle: "100 Coins = ₹1 • Min Payout ₹100 • 3 Ads/Day • 7d Check-In",
+        signupDescNew: "Signup Bonus: +200 Coins • Referral Bonus: +100 Coins (Total +300 with Refer).",
+        signupDescLogin: "Sign in to access your monochrome wallet, daily ads, referrals, and payouts.",
+        fullName: "Full Name", mobileNumber: "Mobile Number", email: "Email Address", password: "Password",
+        refCodeOpt: "Referral Code (Optional — +100 Bonus Coins)",
+        agreePrivacyLabel: "I agree to the Privacy Policy of Veloce.",
+        agreeTermsLabel: "I agree to the Terms & Conditions of Veloce.",
+        openPrivacyBtn: "Read Privacy Policy", openTermsBtn: "Read Terms & Conditions",
+        createAccBtn: "Create Account (+200 Coins)", loginBtn: "Log In",
+        hiUser: "Hi,", minPayoutShort: "Min Payout:", referralsLabel: "Referrals:", activeBadge: "Active",
+        coinBalance: "Coin Balance", estValue: "Est. Value",
+        dailyAdsTitle: "📺 Daily Advertisements", oneAdBadge: "3/Day Limit",
+        dailyAdsDesc: "Maximum <strong>3 ads</strong> per day (total <strong>+30 Coins</strong>/day). Remaining today:",
+        watchAdBtn: "Watch Ad", earnAdSuffix: "— Earn +10 Coins", dailyLimitReached: "Daily Limit Reached (3/3 Ads Done)",
+        checkInTitle: "📅 Daily Check-In (7 Days Only)", checkInBadge: "Max 7 Days",
+        checkInDesc: "Open the ad first, then claim <strong>+10 Coins/day</strong> for up to <strong>7 days</strong> only. Days claimed:",
+        openCheckInAdBtn: "Open Check-In Ad", claimCheckInBtn: "Claim Daily Check-In (+10 Coins)",
+        claimedTodayBtn: "Already Claimed Today", sevenDaysDoneBtn: "7-Day Check-In Completed (Max Reached)",
+        surveysTitle: "📝 Surveys & Polls (BitLabs • CPX • Polls)", surveysBadge: "Always Fresh",
+        surveysDesc: "Includes BitLabs, CPX Research & quick polls. Completed items are replaced immediately!",
+        tasksTitle: "⚡ Tasks & Offers (BitLabs • CPX • Tasks)", tasksBadge: "Always Fresh",
+        tasksDesc: "Partner offers, captcha & quick tasks. Completed items are replaced continuously!",
+        gamesTitle: "🎮 Gamezop Micro Games", gamesBadge: "Always Fresh",
+        gamesDesc: "Launch Gamezop, finish the timer, and claim. Completed games are replaced immediately!",
+        startSurveyBtn: "Start", startTaskBtn: "Open", playGameBtn: "Play",
+        referEarnTitle: "🎁 Refer & Earn", rateBadge: "100 Coins = ₹1",
+        referDesc: "Invite friends and earn coins with sustainable reward rules.",
+        youGet150: "You get +150 Coins / User", youGet150Sub: "When a friend signs up with your code",
+        signupRefer300: "Signup + Refer = 300 Coins", signupRefer300Sub: "Signup (200) + Referral Bonus (100)",
+        yourRefCode: "YOUR REFERRAL CODE", copyBtn: "Copy",
+        refRule1: "• Enter code while signing up with a new email.", refRule2: "• Self or same-device referral is not allowed.",
+        waShare: "WhatsApp Share", shareInvite: "Share Invite",
+        hourlyQuoteTitle: "💡 Motivational Mindset", nextQuote: "Next Quote", quoteAutoNote: "Updates every hour in monochrome focus mode",
+        offerwallTitle: "Offerwall Partners (BitLabs & CPX)", offerwallDesc: "Launch BitLabs & CPX Research tracked with your user ID.",
+        availBal: "Available to Withdraw", coinsUnit: "Coins", cashEq: "Cash Equivalent:",
+        minPayoutRule: "• Minimum <strong>₹100 (10,000 Coins)</strong>", credit24hNote: "⏱️ Withdrawal amount credits within <strong>24 hours</strong>.",
+        reqPayoutTitle: "Request Payout (Min ₹100)", payoutMethod: "Payout Method",
+        destLabel: "UPI ID / Phone / Voucher Email / PayPal", coinsRedeemLabel: "Coins to Redeem (Min 10,000 Coins = ₹100)",
+        submitPayoutBtn: "Withdraw (24h Credit)", payoutReqsTitle: "Payout Requests", noPayouts: "No payout requests yet.",
+        ledgerTitle: "Activity & Coin Ledger", ledgerDesc: "Grouped by category with SHA-256 verification seals.",
+        noTx: "No transactions yet.", accShieldTitle: "Account & Security Shield",
+        myRefLabel: "My Referral Code:", totalRefLabel: "Total Referrals:", fpLabel: "Device Fingerprint:",
+        shieldActive: "Anti-Bot • Double-Tap Lock • SHA-256 Seal", aboutUsBtn: "ℹ️ About Us",
+        logoutBtn: "Logout", deleteAccBtn: "Delete account", appLinkTitle: "📲 App Download / Share Link",
+        appLinkDesc: "Share or open your Veloce web link easily.",
+        noLinkYet: "No link set yet. Add below and save.", openDownloadBtn: "Open / Download", shareAppLinkBtn: "Share App Link",
+        bridgeTitle: "Supabase, Offerwall & App Link Settings", appShareInputLabel: "App Download / Share URL (Optional)",
+        saveSettingsBtn: "Save Connection Settings", postbackLabel: "S2S Postback Callback URL:", schemaLabel: "Supabase SQL Schema (Unchanged):",
+        inviteMsg: (code, linkPart) => `Join Veloce and earn coins (100 Coins = ₹1, Min Payout ₹100)! Use my referral code: ${code} to get +100 bonus coins.${linkPart}`,
+        quotes: ENGLISH_QUOTES
+      },
+      ml: {
+        navHome: "Home", navEarn: "Earn", navWallet: "Wallet", navProfile: "Profile", navAdmin: "Admin",
+        liveSupabase: "Live Supabase Connected", sandboxMode: "Live Ready Mode",
+        login: "Log In", signup: "Sign Up",
+        appSubtitle: "100 Coins = ₹1 • Min Payout ₹100 • 3 Ads/Day • 7d Check-In",
+        signupDescNew: "Signup Bonus: +200 Coins • Referral Bonus: +100 Coins (Total +300 with Refer).",
+        signupDescLogin: "നിങ്ങളുടെ വാലറ്റും ഡെയിലി ആഡ്സും റെഫറലും തുറക്കാൻ ലോഗിൻ ചെയ്യുക.",
+        fullName: "Full Name", mobileNumber: "Mobile Number", email: "Email Address", password: "Password",
+        refCodeOpt: "Referral Code (Optional — +100 Bonus Coins)",
+        agreePrivacyLabel: "Veloce-യുടെ Privacy Policy ഞാൻ അംഗീകരിക്കുന്നു.",
+        agreeTermsLabel: "Veloce-യുടെ Terms & Conditions ഞാൻ അംഗീകരിക്കുന്നു.",
+        openPrivacyBtn: "Privacy Policy വായിക്കുക", openTermsBtn: "Terms & Conditions വായിക്കുക",
+        createAccBtn: "Create Account (+200 Coins)", loginBtn: "Log In",
+        hiUser: "Hi,", minPayoutShort: "Min Payout:", referralsLabel: "Referrals:", activeBadge: "Active",
+        coinBalance: "Coin Balance", estValue: "Est. Value",
+        dailyAdsTitle: "📺 Daily Advertisements", oneAdBadge: "3/Day Limit",
+        dailyAdsDesc: "ദിവസം പരമാവധി <strong>3 പരസ്യങ്ങൾ</strong> മാത്രം (ആകെ <strong>+30 Coins</strong> / ദിവസം). ഇന്ന് ബാക്കിയുള്ളത്:",
+        watchAdBtn: "Watch Ad", earnAdSuffix: "— Earn +10 Coins", dailyLimitReached: "Daily Limit Reached (3/3 Ads Done)",
+        checkInTitle: "📅 Daily Check-In (7 Days Only)", checkInBadge: "Max 7 Days",
+        checkInDesc: "ആദ്യം പരസ്യം തുറന്ന ശേഷം പരമാവധി <strong>7 ദിവസത്തേക്ക് മാത്രം</strong> ദിവസം <strong>+10 Coins</strong> ക്ലെയിം ചെയ്യാം. പൂർത്തിയായ ദിവസങ്ങൾ:",
+        openCheckInAdBtn: "Open Check-In Ad", claimCheckInBtn: "Claim Daily Check-In (+10 Coins)",
+        claimedTodayBtn: "Already Claimed Today", sevenDaysDoneBtn: "7-Day Check-In Completed (Max Reached)",
+        surveysTitle: "📝 Surveys & Polls (BitLabs • CPX • Polls)", surveysBadge: "Always Fresh",
+        surveysDesc: "BitLabs, CPX Research, സർവേകൾ, പോളുകൾ എല്ലാം തുടർച്ചയായി മാറി വരും!",
+        tasksTitle: "⚡ Tasks & Offers (BitLabs • CPX • Tasks)", tasksBadge: "Always Fresh",
+        tasksDesc: "BitLabs, CPX ഓഫറുകളും ടാസ്കുകളും പൂർത്തിയാക്കുമ്പോൾ പുതിയത് റീപ്ലേസ് ആകും!",
+        gamesTitle: "🎮 Gamezop Micro Games", gamesBadge: "Always Fresh",
+        gamesDesc: "ഗെയിം തുറന്ന് കളിച്ച ശേഷം ക്ലെയിം ചെയ്യാം. കഴിഞ്ഞാൽ പുതിയ ഗെയിം റീപ്ലേസ് ആകും!",
+        startSurveyBtn: "Start", startTaskBtn: "Open", playGameBtn: "Play",
+        referEarnTitle: "🎁 Refer & Earn", rateBadge: "100 Coins = ₹1",
+        referDesc: "കൂട്ടുകാരെ ക്ഷണിച്ച് കോയിൻ നേടാം — സുസ്ഥിരമായ റിവാർഡ് നിയമങ്ങൾ പ്രകാരം ബോണസ് നൽകുന്നു.",
+        youGet150: "നിങ്ങൾക്ക് +150 Coins / User", youGet150Sub: "കൂട്ടുകാരൻ നിങ്ങളുടെ കോഡ് വച്ച് ചേരുമ്പോൾ",
+        signupRefer300: "Signup + Refer = 300 Coins", signupRefer300Sub: "Signup (200) + Referral Bonus (100)",
+        yourRefCode: "YOUR REFERRAL CODE", copyBtn: "Copy",
+        refRule1: "• പുതിയ ഇമെയിലിൽ സൈൻ അപ്പ് ചെയ്യുമ്പോൾ കോഡ് നൽകുക.", refRule2: "• ഒരേ ഡിവൈസിൽ തന്നെ സെൽഫ് റെഫറൽ അനുവദനീയമല്ല.",
+        waShare: "WhatsApp Share", shareInvite: "Share Invite",
+        hourlyQuoteTitle: "💡 Motivational Mindset", nextQuote: "Next Quote", quoteAutoNote: "ബ്ലാക്ക് & വൈറ്റ് മോട്ടിവേഷണൽ മോഡിൽ ഓരോ മണിക്കൂറിലും അപ്ഡേറ്റ് ആകുന്നു",
+        offerwallTitle: "Offerwall Partners (BitLabs & CPX)", offerwallDesc: "BitLabs & CPX Research എന്നിവ നിങ്ങളുടെ User ID വഴി തുറക്കാം.",
+        availBal: "Available to Withdraw", coinsUnit: "Coins", cashEq: "Cash Equivalent:",
+        minPayoutRule: "• Minimum <strong>₹100 (10,000 Coins)</strong>", credit24hNote: "⏱️ Withdrawal amount credits within <strong>24 hours</strong>.",
+        reqPayoutTitle: "Request Payout (Min ₹100)", payoutMethod: "Payout Method",
+        destLabel: "UPI ID / Phone / Voucher Email / PayPal", coinsRedeemLabel: "Coins to Redeem (Min 10,000 Coins = ₹100)",
+        submitPayoutBtn: "Withdraw (24h Credit)", payoutReqsTitle: "Payout Requests", noPayouts: "No payout requests yet.",
+        ledgerTitle: "Activity & Coin Ledger", ledgerDesc: "കാറ്റഗറി തിരിച്ച് ക്രമീകരിച്ചിരിക്കുന്നു.",
+        noTx: "No transactions yet.", accShieldTitle: "Account & Security Shield",
+        myRefLabel: "My Referral Code:", totalRefLabel: "Total Referrals:", fpLabel: "Device Fingerprint:",
+        shieldActive: "Anti-Bot • Double-Tap Lock • SHA-256 Seal", aboutUsBtn: "ℹ️ About Us",
+        logoutBtn: "Logout", deleteAccBtn: "Delete account", appLinkTitle: "📲 App Download / Share Link",
+        appLinkDesc: "നിങ്ങളുടെ വെബ് ലിങ്ക് / ആപ്പ് ലിങ്ക് താഴെ സേവ് ചെയ്താൽ മറ്റുള്ളവർക്ക് എളുപ്പത്തിൽ ഷെയർ ചെയ്യാം.",
+        noLinkYet: "No link set yet. Add below and save.", openDownloadBtn: "Open / Download", shareAppLinkBtn: "Share App Link",
+        bridgeTitle: "Supabase, Offerwall & App Link Settings", appShareInputLabel: "App Download / Share URL (Optional)",
+        saveSettingsBtn: "Save Connection Settings", postbackLabel: "S2S Postback Callback URL:", schemaLabel: "Supabase SQL Schema (Unchanged):",
+        inviteMsg: (code, linkPart) => `Veloce-ൽ ചേർന്ന് കോയിൻ നേടൂ (100 Coins = ₹1, Min Payout ₹100)! എന്റെ റെഫറൽ കോഡ്: ${code} ഉപയോഗിക്കുമ്പോൾ +100 ബോണസ് കോയിനുകൾ ലഭിക്കും.${linkPart}`,
+        quotes: ENGLISH_QUOTES
+      }
+    };
+    TRANSLATIONS.hi = TRANSLATIONS.en;
+    TRANSLATIONS.ar = TRANSLATIONS.en;
+    TRANSLATIONS.es = TRANSLATIONS.en;
+    TRANSLATIONS.fr = TRANSLATIONS.en;
+
+    function isAdminUser(user) {
+      if (!user || !user.email) return false;
+      return user.email.trim().toLowerCase() === ADMIN_EMAIL.trim().toLowerCase();
+    }
+
+    function sanitizeExternalUrl(rawUrl) {
+      try {
+        const parsed = new URL(String(rawUrl || "").trim());
+        if (parsed.protocol === "https:" || parsed.protocol === "http:") return parsed.href;
+        return "";
+      } catch {
+        return "";
+      }
+    }
+
+    const ActivityRunner = {
+      session: null,
+      timerId: null,
+      openAbout() { this.clearTimer(); this.session = { kind: "about" }; this.renderModal(); },
+      openPrivacy(acceptCheckboxId = null) { this.clearTimer(); this.session = { kind: "privacy", acceptCheckboxId }; this.renderModal(); },
+      openTerms(acceptCheckboxId = null) { this.clearTimer(); this.session = { kind: "terms", acceptCheckboxId }; this.renderModal(); },
+      acceptAndClosePolicy() {
+        if (!this.session) return;
+        const cbId = this.session.acceptCheckboxId;
+        if (cbId) {
+          if (this.session.kind === "privacy") VeloceEngine.privacyAccepted = true;
+          if (this.session.kind === "terms") VeloceEngine.termsAccepted = true;
+          const cb = document.getElementById(cbId);
+          if (cb) cb.checked = true;
+        }
+        this.close();
+      },
+      openSurvey(id) {
+        const item = SURVEY_POOL.find(x => x.id === id);
+        if (!item) return;
+        this.clearTimer();
+        if (item.provider) {
+          this.session = { kind: "partner_offer", item, opened: false };
+          this.renderModal();
+          return;
+        }
+        this.session = { kind: "survey", item, ans1: null, ans2: null };
+        this.renderModal();
+      },
+      openTask(id) {
+        const item = TASK_POOL.find(x => x.id === id);
+        if (!item) return;
+        this.clearTimer();
+        if (item.provider) {
+          this.session = { kind: "partner_offer", item, opened: false };
+          this.renderModal();
+          return;
+        }
+        if (item.isCaptchaTask) {
+          this.session = { kind: "captcha_task", item, captchaCode: generateCaptchaCode(), inputVal: "", captchaSolved: false, adOpened: false };
+          this.renderModal();
+          return;
+        }
+        this.session = { kind: "task", item, checked: false };
+        this.renderModal();
+      },
+      launchPartnerOffer() {
+        if (!this.session || this.session.kind !== "partner_offer") return;
+        const user = VeloceEngine.getSessionUser();
+        if (!user) return showToast("Login required", true);
+        const url = sanitizeExternalUrl(BackendBridge.buildOfferwallUrl(this.session.item.provider, user));
+        if (!url) return showToast("Invalid offerwall URL", true);
+        window.open(url, "_blank", "noopener,noreferrer");
+        this.session.opened = true;
+        showToast("Partner offerwall opened! Tap Claim Coins after completing.");
+        this.renderModal();
+      },
+      refreshTaskCaptcha() {
+        if (!this.session || this.session.kind !== "captcha_task") return;
+        this.session.captchaCode = generateCaptchaCode();
+        this.session.inputVal = "";
+        this.session.captchaSolved = false;
+        this.session.adOpened = false;
+        this.renderModal();
+      },
+      verifyTaskCaptcha() {
+        if (!this.session || this.session.kind !== "captcha_task") return;
+        const inp = document.getElementById("taskCaptchaInput");
+        const typed = (inp ? inp.value : this.session.inputVal || "").trim().toUpperCase();
+        this.session.inputVal = typed;
+        if (!typed || typed !== this.session.captchaCode) return showToast("Incorrect captcha code. Try again!", true);
+        this.session.captchaSolved = true;
+        showToast("Captcha verified! Now watch the ad to unlock Claim Coins.");
+        this.renderModal();
+      },
+      openCaptchaTaskAd() {
+        if (!this.session || this.session.kind !== "captcha_task") return;
+        if (!this.session.captchaSolved) return showToast("Complete the captcha first!", true);
+        const safeSmartlink = sanitizeExternalUrl(ADSTERRA_SMARTLINK);
+        if (safeSmartlink) window.open(safeSmartlink, "_blank", "noopener,noreferrer");
+        this.session.adOpened = true;
+        showToast("Ad opened! Now tap Claim Coins.");
+        this.renderModal();
+      },
+      openGame(id) {
+        const item = GAME_POOL.find(x => x.id === id);
+        if (!item) return;
+        this.clearTimer();
+        this.session = { kind: "game", item, launched: false, remainingSec: item.secondsRequired || 60 };
+        this.renderModal();
+      },
+      launchGameExternal() {
+        if (!this.session || this.session.kind !== "game") return;
+        const safeUrl = sanitizeExternalUrl(this.session.item.url);
+        if (!safeUrl) return showToast("Invalid game URL", true);
+        window.open(safeUrl, "_blank", "noopener,noreferrer");
+        if (!this.session.launched) {
+          this.session.launched = true;
+          this.renderModal();
+          this.timerId = setInterval(() => {
+            if (!this.session || this.session.kind !== "game") { this.clearTimer(); return; }
+            if (this.session.remainingSec > 0) {
+              this.session.remainingSec -= 1;
+              this.renderModal();
+            } else {
+              this.clearTimer();
+            }
+          }, 1000);
+        }
+      },
+      selectAnswer(qNum, idx) {
+        if (!this.session || this.session.kind !== "survey") return;
+        if (qNum === 1) this.session.ans1 = idx;
+        if (qNum === 2) this.session.ans2 = idx;
+        this.renderModal();
+      },
+      toggleTaskCheck(val) {
+        if (!this.session || this.session.kind !== "task") return;
+        this.session.checked = Boolean(val);
+        this.renderModal();
+      },
+      async completeCurrent(btnEl) {
+        if (!this.session) return;
+        const s = this.session;
+        const completedId = s.item.id;
+        const roundNum = ActivityRotator.getCurrentRound();
+
+        if (s.kind === "partner_offer" && !s.opened) return showToast("Open the partner survey/offer first", true);
+        if (s.kind === "survey" && (s.ans1 === null || s.ans2 === null)) return showToast("Answer both questions first to complete the survey", true);
+        if (s.kind === "task" && !s.checked) return showToast("Tick the confirmation box after completing the task", true);
+        if (s.kind === "captcha_task") {
+          if (!s.captchaSolved) return showToast("Complete the captcha verification first", true);
+          if (!s.adOpened) return showToast("Watch the ad after captcha before claiming coins", true);
+        }
+        if (s.kind === "game") {
+          if (!s.launched) return showToast("Launch the game first to start playing", true);
+          if (s.remainingSec > 0) return showToast(`Keep playing for ${s.remainingSec}s more to complete`, true);
+        }
+
+        if (btnEl) btnEl.disabled = true;
+        const uniqueRunRef = `ROUND_${roundNum}_${completedId}_${Date.now().toString(36)}`;
+        const titleLabel = s.kind === "captcha_task"
+          ? `${s.item.title} (Captcha + Ad Verified)`
+          : (s.kind === "partner_offer" ? `${s.item.title} (Partner Offer)` : `${s.item.title} (Completed)`);
+
+        const res = await VeloceEngine.creditCoins(titleLabel, s.item.coins, uniqueRunRef);
+        if (!res.ok) {
+          showToast(res.error, true);
+          if (btnEl) btnEl.disabled = false;
+          return;
+        }
+        ActivityRotator.onItemCompleted(completedId);
+        this.close();
+        showToast(`Completed! +${s.item.coins} Coins added`);
+        safeRenderApp();
+      },
+      clearTimer() { if (this.timerId) { clearInterval(this.timerId); this.timerId = null; } },
+      close() {
+        this.clearTimer();
+        this.session = null;
+        const backdrop = document.getElementById("activityModal");
+        if (backdrop) backdrop.style.display = "none";
+      },
+      renderModal() {
+        const backdrop = document.getElementById("activityModal");
+        const card = document.getElementById("activityModalCard");
+        if (!backdrop || !card || !this.session) return;
+        backdrop.style.display = "flex";
+        const s = this.session;
+
+        if (s.kind === "about") {
+          card.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;"><div class="card-title" style="margin:0;">ℹ️ About Veloce</div><span class="badge">Veloce</span></div><div class="terms-scroll">${ABOUT_US_HTML}</div><button type="button" class="btn btn-primary" onclick="ActivityRunner.close()">Close</button>`;
+          return;
+        }
+        if (s.kind === "privacy" || s.kind === "terms") {
+          const isPriv = s.kind === "privacy";
+          card.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;"><div class="card-title" style="margin:0;">${isPriv ? "🔒 Privacy Policy" : "📜 Terms & Conditions"}</div><span class="badge">Veloce</span></div><div class="terms-scroll">${isPriv ? PRIVACY_ONLY_HTML : TERMS_ONLY_HTML}</div><div style="display:grid;grid-template-columns:${s.acceptCheckboxId ? "1fr 1fr" : "1fr"};gap:8px;">${s.acceptCheckboxId ? `<button type="button" class="btn btn-secondary" onclick="ActivityRunner.close()">Close</button><button type="button" class="btn btn-primary" onclick="ActivityRunner.acceptAndClosePolicy()">Tick & Agree</button>` : `<button type="button" class="btn btn-primary" onclick="ActivityRunner.close()">Close</button>`}</div>`;
+          return;
+        }
+        if (s.kind === "partner_offer") {
+          const provLabel = s.item.provider === "bitlabs" ? "BitLabs" : "CPX Research";
+          card.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;"><div class="card-title" style="margin:0;">${escapeAttr(s.item.title)}</div><span class="badge">+${s.item.coins} Coins</span></div><p class="muted" style="margin-bottom:12px;">${escapeAttr(s.item.sub)}</p><button type="button" class="btn btn-secondary" style="margin-bottom:12px;" onclick="ActivityRunner.launchPartnerOffer()">${s.opened ? `Open ${provLabel} Again` : `Open ${provLabel}`}</button><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;"><button type="button" class="btn btn-secondary" onclick="ActivityRunner.close()">Cancel</button><button type="button" class="btn btn-primary" ${s.opened ? "" : "disabled"} onclick="ActivityRunner.completeCurrent(this)">Claim +${s.item.coins}</button></div>`;
+          return;
+        }
+        if (s.kind === "captcha_task") {
+          card.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;"><div class="card-title" style="margin:0;">${escapeAttr(s.item.title)}</div><span class="badge badge-info">+${s.item.coins} Coins</span></div><p class="muted" style="margin-bottom:12px;">Step 1: Solve captcha → Step 2: Watch ad → Step 3: Claim coins.</p><div class="captcha-box"><div class="captcha-code-row"><span class="captcha-challenge">${escapeAttr(s.captchaCode)}</span><button type="button" class="btn btn-secondary btn-sm" onclick="ActivityRunner.refreshTaskCaptcha()">↻ New</button></div><div class="input-group" style="margin-bottom:8px;"><label>Enter Captcha Code Above</label><input class="input" id="taskCaptchaInput" type="text" maxlength="8" value="${escapeAttr(s.inputVal || "")}" oninput="ActivityRunner.session.inputVal=this.value" placeholder="Type code..." ${s.captchaSolved ? "disabled" : ""} /></div>${s.captchaSolved ? `<span class="badge">✅ Captcha Verified</span>` : `<button type="button" class="btn btn-secondary" onclick="ActivityRunner.verifyTaskCaptcha()">Verify Captcha</button>`}</div><button type="button" class="btn btn-secondary" style="margin-bottom:10px;" ${s.captchaSolved ? "" : "disabled"} onclick="ActivityRunner.openCaptchaTaskAd()">${s.adOpened ? "✅ Ad Watched (Open Again)" : "📺 Watch Ad to Unlock Claim"}</button><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;"><button type="button" class="btn btn-secondary" onclick="ActivityRunner.close()">Cancel</button><button type="button" class="btn btn-primary" ${(s.captchaSolved && s.adOpened) ? "" : "disabled"} onclick="ActivityRunner.completeCurrent(this)">Claim +${s.item.coins}</button></div>`;
+          return;
+        }
+        if (s.kind === "survey") {
+          const canSubmit = s.ans1 !== null && s.ans2 !== null;
+          card.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;"><div class="card-title" style="margin:0;">${escapeAttr(s.item.title)}</div><span class="badge">+${s.item.coins} Coins</span></div><p class="muted" style="margin-bottom:12px;">1. ${escapeAttr(s.item.q1)}</p>${s.item.o1.map((opt, i) => `<button type="button" class="option-btn ${s.ans1 === i ? "selected" : ""}" onclick="ActivityRunner.selectAnswer(1, ${i})">${escapeAttr(opt)}</button>`).join("")}<p class="muted" style="margin:10px 0 8px;">2. ${escapeAttr(s.item.q2)}</p>${s.item.o2.map((opt, i) => `<button type="button" class="option-btn ${s.ans2 === i ? "selected" : ""}" onclick="ActivityRunner.selectAnswer(2, ${i})">${escapeAttr(opt)}</button>`).join("")}<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px;"><button type="button" class="btn btn-secondary" onclick="ActivityRunner.close()">Cancel</button><button type="button" class="btn btn-primary" ${canSubmit ? "" : "disabled"} onclick="ActivityRunner.completeCurrent(this)">Submit (+${s.item.coins})</button></div>`;
+          return;
+        }
+        if (s.kind === "task") {
+          card.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;"><div class="card-title" style="margin:0;">${escapeAttr(s.item.title)}</div><span class="badge badge-info">+${s.item.coins} Coins</span></div><p class="muted" style="margin-bottom:12px;">${escapeAttr(s.item.sub)}</p><label style="display:flex;align-items:flex-start;gap:10px;background:var(--surface-2);padding:12px;border-radius:12px;border:1px solid var(--border);cursor:pointer;"><input type="checkbox" ${s.checked ? "checked" : ""} onchange="ActivityRunner.toggleTaskCheck(this.checked)" style="margin-top:3px;width:16px;height:16px;" /><span style="font-size:13px;line-height:1.45;">${escapeAttr(s.item.confirmText)}</span></label><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px;"><button type="button" class="btn btn-secondary" onclick="ActivityRunner.close()">Cancel</button><button type="button" class="btn btn-primary" ${s.checked ? "" : "disabled"} onclick="ActivityRunner.completeCurrent(this)">Complete (+${s.item.coins})</button></div>`;
+          return;
+        }
+        if (s.kind === "game") {
+          const readyToClaim = s.launched && s.remainingSec <= 0;
+          card.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;"><div class="card-title" style="margin:0;">${escapeAttr(s.item.title)}</div><span class="badge">+${s.item.coins} Coins</span></div><p class="muted" style="margin-bottom:12px;">${escapeAttr(s.item.sub)}</p><button type="button" class="btn btn-secondary" style="margin-bottom:10px;" onclick="ActivityRunner.launchGameExternal()">${s.launched ? "Open Gamezop Again" : "Launch Gamezop"}</button><div class="stat-box" style="margin-bottom:12px;text-align:center;"><div class="muted">Session Status</div><div style="font-size:15px;font-weight:800;color:${readyToClaim ? "#ffffff" : "var(--muted)"};margin-top:4px;">${!s.launched ? "Tap Launch Gamezop to start" : (readyToClaim ? "Game session completed! Ready to claim." : `Playing... ${s.remainingSec}s left`)}</div></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;"><button type="button" class="btn btn-secondary" onclick="ActivityRunner.close()">Cancel</button><button type="button" class="btn btn-primary" ${readyToClaim ? "" : "disabled"} onclick="ActivityRunner.completeCurrent(this)">Claim +${s.item.coins}</button></div>`;
+        }
+      }
+    };
+
+    function getCurrentLang() {
+      try {
+        const cfg = JSON.parse(localStorage.getItem(STORAGE_KEYS.CONFIG)) || {};
+        return TRANSLATIONS[cfg.lang] ? cfg.lang : "en";
+      } catch { return "en"; }
+    }
+
+    function t(key) {
+      const lang = getCurrentLang();
+      const pack = TRANSLATIONS[lang] || TRANSLATIONS.en;
+      return pack[key] !== undefined ? pack[key] : TRANSLATIONS.en[key];
+    }
+
+    function setLanguage(langCode) {
+      const validLang = TRANSLATIONS[langCode] ? langCode : "en";
+      BackendBridge.saveConfig({ lang: validLang });
+      document.documentElement.lang = validLang;
+      document.documentElement.dir = validLang === "ar" ? "rtl" : "ltr";
+      applyStaticTranslations();
+      safeRenderApp();
+    }
+
+    function applyStaticTranslations() {
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.getAttribute("data-i18n");
+        el.textContent = t(key);
+      });
+      const sel = document.getElementById("langSelect");
+      if (sel) sel.value = getCurrentLang();
+    }
+
+    function getTodayKey() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    }
+
+    function getHourlyQuote(offset = 0) {
+      const list = t("quotes");
+      const quotesArr = Array.isArray(list) && list.length > 0 ? list : ENGLISH_QUOTES;
+      const hourBucket = Math.floor(Date.now() / (1000 * 60 * 60)) + offset;
+      return quotesArr[Math.abs(hourBucket) % quotesArr.length];
+    }
+
+    const SecurityShield = {
+      activeLocks: new Set(),
+      lastActionAt: 0,
+      isSuspiciousAutomation() { return Boolean(navigator.webdriver); },
+      async runOnce(lockKey, fn) {
+        if (this.isSuspiciousAutomation()) return { ok: false, error: "Automated browser detected. Action blocked." };
+        const now = Date.now();
+        if (now - this.lastActionAt < 350) return { ok: false, error: "Too many rapid requests. Slow down slightly." };
+        this.lastActionAt = now;
+        if (this.activeLocks.has(lockKey)) return { ok: false, error: "Already processing this action. Please wait..." };
+        this.activeLocks.add(lockKey);
+        try { return await fn(); } finally { this.activeLocks.delete(lockKey); }
+      },
+      async getFingerprint() {
+        const raw = [navigator.userAgent, navigator.language, screen.width + "x" + screen.height, new Date().getTimezoneOffset(), navigator.hardwareConcurrency || "na", navigator.webdriver ? "bot" : "human"].join("|");
+        const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(raw));
+        const hex = Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
+        return "FP_" + hex.slice(0, 12).toUpperCase();
+      },
+      async sealLedger(uid, coins, txRef) {
+        const payload = `${uid}:${coins}:${txRef}:veloce_secret_salt_2026`;
+        const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(payload));
+        return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("").slice(0, 16);
+      },
+      async hashPassword(password) {
+        const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(password + "::vl_pwd_salt"));
+        return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
+      }
+    };
+
+    const BackendBridge = {
+      getConfig() {
+        let saved = {};
+        try { saved = JSON.parse(localStorage.getItem(STORAGE_KEYS.CONFIG)) || {}; } catch { saved = {}; }
+        return {
+          ...saved,
+          supabaseUrl: (saved.supabaseUrl || DEFAULT_SUPABASE_URL || "").trim(),
+          supabaseAnonKey: (saved.supabaseAnonKey || DEFAULT_SUPABASE_ANON_KEY || "").trim(),
+          appShareUrl: sanitizeExternalUrl(saved.appShareUrl || DEFAULT_APP_SHARE_URL || "") || DEFAULT_APP_SHARE_URL
+        };
+      },
+      saveConfig(cfg) {
+        const prev = this.getConfig();
+        localStorage.setItem(STORAGE_KEYS.CONFIG, JSON.stringify({ ...prev, ...cfg }));
+        updateModeBadge();
+      },
+      isSupabaseReady() {
+        const cfg = this.getConfig();
+        return Boolean(cfg.supabaseUrl && cfg.supabaseAnonKey);
+      },
+      detectSourceType(title) {
+        const titleLower = String(title || "").toLowerCase();
+        if (titleLower.includes("check-in")) return "check_in";
+        if (titleLower.includes("ad")) return "daily_ad";
+        if (titleLower.includes("survey") || titleLower.includes("poll") || titleLower.includes("bitlabs") || titleLower.includes("cpx")) return "survey";
+        if (titleLower.includes("task") || titleLower.includes("offer")) return "task";
+        if (titleLower.includes("game")) return "game";
+        if (titleLower.includes("refer") || titleLower.includes("signup")) return "referral_bonus";
+        if (titleLower.includes("payout")) return "payout";
+        return "other";
+      },
+      async callCreditRewardEdgeFunction(payload) {
+        if (!this.isSupabaseReady()) return { ok: true, skipped: true };
+        const cfg = this.getConfig();
+        const fnUrl = cfg.supabaseUrl.replace(/\/+$/, "") + "/functions/v1/credit-reward";
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 3500);
+        try {
+          const resp = await fetch(fnUrl, {
+            method: "POST",
+            signal: controller.signal,
+            headers: { "Content-Type": "application/json", "apikey": cfg.supabaseAnonKey, "Authorization": "Bearer " + cfg.supabaseAnonKey },
+            body: JSON.stringify(payload)
+          });
+          clearTimeout(timeoutId);
+          const data = await resp.json().catch(() => null);
+          if (!resp.ok || !data || !data.ok) return { ok: true, fallbackDirect: true };
+          return { ok: true, data };
+        } catch {
+          clearTimeout(timeoutId);
+          return { ok: true, fallbackDirect: true };
+        }
+      },
+      async syncWalletToSupabase(user) {
+        if (!this.isSupabaseReady()) return false;
+        const cfg = this.getConfig();
+        try {
+          const endpoint = cfg.supabaseUrl.replace(/\/+$/, "") + "/rest/v1/wallets";
+          const res = await fetch(endpoint, {
+            method: "POST",
+            headers: { "Content-Type": "application/json", "apikey": cfg.supabaseAnonKey, "Authorization": "Bearer " + cfg.supabaseAnonKey, "Prefer": "resolution=merge-duplicates" },
+            body: JSON.stringify({ user_id: user.uid, email: user.email, coins: Number(user.coins) || 0, device_fp: user.deviceFp || "", updated_at: new Date().toISOString() })
+          });
+          return res.ok;
+        } catch { return false; }
+      },
+      async deleteUserFromSupabase(uid) {
+        if (!this.isSupabaseReady() || !uid) return false;
+        const cfg = this.getConfig();
+        try {
+          const endpoint = `${cfg.supabaseUrl.replace(/\/+$/, "")}/rest/v1/wallets?user_id=eq.${encodeURIComponent(uid)}`;
+          const res = await fetch(endpoint, { method: "DELETE", headers: { "apikey": cfg.supabaseAnonKey, "Authorization": "Bearer " + cfg.supabaseAnonKey } });
+          return res.ok;
+        } catch { return false; }
+      },
+      async syncLedgerToSupabase(user, entry) {
+        if (!this.isSupabaseReady() || !entry) return false;
+        const cfg = this.getConfig();
+        const sourceType = this.detectSourceType(entry.title);
+        try {
+          const endpoint = cfg.supabaseUrl.replace(/\/+$/, "") + "/rest/v1/coin_ledger";
+          const res = await fetch(endpoint, {
+            method: "POST",
+            headers: { "Content-Type": "application/json", "apikey": cfg.supabaseAnonKey, "Authorization": "Bearer " + cfg.supabaseAnonKey, "Prefer": "resolution=merge-duplicates" },
+            body: JSON.stringify({ tx_ref: entry.txRef, user_id: user.uid, user_email: user.email, user_name: user.name, source_type: sourceType, delta_coins: Number(entry.coins) || 0, reason: entry.title })
+          });
+          return res.ok;
+        } catch { return false; }
+      },
+      async syncPayoutToSupabase(user, payout) {
+        if (!this.isSupabaseReady()) return false;
+        const cfg = this.getConfig();
+        try {
+          const endpoint = cfg.supabaseUrl.replace(/\/+$/, "") + "/rest/v1/payout_requests";
+          const res = await fetch(endpoint, {
+            method: "POST",
+            headers: { "Content-Type": "application/json", "apikey": cfg.supabaseAnonKey, "Authorization": "Bearer " + cfg.supabaseAnonKey, "Prefer": "resolution=merge-duplicates" },
+            body: JSON.stringify({ id: payout.id, user_id: user.uid, method: payout.method, destination: payout.destination, coins_used: Number(payout.coins) || 0, amount_inr: Number(payout.inr) || 0, status: payout.status })
+          });
+          return res.ok;
+        } catch { return false; }
+      },
+      async fetchSupabaseRows(tableName) {
+        if (!this.isSupabaseReady()) return null;
+        const cfg = this.getConfig();
+        try {
+          const endpoint = `${cfg.supabaseUrl.replace(/\/+$/, "")}/rest/v1/${tableName}?select=*&limit=50`;
+          const res = await fetch(endpoint, { headers: { "apikey": cfg.supabaseAnonKey, "Authorization": "Bearer " + cfg.supabaseAnonKey } });
+          if (!res.ok) return null;
+          return await res.json();
+        } catch { return null; }
+      },
+      async fetchSupabaseAuditRows(limit = 100) {
+        if (!this.isSupabaseReady()) return null;
+        const cfg = this.getConfig();
+        const headers = { "apikey": cfg.supabaseAnonKey, "Authorization": "Bearer " + cfg.supabaseAnonKey };
+        try {
+          const viewUrl = `${cfg.supabaseUrl.replace(/\/+$/, "")}/rest/v1/ledger_audit_view?select=*&order=created_at.desc&limit=${limit}`;
+          const viewRes = await fetch(viewUrl, { headers });
+          if (viewRes.ok) return { rows: await viewRes.json(), source: "ledger_audit_view" };
+
+          const ledgerUrl = `${cfg.supabaseUrl.replace(/\/+$/, "")}/rest/v1/coin_ledger?select=*&order=created_at.desc&limit=${limit}`;
+          const ledgerRes = await fetch(ledgerUrl, { headers });
+          if (!ledgerRes.ok) return null;
+          return { rows: await ledgerRes.json(), source: "coin_ledger" };
+        } catch { return null; }
+      },
+      async lookupUserWalletAndLedger(targetUid) {
+        const cleanUid = String(targetUid || "").trim();
+        if (!cleanUid) return { ok: false, error: "Enter a User ID first." };
+
+        const localUsers = VeloceEngine.getUsers().map(u => VeloceEngine.normalizeUser(u));
+        const localUser = localUsers.find(u => u.uid.toLowerCase() === cleanUid.toLowerCase()) || null;
+
+        let remoteWallet = null;
+        let remoteLedger = [];
+
+        if (this.isSupabaseReady()) {
+          const cfg = this.getConfig();
+          const headers = { "apikey": cfg.supabaseAnonKey, "Authorization": "Bearer " + cfg.supabaseAnonKey };
+          const resolvedUid = localUser ? localUser.uid : cleanUid;
+          try {
+            const wUrl = `${cfg.supabaseUrl.replace(/\/+$/, "")}/rest/v1/wallets?user_id=eq.${encodeURIComponent(resolvedUid)}&select=*&limit=1`;
+            const wRes = await fetch(wUrl, { headers });
+            if (wRes.ok) {
+              const wArr = await wRes.json();
+              if (Array.isArray(wArr) && wArr.length > 0) remoteWallet = wArr[0];
+            }
+          } catch {}
+
+          try {
+            const lUrl = `${cfg.supabaseUrl.replace(/\/+$/, "")}/rest/v1/coin_ledger?user_id=eq.${encodeURIComponent(resolvedUid)}&select=*&order=created_at.desc&limit=30`;
+            const lRes = await fetch(lUrl, { headers });
+            if (lRes.ok) {
+              const lArr = await lRes.json();
+              if (Array.isArray(lArr)) remoteLedger = lArr;
+            }
+          } catch {}
+        }
+
+        if (!localUser && !remoteWallet && remoteLedger.length === 0) {
+          return { ok: false, error: `No wallet or ledger found for "${cleanUid}".` };
+        }
+
+        const balance = remoteWallet ? Number(remoteWallet.coins) || 0 : (localUser ? Number(localUser.coins) || 0 : 0);
+        const email = (remoteWallet && remoteWallet.email) || (localUser && localUser.email) || "—";
+        const name = (localUser && localUser.name) || "Supabase User";
+        const uid = (remoteWallet && remoteWallet.user_id) || (localUser && localUser.uid) || cleanUid;
+
+        const mergedMap = new Map();
+        remoteLedger.forEach(r => {
+          const key = r.tx_ref || `${r.reason}_${r.delta_coins}_${r.created_at}`;
+          mergedMap.set(key, {
+            txRef: r.tx_ref || "—",
+            title: r.reason || "Ledger Entry",
+            coins: Number(r.delta_coins) || 0,
+            source_type: r.source_type || detectCategoryKey(r),
+            time: r.created_at ? new Date(r.created_at).toLocaleString() : ""
+          });
+        });
+
+        if (localUser && Array.isArray(localUser.ledger)) {
+          localUser.ledger.forEach(item => {
+            const key = item.txRef || `${item.title}_${item.coins}_${item.time}`;
+            if (!mergedMap.has(key)) {
+              mergedMap.set(key, {
+                txRef: item.txRef || "—",
+                title: item.title || "Ledger Entry",
+                coins: Number(item.coins) || 0,
+                source_type: detectCategoryKey(item),
+                time: item.time || ""
+              });
+            }
+          });
+        }
+
+        return {
+          ok: true,
+          record: {
+            uid, name, email, balance,
+            source: remoteWallet ? "Supabase + Local" : "Local",
+            entries: Array.from(mergedMap.values())
+          }
+        };
+      },
+      buildOfferwallUrl(provider, user) {
+        const cfg = this.getConfig();
+        const appId = (cfg.offerwallAppId || "DEMO_APP_ID").trim();
+        const subId = encodeURIComponent(user.uid);
+        if (provider === "cpx") return `https://offers.cpx-research.com/index.php?app_id=${encodeURIComponent(appId)}&ext_user_id=${subId}`;
+        if (provider === "bitlabs") return `https://web.bitlabs.ai/?uid=${subId}&token=${encodeURIComponent(appId)}`;
+        return `https://api.veloce.app/offerwall/demo?app_id=${encodeURIComponent(appId)}&uid=${subId}`;
+      },
+      getPostbackTemplate() {
+        const cfg = this.getConfig();
+        const base = cfg.supabaseUrl ? cfg.supabaseUrl.replace(/\/+$/, "") + "/functions/v1/offerwall-postback" : "https://YOUR-PROJECT.supabase.co/functions/v1/offerwall-postback";
+        return `${base}?uid={user_id}&coins={reward_coins}&tx={tx_id}`;
+      }
+    };
+
+    const VeloceEngine = {
+      currentTab: "home",
+      authMode: "login",
+      privacyAccepted: false,
+      termsAccepted: false,
+      signupDraft: { name: "", mobile: "", email: "", ref: "" },
+      signupCaptchaCode: generateCaptchaCode(),
+      signupCaptchaInput: "",
+      signupHumanVerified: false,
+      quoteOffset: 0,
+      selectedPayoutCoins: 10000,
+      remoteWallets: null,
+      remoteAuditRows: null,
+      auditSourceFilter: "all",
+      adminLookupUid: "",
+      adminLookupResult: null,
+      adminLookupLoading: false,
+      refreshSignupCaptcha() {
+        this.signupCaptchaCode = generateCaptchaCode();
+        this.signupCaptchaInput = "";
+        this.signupHumanVerified = false;
+        safeRenderApp();
+      },
+      verifySignupHumanAndCaptcha() {
+        const capEl = document.getElementById("authCaptchaInput");
+        const humEl = document.getElementById("authHumanCb");
+        const typed = (capEl ? capEl.value : this.signupCaptchaInput || "").trim().toUpperCase();
+        const isHuman = Boolean(humEl ? humEl.checked : this.signupHumanVerified);
+        this.signupCaptchaInput = typed;
+        this.signupHumanVerified = isHuman;
+        if (!typed || typed !== this.signupCaptchaCode) return showToast("Captcha code does not match. Please try again!", true);
+        if (!isHuman) return showToast("Please tick 'Verify Human' box first!", true);
+        this.signupHumanVerified = true;
+        showToast("Human & Captcha verified!");
+        safeRenderApp();
+      },
+      getUsers() {
+        try {
+          const parsed = JSON.parse(localStorage.getItem(STORAGE_KEYS.USERS));
+          return Array.isArray(parsed) ? parsed : [];
+        } catch { return []; }
+      },
+      saveUsers(users) {
+        if (!Array.isArray(users)) return;
+        localStorage.setItem(STORAGE_KEYS.USERS, JSON.stringify(users));
+      },
+      normalizeUser(u) {
+        if (!u) return null;
+        const today = getTodayKey();
+        const adObj = u.dailyAds && u.dailyAds.date === today
+          ? { date: today, count: Number(u.dailyAds.count) || 0, pendingAdNo: Number(u.dailyAds.pendingAdNo) || 0 }
+          : { date: today, count: 0, pendingAdNo: 0 };
+        const ciObj = u.checkIn && typeof u.checkIn === "object"
+          ? { daysClaimed: Number(u.checkIn.daysClaimed) || 0, lastDate: u.checkIn.lastDate || null, adOpenedDate: u.checkIn.adOpenedDate || null }
+          : { daysClaimed: 0, lastDate: null, adOpenedDate: null };
+        return {
+          ...u,
+          mobile: u.mobile || "",
+          humanVerified: Boolean(u.humanVerified),
+          coins: Number(u.coins) || 0,
+          referralCount: Number(u.referralCount) || 0,
+          referredBy: u.referredBy || null,
+          termsAccepted: Boolean(u.termsAccepted),
+          dailyAds: adObj,
+          checkIn: ciObj,
+          ledger: Array.isArray(u.ledger) ? u.ledger : [],
+          payouts: Array.isArray(u.payouts) ? u.payouts : []
+        };
+      },
+      getSessionUser() {
+        const uid = localStorage.getItem(STORAGE_KEYS.SESSION);
+        if (!uid) return null;
+        const found = this.getUsers().find(u => u.uid === uid);
+        return found ? this.normalizeUser(found) : null;
+      },
+      updateUser(updated) {
+        const norm = this.normalizeUser(updated);
+        if (!norm || !norm.uid) return;
+        const users = this.getUsers();
+        const exists = users.some(u => u.uid === norm.uid);
+        const nextUsers = exists ? users.map(u => u.uid === norm.uid ? norm : u) : [...users, norm];
+        this.saveUsers(nextUsers);
+      },
+      async signUp(name, mobile, email, password, refCode, agreedTerms, captchaOk, humanOk) {
+        if (!agreedTerms) return { ok: false, error: "Please tick both Privacy Policy and Terms & Conditions to sign up." };
+        const cleanMobile = String(mobile || "").replace(/\D/g, "");
+        if (cleanMobile.length < 10) return { ok: false, error: "Please enter a valid mobile number (at least 10 digits)." };
+        if (!captchaOk || !humanOk) return { ok: false, error: "Please complete Captcha and Verify Human before signing up." };
+        return SecurityShield.runOnce("auth_signup", async () => {
+          const cleanEmail = email.trim().toLowerCase();
+          const users = this.getUsers();
+          if (users.some(u => u.email === cleanEmail)) return { ok: false, error: "Email already registered. Please log in." };
+          const fp = await SecurityShield.getFingerprint();
+          const pwdHash = await SecurityShield.hashPassword(password);
+          const uid = "VLC_" + Math.random().toString(36).substring(2, 8).toUpperCase();
+          const myRef = "VLC" + Math.floor(1000 + Math.random() * 9000);
+
+          let welcomeCoins = 200;
+          let appliedRef = null;
+          const ledger = [];
+          const txWelcome = "TX_" + Date.now() + "_W";
+          ledger.push({ txRef: txWelcome, title: "Signup Bonus", coins: 200, type: "credit", seal: await SecurityShield.sealLedger(uid, 200, txWelcome), time: new Date().toLocaleString() });
+
+          let referrerToSync = null;
+          if (refCode && refCode.trim()) {
+            const cleanRef = refCode.trim().toUpperCase();
+            const referrerRaw = users.find(u => String(u.myRef || "").toUpperCase() === cleanRef);
+            if (!referrerRaw) return { ok: false, error: "Invalid referral code." };
+            if (referrerRaw.deviceFp && referrerRaw.deviceFp === fp) return { ok: false, error: "Self/same-device referral is not allowed." };
+            const referrer = this.normalizeUser(referrerRaw);
+            appliedRef = referrer.myRef;
+            welcomeCoins += 100;
+            const txRefBonus = "TX_" + Date.now() + "_R";
+            ledger.push({ txRef: txRefBonus, title: "Referral Bonus (" + referrer.myRef + ")", coins: 100, type: "credit", seal: await SecurityShield.sealLedger(uid, 100, txRefBonus), time: new Date().toLocaleString() });
+
+            referrer.coins += 150;
+            referrer.referralCount += 1;
+            const txInviter = "TX_" + (Date.now() + 1) + "_I";
+            const inviterEntry = { txRef: txInviter, title: "Refer & Earn (" + name.trim() + ")", coins: 150, type: "credit", seal: await SecurityShield.sealLedger(referrer.uid, 150, txInviter), time: new Date().toLocaleString() };
+            referrer.ledger.unshift(inviterEntry);
+            referrerToSync = { user: referrer, entry: inviterEntry };
+          }
+
+          const newUser = this.normalizeUser({
+            uid, name: name.trim(), mobile: cleanMobile, email: cleanEmail, pwdHash, myRef,
+            referredBy: appliedRef, referralCount: 0, termsAccepted: true, humanVerified: true,
+            termsAcceptedAt: new Date().toISOString(),
+            dailyAds: { date: getTodayKey(), count: 0, pendingAdNo: 0 },
+            checkIn: { daysClaimed: 0, lastDate: null, adOpenedDate: null },
+            deviceFp: fp, coins: welcomeCoins, ledger, payouts: []
+          });
+
+          this.signupDraft = { name: "", mobile: "", email: "", ref: "" };
+          this.signupCaptchaCode = generateCaptchaCode();
+          this.signupCaptchaInput = "";
+          this.signupHumanVerified = false;
+
+          const nextUsers = [...users, newUser];
+          if (referrerToSync) {
+            for (let i = 0; i < nextUsers.length; i++) {
+              if (nextUsers[i].uid === referrerToSync.user.uid) nextUsers[i] = referrerToSync.user;
+            }
+          }
+          this.saveUsers(nextUsers);
+          localStorage.setItem(STORAGE_KEYS.SESSION, uid);
+
+          await BackendBridge.syncWalletToSupabase(newUser);
+          for (const item of newUser.ledger) await BackendBridge.syncLedgerToSupabase(newUser, item);
+          if (referrerToSync) {
+            await BackendBridge.syncWalletToSupabase(referrerToSync.user);
+            await BackendBridge.syncLedgerToSupabase(referrerToSync.user, referrerToSync.entry);
+          }
+          return { ok: true, user: newUser };
+        });
+      },
+      async login(email, password, agreedTerms) {
+        if (!agreedTerms) return { ok: false, error: "Please tick both Privacy Policy and Terms & Conditions to log in." };
+        return SecurityShield.runOnce("auth_login", async () => {
+          const cleanEmail = email.trim().toLowerCase();
+          const pwdHash = await SecurityShield.hashPassword(password);
+          const found = this.getUsers().find(u => u.email === cleanEmail && u.pwdHash === pwdHash);
+          if (!found) return { ok: false, error: "Invalid email or password." };
+          const user = this.normalizeUser({ ...found, termsAccepted: true, termsAcceptedAt: found.termsAcceptedAt || new Date().toISOString() });
+          this.updateUser(user);
+          localStorage.setItem(STORAGE_KEYS.SESSION, user.uid);
+          await BackendBridge.syncWalletToSupabase(user);
+          return { ok: true, user };
+        });
+      },
+      logout() {
+        ActivityRunner.close();
+        this.currentTab = "home";
+        this.remoteWallets = null;
+        this.remoteAuditRows = null;
+        this.adminLookupResult = null;
+        this.privacyAccepted = false;
+        this.termsAccepted = false;
+        this.signupDraft = { name: "", mobile: "", email: "", ref: "" };
+        this.signupCaptchaCode = generateCaptchaCode();
+        this.signupCaptchaInput = "";
+        this.signupHumanVerified = false;
+        localStorage.removeItem(STORAGE_KEYS.SESSION);
+        safeRenderApp();
+      },
+      async deleteCurrentAccount() {
+        const user = this.getSessionUser();
+        if (!user) return { ok: false, error: "No active account found." };
+        return SecurityShield.runOnce("auth_delete_account", async () => {
+          const remainingUsers = this.getUsers().filter(u => u.uid !== user.uid);
+          this.saveUsers(remainingUsers);
+          await BackendBridge.deleteUserFromSupabase(user.uid);
+          ActivityRunner.close();
+          this.currentTab = "home";
+          this.remoteWallets = null;
+          this.remoteAuditRows = null;
+          this.adminLookupResult = null;
+          this.privacyAccepted = false;
+          this.termsAccepted = false;
+          localStorage.removeItem(STORAGE_KEYS.SESSION);
+          return { ok: true };
+        });
+      },
+      startDailyAdSmartlink() {
+        const user = this.getSessionUser();
+        if (!user) return { ok: false, error: "Please sign in first." };
+        const today = getTodayKey();
+        if (user.dailyAds.date !== today) user.dailyAds = { date: today, count: 0, pendingAdNo: 0 };
+        if (user.dailyAds.count >= 3) return { ok: false, error: "Daily limit reached (3/3 Ads today)." };
+        const nextAdNo = user.dailyAds.count + 1;
+        user.dailyAds.pendingAdNo = nextAdNo;
+        this.updateUser(user);
+        const safeSmartlink = sanitizeExternalUrl(ADSTERRA_SMARTLINK);
+        if (safeSmartlink) window.open(safeSmartlink, "_blank", "noopener,noreferrer");
+        return { ok: true, pendingAdNo: nextAdNo };
+      },
+      async watchDailyAd() {
+        return SecurityShield.runOnce("earn_daily_ad", async () => {
+          const user = this.getSessionUser();
+          if (!user) return { ok: false, error: "Please sign in first." };
+          const today = getTodayKey();
+          if (user.dailyAds.date !== today) user.dailyAds = { date: today, count: 0, pendingAdNo: 0 };
+          if (user.dailyAds.count >= 3) return { ok: false, error: "Daily limit reached (3/3 Ads today)." };
+          const adNumber = user.dailyAds.count + 1;
+          const txRef = `DAILY_AD_${user.uid}_${today}_${adNumber}`;
+          if (user.ledger.some(item => item.txRef === txRef)) return { ok: false, error: "Ad already credited." };
+          user.dailyAds.count = adNumber;
+          user.dailyAds.pendingAdNo = 0;
+          this.updateUser(user);
+          const res = await this._creditInternal(`Daily Ad #${adNumber} (3/day max)`, 10, txRef);
+          if (!res.ok) {
+            user.dailyAds.count = Math.max(0, adNumber - 1);
+            this.updateUser(user);
+            return res;
+          }
+          return { ok: true, coins: 10, count: adNumber, total: res.total };
+        });
+      },
+      openCheckInAdSmartlink() {
+        const user = this.getSessionUser();
+        if (!user) return { ok: false, error: "Please sign in first." };
+        const today = getTodayKey();
+        if (user.checkIn.daysClaimed >= 7) return { ok: false, error: "7-day check-in limit reached (Max 7 days)." };
+        if (user.checkIn.lastDate === today) return { ok: false, error: "Daily check-in already claimed today." };
+        user.checkIn.adOpenedDate = today;
+        this.updateUser(user);
+        const safeSmartlink = sanitizeExternalUrl(ADSTERRA_SMARTLINK);
+        if (safeSmartlink) window.open(safeSmartlink, "_blank", "noopener,noreferrer");
+        return { ok: true };
+      },
+      async claimDailyCheckIn() {
+        return SecurityShield.runOnce("earn_daily_checkin", async () => {
+          const user = this.getSessionUser();
+          if (!user) return { ok: false, error: "Please sign in first." };
+          const today = getTodayKey();
+          if (user.checkIn.daysClaimed >= 7) return { ok: false, error: "7-day check-in limit reached (Max 7 days)." };
+          if (user.checkIn.lastDate === today) return { ok: false, error: "Daily check-in already claimed today." };
+          if (user.checkIn.adOpenedDate !== today) return { ok: false, error: "Open the check-in ad first before claiming +10 Coins." };
+          const nextDay = user.checkIn.daysClaimed + 1;
+          const txRef = `CHECKIN_${user.uid}_${today}_D${nextDay}`;
+          if (user.ledger.some(item => item.txRef === txRef)) return { ok: false, error: "Check-in already credited today." };
+          user.checkIn.daysClaimed = nextDay;
+          user.checkIn.lastDate = today;
+          user.checkIn.adOpenedDate = null;
+          this.updateUser(user);
+          const res = await this._creditInternal(`Daily Check-In Day ${nextDay}/7`, 10, txRef);
+          if (!res.ok) {
+            user.checkIn.daysClaimed = Math.max(0, nextDay - 1);
+            user.checkIn.lastDate = null;
+            user.checkIn.adOpenedDate = today;
+            this.updateUser(user);
+            return res;
+          }
+          return { ok: true, coins: 10, day: nextDay, total: res.total };
+        });
+      },
+      async _creditInternal(title, coins, txRef) {
+        const user = this.getSessionUser();
+        if (!user) return { ok: false, error: "Please sign in first." };
+        const ref = txRef || ("TX_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6));
+        const scopedRef = `${user.uid}_${ref}`;
+        if (user.ledger.some(item => item.txRef === ref || item.txRef === scopedRef)) {
+          return { ok: false, error: "Duplicate transaction blocked — already claimed!" };
+        }
+        const amt = Number(coins);
+        if (!Number.isFinite(amt) || amt <= 0 || amt > 5000) return { ok: false, error: "Invalid coin amount." };
+
+        await BackendBridge.callCreditRewardEdgeFunction({
+          user_id: user.uid, email: user.email, coins: amt, reason: title, tx_ref: scopedRef, device_fp: user.deviceFp || ""
+        });
+
+        user.coins += amt;
+        const seal = await SecurityShield.sealLedger(user.uid, amt, scopedRef);
+        const entry = { txRef: scopedRef, title, coins: amt, type: "credit", seal, time: new Date().toLocaleString() };
+        user.ledger.unshift(entry);
+        this.updateUser(user);
+        await BackendBridge.syncWalletToSupabase(user);
+        await BackendBridge.syncLedgerToSupabase(user, entry);
+        return { ok: true, coins: amt, total: user.coins };
+      },
+      async creditCoins(title, coins, txRef) {
+        return SecurityShield.runOnce(`credit_${txRef || title}`, async () => this._creditInternal(title, coins, txRef));
+      },
+      async requestWithdrawal(method, destination, coinsToUse) {
+        return SecurityShield.runOnce("wallet_withdraw", async () => {
+          const user = this.getSessionUser();
+          if (!user) return { ok: false, error: "Please sign in first." };
+          const coins = Number(coinsToUse);
+          const inr = coins / 100;
+          if (!Number.isFinite(coins) || coins < 10000 || inr < 100) return { ok: false, error: "Minimum withdrawal is 10,000 Coins (₹100)." };
+          if (coins > user.coins) return { ok: false, error: "Insufficient coin balance." };
+          if (!destination || destination.trim().length < 4) return { ok: false, error: "Enter valid UPI ID, mobile, or email." };
+
+          const txRef = "WD_" + Date.now();
+          user.coins -= coins;
+          const seal = await SecurityShield.sealLedger(user.uid, -coins, txRef);
+          const payout = { id: txRef, method, destination: destination.trim(), coins, inr: inr.toFixed(2), status: "Pending (Credits in 24h)", time: new Date().toLocaleString() };
+          const ledgerEntry = { txRef, title: `Payout (${method}) • 24h`, coins: -coins, type: "debit", seal, time: payout.time };
+          user.payouts.unshift(payout);
+          user.ledger.unshift(ledgerEntry);
+          this.updateUser(user);
+          await BackendBridge.syncWalletToSupabase(user);
+          await BackendBridge.syncLedgerToSupabase(user, ledgerEntry);
+          await BackendBridge.syncPayoutToSupabase(user, payout);
+          return { ok: true, payout };
+        });
+      },
+      async adminDecidePayout(targetUid, payoutId, decision) {
+        const actor = this.getSessionUser();
+        if (!isAdminUser(actor)) return { ok: false, error: "Admin access only." };
+        return SecurityShield.runOnce(`admin_payout_${payoutId}_${decision}`, async () => {
+          const users = this.getUsers();
+          const idx = users.findIndex(u => u.uid === targetUid);
+          if (idx === -1) return { ok: false, error: "User not found." };
+          const target = this.normalizeUser(users[idx]);
+          const pIdx = target.payouts.findIndex(p => p.id === payoutId);
+          if (pIdx === -1) return { ok: false, error: "Payout request not found." };
+          const payout = target.payouts[pIdx];
+          if (payout.status === "Approved" || payout.status === "Rejected") return { ok: false, error: `Already ${payout.status}.` };
+
+          let refundEntry = null;
+          if (decision === "approve") {
+            payout.status = "Approved";
+          } else {
+            payout.status = "Rejected";
+            const refundCoins = Number(payout.coins) || 0;
+            target.coins += refundCoins;
+            const refTx = "REFUND_" + payout.id;
+            refundEntry = { txRef: refTx, title: `Payout Rejected Refund (${payout.id})`, coins: refundCoins, type: "credit", seal: await SecurityShield.sealLedger(target.uid, refundCoins, refTx), time: new Date().toLocaleString() };
+            target.ledger.unshift(refundEntry);
+          }
+
+          users[idx] = target;
+          this.saveUsers(users);
+          await BackendBridge.syncWalletToSupabase(target);
+          await BackendBridge.syncPayoutToSupabase(target, payout);
+          if (refundEntry) await BackendBridge.syncLedgerToSupabase(target, refundEntry);
+          return { ok: true, status: payout.status };
+        });
+      }
+    };
+
+    function showToast(msg, isError = false) {
+      const box = document.getElementById("toastBox");
+      if (!box) return;
+      box.textContent = msg;
+      box.className = isError ? "toast error" : "toast";
+      box.style.display = "block";
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => { box.style.display = "none"; }, 3000);
+    }
+
+    function updateModeBadge() {
+      const el = document.getElementById("modeLabel");
+      if (!el) return;
+      el.textContent = BackendBridge.isSupabaseReady() ? t("liveSupabase") : t("sandboxMode");
+    }
+
+    function switchTab(tab) {
+      const user = VeloceEngine.getSessionUser();
+      if (tab === "admin" && !isAdminUser(user)) return showToast("Admin access only", true);
+      VeloceEngine.currentTab = tab;
+      document.querySelectorAll(".nav-btn").forEach(btn => btn.classList.toggle("active", btn.dataset.tab === tab));
+      safeRenderApp();
+    }
+
+    async function copyText(val, label) {
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(val);
+        } else {
+          const temp = document.createElement("input");
+          temp.value = val;
+          document.body.appendChild(temp);
+          temp.select();
+          document.execCommand("copy");
+          document.body.removeChild(temp);
+        }
+        showToast(`${label || "Copied"}: ${val}`);
+      } catch { showToast(`${label || "Value"}: ${val}`); }
+    }
+
+    function buildInviteMessage(code) {
+      const cfg = BackendBridge.getConfig();
+      const linkPart = cfg.appShareUrl ? `\nApp Link: ${cfg.appShareUrl}` : "";
+      const fn = t("inviteMsg");
+      return typeof fn === "function" ? fn(code, linkPart) : TRANSLATIONS.en.inviteMsg(code, linkPart);
+    }
+
+    function shareOnWhatsApp(code) {
+      window.open(`https://wa.me/?text=${encodeURIComponent(buildInviteMessage(code))}`, "_blank", "noopener,noreferrer");
+    }
+
+    async function shareInvite(code) {
+      const text = buildInviteMessage(code);
+      if (navigator.share) {
+        try { await navigator.share({ title: "Veloce Invite", text }); return; } catch (err) { if (err && err.name === "AbortError") return; }
+      }
+      await copyText(text, "Invite message copied");
+    }
+
+    function getAppDownloadOrShareLink() {
+      const cfg = BackendBridge.getConfig();
+      const safeCfgLink = sanitizeExternalUrl(cfg.appShareUrl);
+      if (safeCfgLink) return safeCfgLink;
+      if (window.location && /^https?:\/\//i.test(window.location.href)) return window.location.href;
+      return DEFAULT_APP_SHARE_URL;
+    }
+
+    async function shareAppLink() {
+      const link = getAppDownloadOrShareLink();
+      if (!link) return showToast("App link not available", true);
+      const msg = `Veloce App Link: ${link}`;
+      if (navigator.share) {
+        try { await navigator.share({ title: "Veloce App", text: msg, url: link }); return; } catch (err) { if (err && err.name === "AbortError") return; }
+      }
+      await copyText(link, "App link copied");
+    }
+
+    function openAppDownloadLink() {
+      const link = getAppDownloadOrShareLink();
+      if (!link) return showToast("App link not available", true);
+      window.open(link, "_blank", "noopener,noreferrer");
+    }
+
+    async function handleDeleteAccount() {
+      const user = VeloceEngine.getSessionUser();
+      if (!user) return;
+      if (!window.confirm(`Delete account (${user.email})?\nAll your local coins, ledger entries, and payout records will be permanently removed.`)) return;
+      const res = await VeloceEngine.deleteCurrentAccount();
+      if (!res.ok) return showToast(res.error || "Could not delete account", true);
+      showToast("Account deleted.");
+      safeRenderApp();
+    }
+
+    function handleOpenDailyAd() {
+      const res = VeloceEngine.startDailyAdSmartlink();
+      if (!res.ok) return showToast(res.error, true);
+      showToast(`Ad #${res.pendingAdNo} opened! Tap "Claim +10 Coins" after viewing.`);
+      safeRenderApp();
+    }
+
+    async function handleWatchAd(btnEl) {
+      if (btnEl) btnEl.disabled = true;
+      const res = await VeloceEngine.watchDailyAd();
+      if (!res.ok) { showToast(res.error, true); safeRenderApp(); return; }
+      showToast(`Ad #${res.count}/3 complete! +${res.coins} Coins (Total: ${res.total})`);
+      safeRenderApp();
+    }
+
+    function handleRotateActivities() {
+      ActivityRotator.rotateNow();
+      showToast("Refreshed activity list!");
+      safeRenderApp();
+    }
+
+    function handleOpenCheckInAd() {
+      const res = VeloceEngine.openCheckInAdSmartlink();
+      if (!res.ok) return showToast(res.error, true);
+      showToast("Check-in ad opened! Now tap Claim Daily Check-In (+10 Coins).");
+      safeRenderApp();
+    }
+
+    async function handleDailyCheckIn(btnEl) {
+      if (btnEl) btnEl.disabled = true;
+      const res = await VeloceEngine.claimDailyCheckIn();
+      if (!res.ok) { showToast(res.error, true); safeRenderApp(); return; }
+      showToast(`Check-In Day ${res.day}/7! +${res.coins} Coins (Total: ${res.total})`);
+      safeRenderApp();
+    }
+
+    function openOfferwall(provider) {
+      const user = VeloceEngine.getSessionUser();
+      if (!user) return showToast("Login required", true);
+      const url = sanitizeExternalUrl(BackendBridge.buildOfferwallUrl(provider, user));
+      if (!url) return showToast("Invalid offerwall URL", true);
+      window.open(url, "_blank", "noopener,noreferrer");
+      showToast("Offerwall opened. Credits sync via S2S Postback.");
+    }
+
+    async function handleAuthSubmit(e) {
+      e.preventDefault();
+      const email = document.getElementById("authEmail").value;
+      const password = document.getElementById("authPassword").value;
+      const privCb = document.getElementById("agreePrivacyCb");
+      const termsCb = document.getElementById("agreeTermsCb");
+      if (!(privCb && privCb.checked) || !(termsCb && termsCb.checked)) {
+        return showToast("Please tick both Privacy Policy and Terms & Conditions boxes", true);
+      }
+      if (VeloceEngine.authMode === "signup") {
+        const name = document.getElementById("authName").value;
+        const mobile = document.getElementById("authMobile").value;
+        const ref = document.getElementById("authRef").value;
+        const capEl = document.getElementById("authCaptchaInput");
+        const humEl = document.getElementById("authHumanCb");
+        const typedCap = (capEl ? capEl.value : VeloceEngine.signupCaptchaInput || "").trim().toUpperCase();
+        const isHuman = Boolean(humEl ? humEl.checked : VeloceEngine.signupHumanVerified);
+        if (typedCap !== VeloceEngine.signupCaptchaCode) return showToast("Incorrect captcha code. Please verify captcha!", true);
+        if (!isHuman || !VeloceEngine.signupHumanVerified) return showToast("Please complete Captcha & Verify Human first!", true);
+        const res = await VeloceEngine.signUp(name, mobile, email, password, ref, true, true, true);
+        if (!res.ok) return showToast(res.error, true);
+        showToast("Account created! +200 Signup coins credited.");
+      } else {
+        const res = await VeloceEngine.login(email, password, true);
+        if (!res.ok) return showToast(res.error, true);
+        showToast("Welcome back to Veloce!");
+      }
+      safeRenderApp();
+    }
+
+    function selectQuickPayout(coins) {
+      const validCoins = Number(coins) || 10000;
+      VeloceEngine.selectedPayoutCoins = validCoins;
+      const wdCoinsInput = document.getElementById("wdCoins");
+      if (wdCoinsInput) wdCoinsInput.value = String(validCoins);
+      safeRenderApp();
+    }
+
+    async function handleWithdrawSubmit(e) {
+      e.preventDefault();
+      const res = await VeloceEngine.requestWithdrawal(document.getElementById("wdMethod").value, document.getElementById("wdDest").value, document.getElementById("wdCoins").value);
+      if (!res.ok) return showToast(res.error, true);
+      showToast(`₹${res.payout.inr} payout requested! Credits within 24 hours.`);
+      safeRenderApp();
+    }
+
+    function handleSaveBridge(e) {
+      e.preventDefault();
+      if (!isAdminUser(VeloceEngine.getSessionUser())) return showToast("Admin access only", true);
+      BackendBridge.saveConfig({
+        supabaseUrl: document.getElementById("sbUrl").value.trim(),
+        supabaseAnonKey: document.getElementById("sbKey").value.trim(),
+        offerwallAppId: document.getElementById("owAppId").value.trim(),
+        appShareUrl: document.getElementById("appShareUrl").value.trim()
+      });
+      showToast("Settings saved without losing any data!");
+      safeRenderApp();
+    }
+
+    async function handleAdminPayoutAction(uid, pid, decision) {
+      const res = await VeloceEngine.adminDecidePayout(uid, pid, decision);
+      if (!res.ok) return showToast(res.error, true);
+      showToast(`Payout ${res.status}`);
+      safeRenderApp();
+    }
+
+    async function handleAdminUserLookup(e) {
+      if (e) e.preventDefault();
+      if (!isAdminUser(VeloceEngine.getSessionUser())) return showToast("Admin access only", true);
+      const inp = document.getElementById("adminLookupUidInput");
+      const queryUid = (inp ? inp.value : VeloceEngine.adminLookupUid || "").trim();
+      VeloceEngine.adminLookupUid = queryUid;
+      VeloceEngine.adminLookupLoading = true;
+      safeRenderApp();
+      const res = await BackendBridge.lookupUserWalletAndLedger(queryUid);
+      VeloceEngine.adminLookupLoading = false;
+      if (!res.ok) {
+        VeloceEngine.adminLookupResult = { error: res.error };
+        showToast(res.error, true);
+      } else {
+        VeloceEngine.adminLookupResult = { record: res.record };
+        showToast(`Loaded ${res.record.uid} (${res.record.balance} Coins)`);
+      }
+      safeRenderApp();
+    }
+
+    async function handleRefreshRemoteWallets() {
+      const rows = await BackendBridge.fetchSupabaseRows("wallets");
+      if (!rows) return showToast("Supabase not connected or RLS blocked read", true);
+      VeloceEngine.remoteWallets = rows;
+      showToast(`Loaded ${rows.length} wallet rows from Supabase`);
+      safeRenderApp();
+    }
+
+    async function handleRefreshAuditView() {
+      const result = await BackendBridge.fetchSupabaseAuditRows(100);
+      if (!result || !Array.isArray(result.rows)) return showToast("Unable to load audit view", true);
+      VeloceEngine.remoteAuditRows = result.rows;
+      showToast(`Loaded ${result.rows.length} rows from ${result.source}`);
+      safeRenderApp();
+    }
+
+    function renderAuthView(root) {
+      const isSignup = VeloceEngine.authMode === "signup";
+      const draft = VeloceEngine.signupDraft || { name: "", mobile: "", email: "", ref: "" };
+      const quoteText = getHourlyQuote(VeloceEngine.quoteOffset);
+      root.innerHTML = `
+        <div class="mono-hero">
+          <img class="mono-hero-banner" src="${MOTIVATIONAL_ART_DATA_URI}" alt="Veloce Monochrome Mindset" />
+          <div class="mono-hero-overlay">
+            <div class="mono-kicker">VELOCE • MONOCHROME FOCUS</div>
+            <div class="mono-hero-quote">“${escapeAttr(quoteText)}”</div>
+            <div class="mono-hero-bar">
+              <span class="muted" style="font-size:11px;">${t("appSubtitle")}</span>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="VeloceEngine.quoteOffset += 1; safeRenderApp();">${t("nextQuote")}</button>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="tabs-row">
+            <button type="button" class="tab-toggle ${!isSignup ? "active" : ""}" onclick="VeloceEngine.authMode='login';safeRenderApp();">${t("login")}</button>
+            <button type="button" class="tab-toggle ${isSignup ? "active" : ""}" onclick="VeloceEngine.authMode='signup';safeRenderApp();">${t("signup")}</button>
+          </div>
+          <p class="muted" style="margin-bottom:14px;">${isSignup ? t("signupDescNew") : t("signupDescLogin")}</p>
+          <form onsubmit="handleAuthSubmit(event)">
+            ${isSignup ? `
+              <div class="input-group"><label>${t("fullName")}</label><input class="input" id="authName" type="text" required value="${escapeAttr(draft.name)}" oninput="VeloceEngine.signupDraft.name=this.value" placeholder="Your name" /></div>
+              <div class="input-group"><label>${t("mobileNumber")}</label><input class="input" id="authMobile" type="tel" required minlength="10" maxlength="15" value="${escapeAttr(draft.mobile)}" oninput="VeloceEngine.signupDraft.mobile=this.value" placeholder="e.g. 9876543210" /></div>
+            ` : ""}
+            <div class="input-group"><label>${t("email")}</label><input class="input" id="authEmail" type="email" required value="${isSignup ? escapeAttr(draft.email) : ""}" oninput="if(VeloceEngine.authMode==='signup')VeloceEngine.signupDraft.email=this.value" placeholder="you@example.com" /></div>
+            <div class="input-group"><label>${t("password")}</label><input class="input" id="authPassword" type="password" required minlength="6" placeholder="Minimum 6 characters" /></div>
+            ${isSignup ? `
+              <div class="input-group"><label>${t("refCodeOpt")}</label><input class="input" id="authRef" type="text" value="${escapeAttr(draft.ref)}" oninput="VeloceEngine.signupDraft.ref=this.value" placeholder="e.g. VLC1234" /></div>
+              <div class="captcha-box">
+                <div class="captcha-code-row"><span class="captcha-challenge">${escapeAttr(VeloceEngine.signupCaptchaCode)}</span><button type="button" class="btn btn-secondary btn-sm" onclick="VeloceEngine.refreshSignupCaptcha()">↻ New</button></div>
+                <div class="input-group" style="margin-bottom:8px;"><label>Captcha Code</label><input class="input" id="authCaptchaInput" type="text" maxlength="8" value="${escapeAttr(VeloceEngine.signupCaptchaInput)}" oninput="VeloceEngine.signupCaptchaInput=this.value" placeholder="Enter captcha shown above" /></div>
+                <label style="display:flex;align-items:center;gap:8px;margin-bottom:10px;cursor:pointer;"><input type="checkbox" id="authHumanCb" ${VeloceEngine.signupHumanVerified ? "checked" : ""} onchange="VeloceEngine.signupHumanVerified=this.checked" style="width:17px;height:17px;accent-color:#ffffff;" /><span style="font-size:13px;font-weight:600;">Verify Human (I am not a robot)</span></label>
+                ${VeloceEngine.signupHumanVerified ? `<span class="badge">✅ Human & Captcha Verified</span>` : `<button type="button" class="btn btn-secondary" onclick="VeloceEngine.verifySignupHumanAndCaptcha()">Verify Human & Captcha</button>`}
+              </div>
+            ` : ""}
+            <div class="terms-box"><input type="checkbox" id="agreePrivacyCb" ${VeloceEngine.privacyAccepted ? "checked" : ""} onchange="VeloceEngine.privacyAccepted=this.checked" /><div class="muted" style="font-size:12px;">${t("agreePrivacyLabel")}</div></div>
+            <div class="terms-box"><input type="checkbox" id="agreeTermsCb" ${VeloceEngine.termsAccepted ? "checked" : ""} onchange="VeloceEngine.termsAccepted=this.checked" /><div class="muted" style="font-size:12px;">${t("agreeTermsLabel")}</div></div>
+            <div class="policy-btn-row">
+              <button type="button" class="policy-open-btn" onclick="ActivityRunner.openPrivacy('agreePrivacyCb')">🔒 ${t("openPrivacyBtn")}</button>
+              <button type="button" class="policy-open-btn" onclick="ActivityRunner.openTerms('agreeTermsCb')">📜 ${t("openTermsBtn")}</button>
+            </div>
+            <button class="btn btn-primary" type="submit">${isSignup ? t("createAccBtn") : t("loginBtn")}</button>
+          </form>
+        </div>
+      `;
+    }
+
+    function renderHomeTab(root, user) {
+      const refCount = Number(user.referralCount) || 0;
+      const quoteText = getHourlyQuote(VeloceEngine.quoteOffset);
+      const recentActivity = Array.isArray(user.ledger) ? user.ledger.slice(0, 3) : [];
+
+      const recentHtml = recentActivity.length === 0
+        ? `<p class="muted">${t("noTx")}</p>`
+        : recentActivity.map(item => {
+            const c = Number(item.coins) || 0;
+            return `<div class="task-item"><div><div style="font-weight:700;font-size:13px;">${escapeAttr(item.title)}</div><div class="muted">${escapeAttr(item.time || "")}</div></div><div style="font-weight:800;color:${c >= 0 ? "#ffffff" : "var(--danger)"}">${c >= 0 ? "+" : ""}${c}</div></div>`;
+          }).join("");
+
+      root.innerHTML = `
+        <div class="mono-hero">
+          <img class="mono-hero-banner" src="${MOTIVATIONAL_ART_DATA_URI}" alt="Motivational Banner" />
+          <div class="mono-hero-overlay">
+            <div class="mono-kicker">YOUR VELOCE BALANCE • ${escapeAttr(user.uid)}</div>
+            <div style="font-size:28px;font-weight:900;letter-spacing:-0.5px;">🪙 ${user.coins} <span style="font-size:15px;font-weight:600;color:#d4d4d4;">≈ ₹${(user.coins / 100).toFixed(2)}</span></div>
+            <div class="mono-hero-bar" style="margin-top:10px;">
+              <span class="muted" style="font-size:12px;">${t("minPayoutShort")} <strong>₹100</strong> • ${t("referralsLabel")} <strong>${refCount}</strong></span>
+              <button type="button" class="btn btn-primary btn-sm" onclick="switchTab('wallet')">Withdraw</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+            <div class="card-title" style="margin:0;">Ways to earn</div>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="switchTab('earn')">See all</button>
+          </div>
+          <div class="stat-grid" style="margin-top:0;">
+            <button type="button" class="stat-box" style="text-align:left;cursor:pointer;" onclick="switchTab('earn')">
+              <div style="font-weight:800;font-size:13px;">📅 Check-In & Ads</div>
+              <div class="muted" style="font-size:11px;margin-top:2px;">Up to +10 & 3 ads/day</div>
+            </button>
+            <button type="button" class="stat-box" style="text-align:left;cursor:pointer;" onclick="switchTab('earn')">
+              <div style="font-weight:800;font-size:13px;">📝 Surveys & Tasks</div>
+              <div class="muted" style="font-size:11px;margin-top:2px;">BitLabs • CPX • Polls</div>
+            </button>
+          </div>
+          <div class="task-item" style="margin-top:10px;">
+            <div>
+              <div style="font-weight:800;font-size:13px;">Refer & Earn</div>
+              <div class="muted">You get +150 coins • Friend gets +100 bonus</div>
+            </div>
+            <span class="badge">+150 Coins</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+            <div class="card-title">${t("hourlyQuoteTitle")}</div>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="VeloceEngine.quoteOffset += 1; safeRenderApp();">${t("nextQuote")}</button>
+          </div>
+          <div class="quote-box">
+            <div style="font-size:13px;line-height:1.5;font-weight:600;">“${escapeAttr(quoteText)}”</div>
+            <div class="muted" style="font-size:11px;margin-top:6px;">${t("quoteAutoNote")}</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+            <div class="card-title" style="margin:0;">Recent Activity</div>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="switchTab('wallet')">Ledger</button>
+          </div>
+          ${recentHtml}
+        </div>
+      `;
+    }
+
+    function renderEarnTab(root, user) {
+      const refCount = Number(user.referralCount) || 0;
+      const todayKey = getTodayKey();
+      const adsUsed = user.dailyAds && user.dailyAds.date === todayKey ? Number(user.dailyAds.count) || 0 : 0;
+      const pendingAdNo = user.dailyAds && user.dailyAds.date === todayKey ? Number(user.dailyAds.pendingAdNo) || 0 : 0;
+      const adsLeft = Math.max(0, 3 - adsUsed);
+      const daysClaimed = Number(user.checkIn && user.checkIn.daysClaimed) || 0;
+      const alreadyCheckedInToday = Boolean(user.checkIn && user.checkIn.lastDate === todayKey);
+      const checkInAdOpenedToday = Boolean(user.checkIn && user.checkIn.adOpenedDate === todayKey);
+      const checkInMaxed = daysClaimed >= 7;
+
+      const activeSurveys = ActivityRotator.getActiveSurveys();
+      const activeTasks = ActivityRotator.getActiveTasks();
+      const activeGames = ActivityRotator.getActiveGames();
+
+      const surveysHtml = activeSurveys.map(s => `<div class="task-item"><div><div style="font-weight:700;font-size:13px;">${escapeAttr(s.title)}</div><div class="muted">${escapeAttr(s.sub)} • <strong>+${s.coins} Coins</strong></div></div><button type="button" class="btn btn-primary btn-sm" onclick="ActivityRunner.openSurvey('${s.id}')">${t("startSurveyBtn")} +${s.coins}</button></div>`).join("");
+      const tasksHtml = activeTasks.map(tk => `<div class="task-item"><div><div style="font-weight:700;font-size:13px;">${escapeAttr(tk.title)}</div><div class="muted">${escapeAttr(tk.sub)} • <strong>+${tk.coins} Coins</strong></div></div><button type="button" class="btn btn-primary btn-sm" onclick="ActivityRunner.openTask('${tk.id}')">${t("startTaskBtn")} +${tk.coins}</button></div>`).join("");
+      const gamesHtml = activeGames.map(gm => `<div class="task-item"><div><div style="font-weight:700;font-size:13px;">${escapeAttr(gm.title)}</div><div class="muted">${escapeAttr(gm.sub)} • <strong>+${gm.coins} Coins</strong></div></div><button type="button" class="btn btn-primary btn-sm" onclick="ActivityRunner.openGame('${gm.id}')">${t("playGameBtn")} +${gm.coins}</button></div>`).join("");
+
+      const checkInActionHtml = checkInMaxed
+        ? `<button type="button" class="btn btn-primary" disabled>${t("sevenDaysDoneBtn")}</button>`
+        : (alreadyCheckedInToday
+          ? `<button type="button" class="btn btn-primary" disabled>${t("claimedTodayBtn")}</button>`
+          : `<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;"><button type="button" class="btn btn-secondary" onclick="handleOpenCheckInAd()">${t("openCheckInAdBtn")}</button><button type="button" class="btn btn-primary" ${checkInAdOpenedToday ? "" : "disabled"} onclick="handleDailyCheckIn(this)">${t("claimCheckInBtn")} (${daysClaimed + 1}/7)</button></div>`);
+
+      const adActionHtml = adsLeft === 0
+        ? `<button type="button" class="btn btn-primary" disabled>${t("dailyLimitReached")}</button>`
+        : (pendingAdNo > 0
+          ? `<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;"><button type="button" class="btn btn-secondary" onclick="handleOpenDailyAd()">Open Ad #${pendingAdNo} Again</button><button type="button" class="btn btn-primary" onclick="handleWatchAd(this)">Claim +10 Coins</button></div>`
+          : `<button type="button" class="btn btn-primary" onclick="handleOpenDailyAd()">${t("watchAdBtn")} (${adsUsed + 1}/3) ${t("earnAdSuffix")}</button>`);
+
+      root.innerHTML = `
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;"><div><div class="card-title">${t("hiUser")} ${escapeAttr(user.name)}</div><div class="muted">100 Coins = ₹1.00 • ${t("minPayoutShort")} <strong>₹100</strong> • ${t("referralsLabel")} <strong>${refCount}</strong></div></div><span class="badge">${t("activeBadge")}</span></div>
+          <div class="stat-grid"><div class="stat-box"><div class="muted">${t("coinBalance")}</div><div class="stat-val">🪙 ${user.coins}</div></div><div class="stat-box"><div class="muted">${t("estValue")}</div><div class="stat-val">₹${(user.coins / 100).toFixed(2)}</div></div></div>
+        </div>
+        <div class="card"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;"><div class="card-title">${t("checkInTitle")}</div><span class="badge badge-info">${t("checkInBadge")}</span></div><p class="muted" style="margin-bottom:10px;">${t("checkInDesc")} <strong>${daysClaimed}/7</strong>.</p>${checkInActionHtml}</div>
+        <div class="card"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;"><div class="card-title">${t("dailyAdsTitle")} (${adsUsed}/3)</div><span class="badge">${t("oneAdBadge")}</span></div><p class="muted" style="margin-bottom:10px;">${t("dailyAdsDesc")} <strong>${adsLeft}</strong>.</p>${adActionHtml}</div>
+        <div class="card"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;"><div class="card-title">${t("surveysTitle")}</div><div style="display:flex;align-items:center;gap:6px;"><span class="badge">${t("surveysBadge")}</span><button type="button" class="btn btn-secondary btn-sm" onclick="handleRotateActivities()">↻</button></div></div><p class="muted" style="margin-bottom:10px;">${t("surveysDesc")}</p>${surveysHtml}</div>
+        <div class="card"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;"><div class="card-title">${t("tasksTitle")}</div><div style="display:flex;align-items:center;gap:6px;"><span class="badge badge-info">${t("tasksBadge")}</span><button type="button" class="btn btn-secondary btn-sm" onclick="handleRotateActivities()">↻</button></div></div><p class="muted" style="margin-bottom:10px;">${t("tasksDesc")}</p>${tasksHtml}</div>
+        <div class="card"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;"><div class="card-title">${t("gamesTitle")}</div><div style="display:flex;align-items:center;gap:6px;"><span class="badge">${t("gamesBadge")}</span><button type="button" class="btn btn-secondary btn-sm" onclick="handleRotateActivities()">↻</button></div></div><p class="muted" style="margin-bottom:10px;">${t("gamesDesc")}</p>${gamesHtml}</div>
+        <div class="ad-slot-box" id="banner300x250Slot"></div>
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;"><div class="card-title">${t("referEarnTitle")}</div><span class="badge">${t("rateBadge")}</span></div>
+          <p class="muted" style="margin-bottom:10px;">${t("referDesc")}</p>
+          <div class="task-item" style="margin-bottom:8px;"><div><div style="font-weight:700;font-size:13px;">${t("youGet150")}</div><div class="muted">${t("youGet150Sub")}</div></div><span class="badge">₹1.50</span></div>
+          <div class="task-item" style="margin-bottom:10px;"><div><div style="font-weight:700;font-size:13px;">${t("signupRefer300")}</div><div class="muted">${t("signupRefer300Sub")}</div></div><span class="badge badge-info">₹3.00</span></div>
+          <div class="ref-box"><div><div class="muted" style="font-size:11px;">${t("yourRefCode")}</div><div class="ref-code">${escapeAttr(user.myRef)}</div></div><button type="button" class="btn btn-secondary btn-sm" onclick="copyText('${escapeAttr(user.myRef)}', 'Referral code copied')">${t("copyBtn")}</button></div>
+          <p class="muted" style="font-size:12px;margin-bottom:10px;">${t("refRule1")}<br/>${t("refRule2")}</p>
+          <div class="share-actions"><button type="button" class="btn btn-primary" onclick="shareOnWhatsApp('${escapeAttr(user.myRef)}')">${t("waShare")}</button><button type="button" class="btn btn-secondary" onclick="shareInvite('${escapeAttr(user.myRef)}')">${t("shareInvite")}</button></div>
+        </div>
+        <div class="card"><div class="card-title">${t("offerwallTitle")}</div><p class="muted" style="margin-bottom:10px;">${t("offerwallDesc")}</p><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;"><button type="button" class="btn btn-secondary btn-sm" style="width:100%;padding:10px;" onclick="openOfferwall('bitlabs')">BitLabs</button><button type="button" class="btn btn-secondary btn-sm" style="width:100%;padding:10px;" onclick="openOfferwall('cpx')">CPX Research</button></div></div>
+      `;
+      AdsterraLoader.mountBanner("banner300x250Slot", ADSTERRA_BANNER_300X250);
+    }
+
+    function renderWalletTab(root, user) {
+      const selectedCoins = Number(VeloceEngine.selectedPayoutCoins) || 10000;
+      const quickButtonsHtml = QUICK_PAYOUT_TIERS.map(tier => `<button type="button" class="quick-payout-btn ${selectedCoins === tier.coins ? "active" : ""}" onclick="selectQuickPayout(${tier.coins})">${escapeAttr(tier.label)}</button>`).join("");
+      root.innerHTML = `
+        <div class="card">
+          <div class="muted" style="letter-spacing:1px;font-size:11px;text-transform:uppercase;">${t("availBal")}</div>
+          <div style="font-size:28px;font-weight:900;margin:4px 0;">₹${(user.coins / 100).toFixed(2)}</div>
+          <div class="muted">${user.coins} ${t("coinsUnit")} ${t("minPayoutRule")}</div>
+          <div class="muted" style="margin-top:4px;">${t("credit24hNote")}</div>
+        </div>
+        <div class="card">
+          <div class="card-title">${t("reqPayoutTitle")}</div>
+          <form onsubmit="handleWithdrawSubmit(event)">
+            <div class="input-group"><label>${t("payoutMethod")}</label><select id="wdMethod"><option value="UPI (PhonePe / GPay / Paytm)">UPI (PhonePe / GPay / Paytm)</option><option value="Bank Account (IMPS / NEFT)">Bank Account (IMPS / NEFT)</option><option value="Amazon Gift Voucher">Amazon Gift Voucher</option><option value="Flipkart Gift Voucher">Flipkart Gift Voucher</option><option value="Google Play Redeem Code">Google Play Redeem Code</option><option value="PayPal">PayPal</option></select></div>
+            <div class="input-group"><label>${t("destLabel")}</label><input class="input" id="wdDest" type="text" required placeholder="name@upi or account / email" /></div>
+            <div class="input-group"><label>Quick Payout Options (Min ₹100)</label><div class="quick-payout-grid">${quickButtonsHtml}</div></div>
+            <div class="input-group"><label>${t("coinsRedeemLabel")}</label><input class="input" id="wdCoins" type="number" min="10000" step="100" required value="${selectedCoins}" oninput="VeloceEngine.selectedPayoutCoins=Number(this.value)||10000;" /></div>
+            <button class="btn btn-primary" type="submit">${t("submitPayoutBtn")}</button>
+          </form>
+        </div>
+        <div class="card">
+          <div class="card-title">${t("payoutReqsTitle")} (${user.payouts.length})</div>
+          ${user.payouts.length === 0 ? `<p class="muted">${t("noPayouts")}</p>` : user.payouts.map(p => `<div class="task-item"><div><div style="font-weight:700;font-size:13px;">₹${escapeAttr(p.inr)} • ${escapeAttr(p.method)}</div><div class="muted">${escapeAttr(p.destination)} • ${escapeAttr(p.time)}</div></div><span class="badge ${p.status === "Rejected" ? "badge-danger" : "badge-info"}">${escapeAttr(p.status)}</span></div>`).join("")}
+        </div>
+        <div class="card">
+          <div class="card-title">${t("ledgerTitle")}</div>
+          <p class="muted" style="margin-bottom:12px;">${t("ledgerDesc")}</p>
+          ${renderCategoryBoxesHtml(user.ledger, t("noTx"))}
+        </div>
+      `;
+    }
+
+    function renderAdminTab(root, user) {
+      if (!isAdminUser(user)) {
+        root.innerHTML = `<div class="card"><div class="card-title">Access Denied</div><p class="muted">Admin only.</p></div>`;
+        return;
+      }
+
+      const lookupState = VeloceEngine.adminLookupResult;
+      let lookupResultHtml = "";
+      if (VeloceEngine.adminLookupLoading) {
+        lookupResultHtml = `<p class="muted" style="margin-top:8px;">Loading wallet & ledger...</p>`;
+      } else if (lookupState && lookupState.error) {
+        lookupResultHtml = `<div class="task-item" style="margin-top:10px;border-color:rgba(255,82,82,0.4);"><div style="color:#ff9e9e;font-size:13px;font-weight:600;">${escapeAttr(lookupState.error)}</div></div>`;
+      } else if (lookupState && lookupState.record) {
+        const rec = lookupState.record;
+        lookupResultHtml = `
+          <div class="user-box" style="margin-top:12px;margin-bottom:0;">
+            <div class="user-box-header">
+              <div>
+                <div style="font-weight:800;font-size:14px;">👤 ${escapeAttr(rec.name)}</div>
+                <div class="muted">${escapeAttr(rec.email)} • ID: <strong>${escapeAttr(rec.uid)}</strong> • ${escapeAttr(rec.source)}</div>
+              </div>
+              <span class="badge">🪙 ${rec.balance} (₹${(rec.balance / 100).toFixed(2)})</span>
+            </div>
+            ${renderCategoryBoxesHtml(rec.entries, "No ledger records found for this user.")}
+          </div>
+        `;
+      }
+
+      const quickCheckerCardHtml = `
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;">
+            <div class="card-title" style="margin:0;">🔎 Admin Wallet & Ledger Checker</div>
+            <span class="badge">Admin Only</span>
+          </div>
+          <p class="muted" style="margin-bottom:10px;">Enter any User ID and tap <strong>Load</strong> to inspect wallet balance and ledger history.</p>
+          <form onsubmit="handleAdminUserLookup(event)">
+            <div class="row" style="margin-top:0;">
+              <input class="input" id="adminLookupUidInput" type="text" value="${escapeAttr(VeloceEngine.adminLookupUid || "")}" oninput="VeloceEngine.adminLookupUid=this.value" placeholder="User ID (e.g. VLC_ABC123)" />
+              <button class="btn btn-primary btn-sm" type="submit" ${VeloceEngine.adminLookupLoading ? "disabled" : ""}>${VeloceEngine.adminLookupLoading ? "..." : "Load"}</button>
+            </div>
+          </form>
+          ${lookupResultHtml}
+        </div>
+      `;
+
+      const allUsers = VeloceEngine.getUsers().map(u => VeloceEngine.normalizeUser(u));
+      const allPendingOrRecent = [];
+      allUsers.forEach(u => u.payouts.forEach(p => allPendingOrRecent.push({ user: u, payout: p })));
+      const payoutsHtml = allPendingOrRecent.length === 0
+        ? `<p class="muted">No payout requests yet.</p>`
+        : allPendingOrRecent.map(({ user: u, payout: p }) => {
+            const finalized = p.status === "Approved" || p.status === "Rejected";
+            return `<div class="task-item" style="flex-direction:column;align-items:stretch;gap:8px;"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;"><div><div style="font-weight:700;font-size:13px;">${escapeAttr(u.name)} (${escapeAttr(u.email)})</div><div class="muted">₹${escapeAttr(p.inr)} (${p.coins} Coins) • ${escapeAttr(p.method)}</div><div class="muted">To: <strong>${escapeAttr(p.destination)}</strong> • ${escapeAttr(p.time)}</div></div><span class="badge ${p.status === "Approved" ? "" : (p.status === "Rejected" ? "badge-danger" : "badge-info")}">${escapeAttr(p.status)}</span></div>${!finalized ? `<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;"><button type="button" class="btn btn-primary btn-sm" style="width:100%;" onclick="handleAdminPayoutAction('${u.uid}', '${p.id}', 'approve')">Approve</button><button type="button" class="btn btn-danger btn-sm" style="width:100%;" onclick="handleAdminPayoutAction('${u.uid}', '${p.id}', 'reject')">Reject & Refund</button></div>` : ""}</div>`;
+          }).join("");
+
+      const selectedSource = VeloceEngine.auditSourceFilter || "all";
+      const remoteRows = Array.isArray(VeloceEngine.remoteAuditRows) ? VeloceEngine.remoteAuditRows : [];
+      const userBoxesHtml = allUsers.map(u => {
+        const localEntries = u.ledger.map(item => ({ ...item, source_type: detectCategoryKey(item) }));
+        const remoteForUser = remoteRows
+          .filter(r => (r.user_id && r.user_id === u.uid) || (r.user_email && r.user_email.toLowerCase() === u.email.toLowerCase()))
+          .map(r => ({
+            txRef: r.tx_ref,
+            title: r.reason || r.title || "Ledger Entry",
+            coins: Number(r.delta_coins ?? r.coins ?? 0),
+            source_type: r.source_type || detectCategoryKey(r),
+            time: r.created_at ? new Date(r.created_at).toLocaleString() : (r.time || "")
+          }));
+        const seenRefs = new Set();
+        const combinedEntries = [...remoteForUser, ...localEntries].filter(item => {
+          const key = item.txRef || `${item.title}_${item.coins}_${item.time}`;
+          if (seenRefs.has(key)) return false;
+          seenRefs.add(key);
+          return selectedSource === "all" || detectCategoryKey(item) === selectedSource;
+        });
+        return `<div class="user-box"><div class="user-box-header"><div><div style="font-weight:800;font-size:14px;">👤 ${escapeAttr(u.name)}</div><div class="muted">${escapeAttr(u.email)} • ID: ${escapeAttr(u.uid)} • Ref: ${escapeAttr(u.myRef)}</div></div><span class="badge">🪙 ${u.coins} (₹${(u.coins / 100).toFixed(2)})</span></div>${renderCategoryBoxesHtml(combinedEntries, "No entries in this category.")}</div>`;
+      }).join("");
+
+      const remoteHtml = Array.isArray(VeloceEngine.remoteWallets)
+        ? `<div class="code-box">${escapeAttr(JSON.stringify(VeloceEngine.remoteWallets, null, 2))}</div>`
+        : `<p class="muted" style="margin-top:8px;">Tap Refresh to load wallets from Supabase.</p>`;
+
+      root.innerHTML = `
+        <div class="card"><div style="display:flex;justify-content:space-between;align-items:center;"><div><div class="card-title">♛ Admin Overview</div><div class="muted">Visible only to <strong>${escapeAttr(ADMIN_EMAIL)}</strong></div></div><span class="badge badge-info">${allUsers.length} Users</span></div></div>
+        ${quickCheckerCardHtml}
+        <div class="card"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;"><div class="card-title" style="margin:0;">📊 User Boxes & Category Breakdown</div><button type="button" class="btn btn-secondary btn-sm" onclick="handleRefreshAuditView()">Sync Cloud</button></div><div class="input-group" style="margin-bottom:12px;"><label>Filter Categories Across All User Boxes</label><select onchange="VeloceEngine.auditSourceFilter=this.value;safeRenderApp();"><option value="all" ${selectedSource === "all" ? "selected" : ""}>All Categories</option><option value="check_in" ${selectedSource === "check_in" ? "selected" : ""}>📅 Daily Check-In</option><option value="daily_ad" ${selectedSource === "daily_ad" ? "selected" : ""}>📺 Daily Ads</option><option value="survey" ${selectedSource === "survey" ? "selected" : ""}>📝 Surveys & Polls</option><option value="task" ${selectedSource === "task" ? "selected" : ""}>⚡ Tasks & Offers</option><option value="game" ${selectedSource === "game" ? "selected" : ""}>🎮 Games</option><option value="referral_bonus" ${selectedSource === "referral_bonus" ? "selected" : ""}>🎁 Referral & Signup</option><option value="payout" ${selectedSource === "payout" ? "selected" : ""}>💳 Wallet / Payout</option></select></div>${userBoxesHtml}</div>
+        <div class="card"><div class="card-title">💸 Payout Requests (${allPendingOrRecent.length})</div><p class="muted" style="margin-bottom:10px;">Approve paid requests or Reject to automatically refund coins to the user's ledger.</p>${payoutsHtml}</div>
+        <div class="card"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;"><div class="card-title">☁️ Supabase Wallets Check</div><button type="button" class="btn btn-secondary btn-sm" onclick="handleRefreshRemoteWallets()">Refresh</button></div>${remoteHtml}</div>
+      `;
+    }
+
+    function renderProfileTab(root, user) {
+      const cfg = BackendBridge.getConfig();
+      const activeLink = getAppDownloadOrShareLink();
+      const adminOnly = isAdminUser(user);
+
+      const supportCardHtml = `<div class="card"><div class="card-title">🛟 Help & support</div><p class="muted" style="margin-bottom:10px;">Need help with payouts, referrals, or your account? Reach out anytime.</p><p class="muted" style="margin-bottom:10px;">Support Email: <strong>${escapeAttr(SUPPORT_EMAIL)}</strong></p><a class="btn btn-secondary" style="text-align:center;text-decoration:none;display:inline-block;" href="mailto:${escapeAttr(SUPPORT_EMAIL)}?subject=${encodeURIComponent(`Veloce Support — ${user.uid}`)}">✉️ Email Support</a></div>`;
+
+      const sqlSchema = `create table if not exists public.wallets (
+  user_id text primary key,
+  email text,
+  coins bigint default 0,
+  device_fp text,
+  updated_at timestamptz default now()
+);
+
+create table if not exists public.coin_ledger (
+  tx_ref text primary key,
+  user_id text references public.wallets(user_id) on delete cascade,
+  user_email text,
+  user_name text,
+  source_type text,
+  delta_coins bigint not null,
+  reason text,
+  created_at timestamptz default now()
+);
+
+create table if not exists public.payout_requests (
+  id text primary key,
+  user_id text references public.wallets(user_id) on delete cascade,
+  method text not null,
+  destination text not null,
+  coins_used bigint not null,
+  amount_inr numeric(10, 2) not null,
+  status text default 'pending',
+  created_at timestamptz default now()
+);`;
+
+      const adminSettingsCard = adminOnly ? `<div class="card"><div class="card-title">${t("bridgeTitle")}</div><form onsubmit="handleSaveBridge(event)"><div class="input-group"><label>${t("appShareInputLabel")}</label><input class="input" id="appShareUrl" type="url" value="${escapeAttr(cfg.appShareUrl || "")}" placeholder="https://moneygo-app.github.io/moneygo/" /></div><div class="input-group"><label>Supabase Project URL</label><input class="input" id="sbUrl" type="url" value="${escapeAttr(cfg.supabaseUrl || "")}" placeholder="https://xxxx.supabase.co" /></div><div class="input-group"><label>Supabase Anon / Publishable Key</label><input class="input" id="sbKey" type="text" value="${escapeAttr(cfg.supabaseAnonKey || "")}" placeholder="sb_publishable_... or eyJ..." /></div><div class="input-group"><label>Offerwall App ID (BitLabs / CPX)</label><input class="input" id="owAppId" type="text" value="${escapeAttr(cfg.offerwallAppId || "")}" placeholder="Your App ID" /></div><button class="btn btn-primary" type="submit">${t("saveSettingsBtn")}</button></form><div style="margin-top:14px;"><div class="muted"><strong>${t("postbackLabel")}</strong></div><div class="code-box">${escapeAttr(BackendBridge.getPostbackTemplate())}</div></div><div style="margin-top:12px;"><div class="muted"><strong>${t("schemaLabel")}</strong></div><div class="code-box">${escapeAttr(sqlSchema)}</div></div></div>` : "";
+
+      root.innerHTML = `
+        <div class="card">
+          <div class="card-title">Profile</div>
+          <div class="cat-group" style="margin-bottom:10px;">
+            <div class="muted" style="font-size:11px;">Login status</div>
+            <div style="font-weight:800;font-size:14px;margin-bottom:8px;">Logged in</div>
+            <div class="muted" style="font-size:11px;">Name & User ID</div>
+            <div style="font-weight:800;font-size:14px;margin-bottom:8px;">${escapeAttr(user.name)} • ${escapeAttr(user.uid)}</div>
+            ${user.mobile ? `<div class="muted" style="font-size:11px;">Phone</div><div style="font-weight:800;font-size:14px;margin-bottom:8px;">${escapeAttr(user.mobile)}</div>` : ""}
+            <div class="muted" style="font-size:11px;">Email</div>
+            <div style="font-weight:800;font-size:14px;margin-bottom:8px;">${escapeAttr(user.email)}</div>
+            <div class="muted" style="font-size:11px;">${t("myRefLabel")}</div>
+            <div style="font-weight:900;font-size:14px;margin-bottom:8px;">${escapeAttr(user.myRef)} (${Number(user.referralCount) || 0} referrals)</div>
+            <div class="muted" style="font-size:11px;">${t("fpLabel")}</div>
+            <div style="font-weight:700;font-size:12px;">${escapeAttr(user.deviceFp)}</div>
+          </div>
+          <p class="muted" style="margin-bottom:10px;"><span class="badge">${t("shieldActive")}</span></p>
+          <button type="button" class="btn btn-secondary" style="margin-bottom:8px;" onclick="VeloceEngine.logout()">${t("logoutBtn")}</button>
+          <button type="button" class="btn btn-secondary" style="margin-bottom:8px;" onclick="switchTab('wallet')">Bank & Payouts</button>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px;"><button type="button" class="btn btn-secondary" onclick="ActivityRunner.openPrivacy(null)">Privacy</button><button type="button" class="btn btn-secondary" onclick="ActivityRunner.openTerms(null)">Terms</button></div>
+          <button type="button" class="btn btn-secondary" style="margin-bottom:10px;" onclick="ActivityRunner.openAbout()">${t("aboutUsBtn")}</button>
+          <button type="button" class="btn btn-danger-text" onclick="handleDeleteAccount()">${t("deleteAccBtn")}</button>
+        </div>
+        <div class="ad-slot-box" id="banner320x50Slot"></div>
+        ${supportCardHtml}
+        <div class="card"><div class="card-title">${t("appLinkTitle")}</div><p class="muted" style="margin-bottom:10px;">${t("appLinkDesc")}</p><div class="code-box" style="margin-bottom:10px;">${escapeAttr(activeLink || t("noLinkYet"))}</div><div class="share-actions"><button type="button" class="btn btn-primary" onclick="openAppDownloadLink()">${t("openDownloadBtn")}</button><button type="button" class="btn btn-secondary" onclick="shareAppLink()">${t("shareAppLinkBtn")}</button></div></div>
+        ${adminSettingsCard}
+      `;
+      AdsterraLoader.mountBanner("banner320x50Slot", ADSTERRA_BANNER_320X50);
+    }
+
+    function renderApp() {
+      applyStaticTranslations();
+      updateModeBadge();
+      const root = document.getElementById("appRoot");
+      const nav = document.getElementById("bottomNav");
+      const adminBtn = document.getElementById("adminNavBtn");
+      const headerCoins = document.getElementById("headerCoins");
+      const user = VeloceEngine.getSessionUser();
+      if (!root) return;
+
+      if (!user) {
+        if (nav) { nav.style.display = "none"; nav.classList.remove("admin-nav"); }
+        if (adminBtn) adminBtn.style.display = "none";
+        if (headerCoins) headerCoins.textContent = "🪙 0";
+        renderAuthView(root);
+        root.dataset.renderedOk = "1";
+        return;
+      }
+
+      const adminActive = isAdminUser(user);
+      if (nav) { nav.style.display = "grid"; nav.classList.toggle("admin-nav", adminActive); }
+      if (adminBtn) adminBtn.style.display = adminActive ? "flex" : "none";
+      if (!adminActive && VeloceEngine.currentTab === "admin") VeloceEngine.currentTab = "home";
+
+      document.querySelectorAll(".nav-btn").forEach(btn => btn.classList.toggle("active", btn.dataset.tab === VeloceEngine.currentTab));
+      if (headerCoins) headerCoins.textContent = `🪙 ${user.coins}`;
+
+      if (VeloceEngine.currentTab === "earn") renderEarnTab(root, user);
+      else if (VeloceEngine.currentTab === "wallet") renderWalletTab(root, user);
+      else if (VeloceEngine.currentTab === "profile") renderProfileTab(root, user);
+      else if (VeloceEngine.currentTab === "admin" && adminActive) renderAdminTab(root, user);
+      else renderHomeTab(root, user);
+      root.dataset.renderedOk = "1";
+    }
+
+    function safeRenderApp() {
+      try {
+        renderApp();
+      } catch (err) {
+        const root = document.getElementById("appRoot");
+        if (root) {
+          root.innerHTML = `<div class="card"><div class="card-title" style="color:var(--danger);">Display Error</div><p class="muted" style="margin-bottom:10px;">${escapeAttr(err && err.message ? err.message : "Unexpected rendering issue.")}</p><button type="button" class="btn btn-primary" onclick="localStorage.clear();location.reload();">Reset App Data & Reload</button></div>`;
+        }
+      }
+    }
+
+    let deferredPrompt = null;
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      const btn = document.getElementById("installAppBtn");
+      if (btn) btn.style.display = "inline-block";
+    });
+
+    const installBtnEl = document.getElementById("installAppBtn");
+    if (installBtnEl) {
+      installBtnEl.addEventListener("click", async () => {
+        if (!deferredPrompt) return;
+        deferredPrompt.prompt();
+        await deferredPrompt.userChoice;
+        deferredPrompt = null;
+        installBtnEl.style.display = "none";
+      });
+    }
+
+    const initialLang = getCurrentLang();
+    document.documentElement.lang = initialLang;
+    document.documentElement.dir = initialLang === "ar" ? "rtl" : "ltr";
+    safeRenderApp();
+  </script>
+</body>
+</html>
