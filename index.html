@@ -23,7 +23,7 @@
       --accent: #ffffff;
       --accent-2: #e2e8f0;
       --gold: #f8fafc;
-      --danger: #fca5a5;
+      --danger: #ff5a5f;
       --info: #e2e8f0;
       --radius: 16px;
     }
@@ -36,10 +36,13 @@
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
 
-    body {
-      background: var(--bg);
+    html, body {
+      background-color: #090d16;
       color: var(--text);
       min-height: 100vh;
+    }
+
+    body {
       display: flex;
       justify-content: center;
       filter: grayscale(100%) contrast(1.06);
@@ -60,8 +63,7 @@
       position: sticky;
       top: 0;
       z-index: 20;
-      background: rgba(15, 23, 42, 0.94);
-      backdrop-filter: blur(12px);
+      background: #0f172a;
       border-bottom: 1px solid var(--border);
       padding: 14px 16px;
       display: flex;
@@ -84,6 +86,7 @@
       display: grid;
       place-items: center;
       border: 1px solid rgba(255, 255, 255, 0.22);
+      background: #111827;
       flex-shrink: 0;
     }
 
@@ -100,7 +103,49 @@
       border-radius: 16px;
       overflow: hidden;
       border: 1px solid rgba(255, 255, 255, 0.28);
+      background: #111827;
       flex-shrink: 0;
+    }
+
+    /* Earn Tab മാറുന്ന മോണോക്രോം ഹീറോ ഫോട്ടോ ബാനർ (ബ്ലാക്ക് ആവാതെ സുരക്ഷിതം) */
+    .earn-mono-banner {
+      position: relative;
+      height: 132px;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background-color: #111827;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: flex-end;
+      padding: 12px;
+    }
+
+    .earn-mono-banner img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: grayscale(100%) contrast(1.1);
+      z-index: 0;
+    }
+
+    .earn-mono-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(9, 13, 22, 0.88), rgba(9, 13, 22, 0.25));
+      z-index: 1;
+    }
+
+    .earn-mono-caption {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+      gap: 8px;
     }
 
     .brand-title {
@@ -153,6 +198,7 @@
     .content {
       padding: 16px;
       flex: 1;
+      background-color: var(--bg);
     }
 
     .card {
@@ -235,16 +281,12 @@
       font-weight: 700;
       font-size: 14px;
       cursor: pointer;
-      transition: transform 0.12s ease, opacity 0.15s ease, background 0.15s ease;
+      transition: opacity 0.15s ease, background 0.15s ease;
     }
 
     .btn:disabled {
       opacity: 0.45;
       cursor: not-allowed;
-    }
-
-    .btn:active:not(:disabled) {
-      transform: scale(0.98);
     }
 
     .btn-primary {
@@ -259,16 +301,30 @@
       border: 1px solid rgba(255, 255, 255, 0.25);
     }
 
+    /* റെഡ് ഡോട്ടുള്ള Delete Account ബട്ടൺ (ഇമോജികൾ ഇല്ലാതെ) */
     .btn-danger-text {
-      background: #050811;
-      color: #ffffff;
-      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: #090d16;
+      color: #ff6b6b;
+      border: 1px solid rgba(239, 68, 68, 0.55);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .veloce-red-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 9999px;
+      background-color: #ef4444;
+      display: inline-block;
+      flex-shrink: 0;
     }
 
     .btn-danger {
       background: #050811;
       color: #ffffff;
-      border: 1px solid rgba(255, 255, 255, 0.4);
+      border: 1px solid rgba(239, 68, 68, 0.55);
     }
 
     .btn-sm {
@@ -467,8 +523,8 @@
 
     .badge-danger {
       background: #050811;
-      color: #ffffff;
-      border: 1px solid rgba(255, 255, 255, 0.45);
+      color: #ff6b6b;
+      border: 1px solid rgba(239, 68, 68, 0.5);
     }
 
     .tabs-row {
@@ -550,7 +606,6 @@
       position: fixed;
       inset: 0;
       background: rgba(2, 6, 23, 0.85);
-      backdrop-filter: blur(6px);
       z-index: 90;
       display: none;
       align-items: center;
@@ -595,8 +650,7 @@
       transform: translateX(-50%);
       width: 100%;
       max-width: 480px;
-      background: rgba(15, 23, 42, 0.96);
-      backdrop-filter: blur(12px);
+      background: #0f172a;
       border-top: 1px solid var(--border);
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -646,7 +700,7 @@
     }
 
     .toast.error {
-      border-color: rgba(255, 255, 255, 0.65);
+      border-color: rgba(239, 68, 68, 0.65);
       background: #111827;
     }
 
@@ -720,8 +774,8 @@
     <div class="toast" id="toastBox"></div>
     <main class="content" id="appRoot">
       <div class="card">
-        <div class="card-title">Loading VELOCE...</div>
-        <p class="muted">Preparing your account screen...</p>
+        <div class="card-title">VELOCE</div>
+        <p class="muted">Preparing account view...</p>
       </div>
     </main>
 
@@ -760,6 +814,24 @@
   <script>
     const ADMIN_EMAIL = "adheeb064@gmail.com";
     const SUPPORT_EMAIL = "moneygo.support.help@gmail.com";
+
+    // മണിക്കൂറുകളോ ദിവസങ്ങളോ മാറുന്നതിനനുസരിച്ച് മാറുന്ന മോണോക്രോം ഫോട്ടോ സ്ലൈഡുകൾ
+    const MONOCHROME_HERO_SLIDES = [
+      { id: "mono_1", label: "Monochrome Horizon", src: "./icon.png" },
+      { id: "mono_2", label: "Monochrome Focus", src: "./icon.png" },
+      { id: "mono_3", label: "Monochrome Rhythm", src: "./icon.png" }
+    ];
+
+    function getScheduledMonochromeSlide(mode = "hourly") {
+      if (!Array.isArray(MONOCHROME_HERO_SLIDES) || MONOCHROME_HERO_SLIDES.length === 0) {
+        return { id: "default", label: "Monochrome View", src: "./icon.png" };
+      }
+      const now = new Date();
+      const unitMs = mode === "daily" ? 1000 * 60 * 60 * 24 : 1000 * 60 * 60;
+      const bucket = Math.floor(now.getTime() / unitMs);
+      const idx = Math.abs(bucket) % MONOCHROME_HERO_SLIDES.length;
+      return MONOCHROME_HERO_SLIDES[idx];
+    }
 
     const ADSTERRA_SMARTLINK = "https://arwf.org/4/f596092fd73703d7d870e3397c1c94a5";
     const ADSTERRA_BANNER_300X250 = {
@@ -1070,8 +1142,8 @@
         ledgerTitle: "Coin Ledger (User Box & Category Wise)", ledgerDesc: "Grouped by user and separated by category.",
         noTx: "No transactions yet.", accShieldTitle: "Account & Security Shield",
         myRefLabel: "My Referral Code:", totalRefLabel: "Total Referrals:", fpLabel: "Device Fingerprint:",
-        shieldActive: "Anti-Bot • Double-Tap Lock • SHA-256 Seal", aboutUsBtn: "ℹ️ About Us",
-        logoutBtn: "Log Out", deleteAccBtn: "Delete Account", appLinkTitle: "📲 VELOCE App Share Link",
+        shieldActive: "Anti-Bot • Double-Tap Lock • SHA-256 Seal", aboutUsBtn: "About us",
+        logoutBtn: "Logout", deleteAccBtn: "Delete account", appLinkTitle: "📲 VELOCE App Share Link",
         appLinkDesc: "Share the VELOCE link below so others can open VELOCE directly.",
         noLinkYet: "No link set yet. Add below and save.", openDownloadBtn: "Open VELOCE", shareAppLinkBtn: "Share VELOCE Link",
         bridgeTitle: "Supabase, Offerwall & VELOCE Share Settings", appShareInputLabel: "VELOCE Share URL",
@@ -1125,8 +1197,8 @@
         ledgerTitle: "Coin Ledger (യൂസർ ബോക്സും കാറ്റഗറിയും തിരിച്ച്)", ledgerDesc: "യൂസറുടെ പേര് തിരിച്ച ബോക്സിൽ കാറ്റഗറി വൈസ് വേർതിരിച്ചിരിക്കുന്നു.",
         noTx: "No transactions yet.", accShieldTitle: "Account & Security Shield",
         myRefLabel: "My Referral Code:", totalRefLabel: "Total Referrals:", fpLabel: "Device Fingerprint:",
-        shieldActive: "Anti-Bot • Double-Tap Lock • SHA-256 Seal", aboutUsBtn: "ℹ️ About Us",
-        logoutBtn: "Log Out", deleteAccBtn: "Delete Account", appLinkTitle: "📲 VELOCE App Share Link",
+        shieldActive: "Anti-Bot • Double-Tap Lock • SHA-256 Seal", aboutUsBtn: "About us",
+        logoutBtn: "Logout", deleteAccBtn: "Delete account", appLinkTitle: "📲 VELOCE App Share Link",
         appLinkDesc: "VELOCE-ന്റെ ഷെയർ ലിങ്ക് താഴെ നൽകിയിട്ടുണ്ട് — ഷെയർ ചെയ്യുമ്പോൾ VELOCE ലിങ്ക് തന്നെയായിരിക്കും ലഭിക്കുക.",
         noLinkYet: "No link set yet. Add below and save.", openDownloadBtn: "Open VELOCE", shareAppLinkBtn: "Share VELOCE Link",
         bridgeTitle: "Supabase, Offerwall & VELOCE Share Settings", appShareInputLabel: "VELOCE Share URL",
@@ -1309,7 +1381,7 @@
         }
         ActivityRotator.onItemCompleted(completedId);
         this.close();
-        showToast(`Completed! +${s.item.coins} Coins added • പുതിയ ഐറ്റം റീപ്ലേസ് ആയി!`);
+        showToast(`Completed! +${s.item.coins} Coins added`);
         safeRenderApp();
       },
       clearTimer() { if (this.timerId) { clearInterval(this.timerId); this.timerId = null; } },
@@ -1327,12 +1399,12 @@
         const s = this.session;
 
         if (s.kind === "about") {
-          card.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;"><div class="card-title" style="margin:0;">ℹ️ About VELOCE</div><span class="badge">VELOCE</span></div><div class="terms-scroll">${ABOUT_US_HTML}</div><button type="button" class="btn btn-primary" onclick="ActivityRunner.close()">Close</button>`;
+          card.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;"><div class="card-title" style="margin:0;">About us — VELOCE</div><span class="badge">VELOCE</span></div><div class="terms-scroll">${ABOUT_US_HTML}</div><button type="button" class="btn btn-primary" onclick="ActivityRunner.close()">Close</button>`;
           return;
         }
         if (s.kind === "privacy" || s.kind === "terms") {
           const isPriv = s.kind === "privacy";
-          card.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;"><div class="card-title" style="margin:0;">${isPriv ? "🔒 Privacy Policy" : "📜 Terms & Conditions"}</div><span class="badge">VELOCE</span></div><div class="terms-scroll">${isPriv ? PRIVACY_ONLY_HTML : TERMS_ONLY_HTML}</div><div style="display:grid;grid-template-columns:${s.acceptCheckboxId ? "1fr 1fr" : "1fr"};gap:8px;">${s.acceptCheckboxId ? `<button type="button" class="btn btn-secondary" onclick="ActivityRunner.close()">Close</button><button type="button" class="btn btn-primary" onclick="ActivityRunner.acceptAndClosePolicy()">Tick & Agree</button>` : `<button type="button" class="btn btn-primary" onclick="ActivityRunner.close()">Close</button>`}</div>`;
+          card.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;"><div class="card-title" style="margin:0;">${isPriv ? "Privacy policy" : "Terms & conditions"}</div><span class="badge">VELOCE</span></div><div class="terms-scroll">${isPriv ? PRIVACY_ONLY_HTML : TERMS_ONLY_HTML}</div><div style="display:grid;grid-template-columns:${s.acceptCheckboxId ? "1fr 1fr" : "1fr"};gap:8px;">${s.acceptCheckboxId ? `<button type="button" class="btn btn-secondary" onclick="ActivityRunner.close()">Close</button><button type="button" class="btn btn-primary" onclick="ActivityRunner.acceptAndClosePolicy()">Tick & Agree</button>` : `<button type="button" class="btn btn-primary" onclick="ActivityRunner.close()">Close</button>`}</div>`;
           return;
         }
         if (s.kind === "partner_offer") {
@@ -1341,7 +1413,7 @@
           return;
         }
         if (s.kind === "captcha_task") {
-          card.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;"><div class="card-title" style="margin:0;">${escapeAttr(s.item.title)}</div><span class="badge badge-info">+${s.item.coins} Coins</span></div><p class="muted" style="margin-bottom:12px;">Step 1: Solve captcha → Step 2: Watch ad → Step 3: Claim coins.</p><div class="captcha-box"><div class="captcha-code-row"><span class="captcha-challenge">${escapeAttr(s.captchaCode)}</span><button type="button" class="btn btn-secondary btn-sm" onclick="ActivityRunner.refreshTaskCaptcha()">↻ New</button></div><div class="input-group" style="margin-bottom:8px;"><label>Enter Captcha Code Above</label><input class="input" id="taskCaptchaInput" type="text" maxlength="8" value="${escapeAttr(s.inputVal || "")}" oninput="ActivityRunner.session.inputVal=this.value" placeholder="Type code..." ${s.captchaSolved ? "disabled" : ""} /></div>${s.captchaSolved ? `<span class="badge">✅ Captcha Verified</span>` : `<button type="button" class="btn btn-secondary" onclick="ActivityRunner.verifyTaskCaptcha()">Verify Captcha</button>`}</div><button type="button" class="btn btn-secondary" style="margin-bottom:10px;" ${s.captchaSolved ? "" : "disabled"} onclick="ActivityRunner.openCaptchaTaskAd()">${s.adOpened ? "✅ Ad Watched (Open Again)" : "📺 Watch Ad to Unlock Claim"}</button><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;"><button type="button" class="btn btn-secondary" onclick="ActivityRunner.close()">Cancel</button><button type="button" class="btn btn-primary" ${(s.captchaSolved && s.adOpened) ? "" : "disabled"} onclick="ActivityRunner.completeCurrent(this)">Claim +${s.item.coins}</button></div>`;
+          card.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;"><div class="card-title" style="margin:0;">${escapeAttr(s.item.title)}</div><span class="badge badge-info">+${s.item.coins} Coins</span></div><p class="muted" style="margin-bottom:12px;">Step 1: Solve captcha → Step 2: Watch ad → Step 3: Claim coins.</p><div class="captcha-box"><div class="captcha-code-row"><span class="captcha-challenge">${escapeAttr(s.captchaCode)}</span><button type="button" class="btn btn-secondary btn-sm" onclick="ActivityRunner.refreshTaskCaptcha()">↻ New</button></div><div class="input-group" style="margin-bottom:8px;"><label>Enter Captcha Code Above</label><input class="input" id="taskCaptchaInput" type="text" maxlength="8" value="${escapeAttr(s.inputVal || "")}" oninput="ActivityRunner.session.inputVal=this.value" placeholder="Type code..." ${s.captchaSolved ? "disabled" : ""} /></div>${s.captchaSolved ? `<span class="badge">Captcha Verified</span>` : `<button type="button" class="btn btn-secondary" onclick="ActivityRunner.verifyTaskCaptcha()">Verify Captcha</button>`}</div><button type="button" class="btn btn-secondary" style="margin-bottom:10px;" ${s.captchaSolved ? "" : "disabled"} onclick="ActivityRunner.openCaptchaTaskAd()">${s.adOpened ? "Ad Watched (Open Again)" : "Watch Ad to Unlock Claim"}</button><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;"><button type="button" class="btn btn-secondary" onclick="ActivityRunner.close()">Cancel</button><button type="button" class="btn btn-primary" ${(s.captchaSolved && s.adOpened) ? "" : "disabled"} onclick="ActivityRunner.completeCurrent(this)">Claim +${s.item.coins}</button></div>`;
           return;
         }
         if (s.kind === "survey") {
@@ -2132,7 +2204,7 @@
 
     function handleRotateActivities() {
       ActivityRotator.rotateNow();
-      showToast("പുതിയ ഐറ്റങ്ങളിലേക്ക് മാറ്റിയിട്ടുണ്ട്!");
+      showToast("Updated with fresh items.");
       safeRenderApp();
     }
 
@@ -2257,9 +2329,9 @@
 
     async function handleRefreshAuditView() {
       const result = await BackendBridge.fetchSupabaseAuditRows(100);
-      if (!result || !Array.isArray(result.rows)) return showToast("Audit view ലോഡ് ചെയ്യാൻ കഴിഞ്ഞില്ല (Supabase / RLS പരിശോധിക്കുക)", true);
+      if (!result || !Array.isArray(result.rows)) return showToast("Could not load audit view", true);
       MoneyGoEngine.remoteAuditRows = result.rows;
-      showToast(`${result.source}-ൽ നിന്ന് ${result.rows.length} എൻട്രികൾ ലോഡ് ചെയ്തു`);
+      showToast(`Loaded ${result.rows.length} entries from ${result.source}`);
       safeRenderApp();
     }
 
@@ -2290,14 +2362,14 @@
                 <div class="captcha-code-row"><span class="captcha-challenge">${escapeAttr(MoneyGoEngine.signupCaptchaCode)}</span><button type="button" class="btn btn-secondary btn-sm" onclick="MoneyGoEngine.refreshSignupCaptcha()">↻ New</button></div>
                 <div class="input-group" style="margin-bottom:8px;"><label>Captcha Code</label><input class="input" id="authCaptchaInput" type="text" maxlength="8" value="${escapeAttr(MoneyGoEngine.signupCaptchaInput)}" oninput="MoneyGoEngine.signupCaptchaInput=this.value" placeholder="Enter captcha shown above" /></div>
                 <label style="display:flex;align-items:center;gap:8px;margin-bottom:10px;cursor:pointer;"><input type="checkbox" id="authHumanCb" ${MoneyGoEngine.signupHumanVerified ? "checked" : ""} onchange="MoneyGoEngine.signupHumanVerified=this.checked" style="width:17px;height:17px;accent-color:#ffffff;" /><span style="font-size:13px;font-weight:600;">Verify Human (I am not a robot)</span></label>
-                ${MoneyGoEngine.signupHumanVerified ? `<span class="badge">✅ Human & Captcha Verified</span>` : `<button type="button" class="btn btn-secondary" onclick="MoneyGoEngine.verifySignupHumanAndCaptcha()">Verify Human & Captcha</button>`}
+                ${MoneyGoEngine.signupHumanVerified ? `<span class="badge">Human & Captcha Verified</span>` : `<button type="button" class="btn btn-secondary" onclick="MoneyGoEngine.verifySignupHumanAndCaptcha()">Verify Human & Captcha</button>`}
               </div>
             ` : ""}
             <div class="terms-box"><input type="checkbox" id="agreePrivacyCb" ${MoneyGoEngine.privacyAccepted ? "checked" : ""} onchange="MoneyGoEngine.privacyAccepted=this.checked" /><div class="muted" style="font-size:12px;">${t("agreePrivacyLabel")}</div></div>
             <div class="terms-box"><input type="checkbox" id="agreeTermsCb" ${MoneyGoEngine.termsAccepted ? "checked" : ""} onchange="MoneyGoEngine.termsAccepted=this.checked" /><div class="muted" style="font-size:12px;">${t("agreeTermsLabel")}</div></div>
             <div class="policy-btn-row">
-              <button type="button" class="policy-open-btn" onclick="ActivityRunner.openPrivacy('agreePrivacyCb')">🔒 ${t("openPrivacyBtn")}</button>
-              <button type="button" class="policy-open-btn" onclick="ActivityRunner.openTerms('agreeTermsCb')">📜 ${t("openTermsBtn")}</button>
+              <button type="button" class="policy-open-btn" onclick="ActivityRunner.openPrivacy('agreePrivacyCb')">${t("openPrivacyBtn")}</button>
+              <button type="button" class="policy-open-btn" onclick="ActivityRunner.openTerms('agreeTermsCb')">${t("openTermsBtn")}</button>
             </div>
             <button class="btn btn-primary" type="submit">${isSignup ? t("createAccBtn") : t("loginBtn")}</button>
           </form>
@@ -2316,6 +2388,7 @@
       const checkInAdOpenedToday = Boolean(user.checkIn && user.checkIn.adOpenedDate === todayKey);
       const checkInMaxed = daysClaimed >= 7;
       const quoteText = getHourlyQuote(MoneyGoEngine.quoteOffset);
+      const monoSlide = getScheduledMonochromeSlide("hourly");
 
       const activeSurveys = ActivityRotator.getActiveSurveys();
       const activeTasks = ActivityRotator.getActiveTasks();
@@ -2339,7 +2412,17 @@
 
       root.innerHTML = `
         <div class="card">
-          <div style="display:flex;justify-content:space-between;align-items:center;"><div><div class="card-title">${t("hiUser")} ${escapeAttr(user.name)}</div><div class="muted">100 Coins = ₹1.00 • ${t("minPayoutShort")} <strong style="color:#ffffff">₹100</strong> • ${t("referralsLabel")} <strong style="color:#ffffff">${refCount}</strong></div></div><span class="badge">${t("activeBadge")}</span></div>
+          <div class="earn-mono-banner">
+            <img src="${escapeAttr(monoSlide.src)}" alt="${escapeAttr(monoSlide.label)}" />
+            <div class="earn-mono-scrim"></div>
+            <div class="earn-mono-caption">
+              <div>
+                <div class="card-title" style="margin-bottom:2px;">${t("hiUser")} ${escapeAttr(user.name)}</div>
+                <div class="muted">100 Coins = ₹1.00 • ${t("minPayoutShort")} <strong style="color:#ffffff">₹100</strong> • ${t("referralsLabel")} <strong style="color:#ffffff">${refCount}</strong></div>
+              </div>
+              <span class="badge">${t("activeBadge")}</span>
+            </div>
+          </div>
           <div class="stat-grid"><div class="stat-box"><div class="muted">${t("coinBalance")}</div><div class="stat-val">🪙 ${user.coins}</div></div><div class="stat-box"><div class="muted">${t("estValue")}</div><div class="stat-val">₹${(user.coins / 100).toFixed(2)}</div></div></div>
         </div>
         <div class="card checkin-ads-highlight"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;"><div class="card-title">${t("checkInTitle")}</div><span class="badge badge-info">${t("checkInBadge")}</span></div><p class="muted" style="margin-bottom:10px;">${t("checkInDesc")} <strong>${daysClaimed}/7</strong>.</p>${checkInActionHtml}</div>
@@ -2411,10 +2494,10 @@
             <div class="card-title" style="margin:0;">🔎 Admin Wallet & Ledger Checker</div>
             <span class="badge">Admin Only</span>
           </div>
-          <p class="muted" style="margin-bottom:10px;">ഏതെങ്കിലും User ID അടിച്ച് <strong>Load</strong> അമർത്തി ആ യൂസറുടെ വാലറ്റ് ബാലൻസും ലെഡ്ജർ ഹിസ്റ്ററിയും കാണാം.</p>
+          <p class="muted" style="margin-bottom:10px;">Enter any User ID and tap <strong>Load</strong> to inspect wallet and ledger.</p>
           <form onsubmit="handleAdminUserLookup(event)">
             <div class="row" style="margin-top:0;">
-              <input class="input" id="adminLookupUidInput" type="text" value="${escapeAttr(MoneyGoEngine.adminLookupUid || "")}" oninput="MoneyGoEngine.adminLookupUid=this.value" placeholder="User ID (ഉദാ: MGO_Y923RB)" />
+              <input class="input" id="adminLookupUidInput" type="text" value="${escapeAttr(MoneyGoEngine.adminLookupUid || "")}" oninput="MoneyGoEngine.adminLookupUid=this.value" placeholder="User ID (e.g. MGO_Y923RB)" />
               <button class="btn btn-primary btn-sm" type="submit" ${MoneyGoEngine.adminLookupLoading ? "disabled" : ""}>${MoneyGoEngine.adminLookupLoading ? "..." : "Load"}</button>
             </div>
           </form>
@@ -2452,7 +2535,7 @@
           seenRefs.add(key);
           return selectedSource === "all" || detectCategoryKey(item) === selectedSource;
         });
-        return `<div class="user-box"><div class="user-box-header"><div><div style="font-weight:800;font-size:14px;">👤 ${escapeAttr(u.name)}</div><div class="muted">${escapeAttr(u.email)} • ID: ${escapeAttr(u.uid)} • Ref: ${escapeAttr(u.myRef)}</div></div><span class="badge">🪙 ${u.coins} (₹${(u.coins / 100).toFixed(2)})</span></div>${renderCategoryBoxesHtml(combinedEntries, "ഈ കാറ്റഗറിയിൽ എൻട്രികൾ ഒന്നുമില്ല.")}</div>`;
+        return `<div class="user-box"><div class="user-box-header"><div><div style="font-weight:800;font-size:14px;">👤 ${escapeAttr(u.name)}</div><div class="muted">${escapeAttr(u.email)} • ID: ${escapeAttr(u.uid)} • Ref: ${escapeAttr(u.myRef)}</div></div><span class="badge">🪙 ${u.coins} (₹${(u.coins / 100).toFixed(2)})</span></div>${renderCategoryBoxesHtml(combinedEntries, "No entries in this category.")}</div>`;
       }).join("");
 
       const remoteHtml = Array.isArray(MoneyGoEngine.remoteWallets)
@@ -2473,7 +2556,7 @@
       const activeLink = getAppDownloadOrShareLink();
       const adminOnly = isAdminUser(user);
 
-      const supportCardHtml = `<div class="card"><div class="card-title">🛟 Help & Support</div><p class="muted" style="margin-bottom:10px;">Need help with payouts, referrals, your account, or anything else? Reach out via email.</p><p class="muted" style="margin-bottom:10px;">Support Email: <strong>${escapeAttr(SUPPORT_EMAIL)}</strong></p><a class="btn btn-primary" style="text-align:center;text-decoration:none;display:inline-block;" href="mailto:${escapeAttr(SUPPORT_EMAIL)}?subject=${encodeURIComponent(`VELOCE Support — ${user.uid}`)}">✉️ Email Support</a></div>`;
+      const supportCardHtml = `<div class="card"><div class="card-title">Help & Support</div><p class="muted" style="margin-bottom:10px;">Need help with payouts, referrals, your account, or anything else? Reach out via email.</p><p class="muted" style="margin-bottom:10px;">Support Email: <strong>${escapeAttr(SUPPORT_EMAIL)}</strong></p><a class="btn btn-primary" style="text-align:center;text-decoration:none;display:inline-block;" href="mailto:${escapeAttr(SUPPORT_EMAIL)}?subject=${encodeURIComponent(`VELOCE Support — ${user.uid}`)}">Email Support</a></div>`;
 
       const sqlSchema = `create table if not exists public.wallets (
   user_id text primary key,
@@ -2517,9 +2600,9 @@ create table if not exists public.payout_requests (
           <p class="muted">${t("totalRefLabel")} <strong>${Number(user.referralCount) || 0}</strong></p>
           <p class="muted">${t("fpLabel")} <strong>${escapeAttr(user.deviceFp)}</strong></p>
           <p class="muted" style="margin-top:6px;"><span class="badge">${t("shieldActive")}</span></p>
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px;"><button type="button" class="btn btn-secondary" onclick="ActivityRunner.openPrivacy(null)">🔒 Privacy Policy</button><button type="button" class="btn btn-secondary" onclick="ActivityRunner.openTerms(null)">📜 Terms & Conditions</button></div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px;"><button type="button" class="btn btn-secondary" onclick="ActivityRunner.openPrivacy(null)">Privacy policy</button><button type="button" class="btn btn-secondary" onclick="ActivityRunner.openTerms(null)">Terms &amp; conditions</button></div>
           <button type="button" class="btn btn-secondary" style="margin-top:8px;" onclick="ActivityRunner.openAbout()">${t("aboutUsBtn")}</button>
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px;"><button type="button" class="btn btn-secondary" onclick="MoneyGoEngine.logout()">${t("logoutBtn")}</button><button type="button" class="btn btn-danger-text" onclick="handleDeleteAccount()">${t("deleteAccBtn")}</button></div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px;"><button type="button" class="btn btn-secondary" onclick="MoneyGoEngine.logout()">${t("logoutBtn")}</button><button type="button" class="btn btn-danger-text" onclick="handleDeleteAccount()"><span class="veloce-red-dot" aria-hidden="true"></span><span>${t("deleteAccBtn")}</span></button></div>
         </div>
         <div class="ad-slot-box" id="banner320x50Slot"></div>
         ${supportCardHtml}
@@ -2564,15 +2647,20 @@ create table if not exists public.payout_requests (
       root.dataset.renderedOk = "1";
     }
 
+    let __renderRafId = null;
     function safeRenderApp() {
-      try {
-        renderApp();
-      } catch (err) {
-        const root = document.getElementById("appRoot");
-        if (root) {
-          root.innerHTML = `<div class="card"><div class="card-title" style="color:var(--danger);">Display Error</div><p class="muted" style="margin-bottom:10px;">${escapeAttr(err && err.message ? err.message : "Unexpected rendering issue.")}</p><button type="button" class="btn btn-primary" onclick="localStorage.clear();location.reload();">Reset App Data & Reload</button></div>`;
+      if (__renderRafId) return;
+      __renderRafId = requestAnimationFrame(() => {
+        __renderRafId = null;
+        try {
+          renderApp();
+        } catch (err) {
+          const root = document.getElementById("appRoot");
+          if (root) {
+            root.innerHTML = `<div class="card"><div class="card-title" style="color:var(--danger);">Display Error</div><p class="muted" style="margin-bottom:10px;">${escapeAttr(err && err.message ? err.message : "Unexpected rendering issue.")}</p><button type="button" class="btn btn-primary" onclick="localStorage.clear();location.reload();">Reset App Data & Reload</button></div>`;
+          }
         }
-      }
+      });
     }
 
     let deferredPrompt = null;
