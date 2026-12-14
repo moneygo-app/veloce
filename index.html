@@ -3,30 +3,29 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
-  <meta name="theme-color" content="#050505" />
+  <meta name="theme-color" content="#090d16" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta http-equiv="X-Content-Type-Options" content="nosniff" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
-  <title>Veloce — Monochrome Tasks, Surveys & Rewards</title>
+  <title>MoneyGo — Task, Survey & Gaming Rewards</title>
   <link rel="icon" type="image/png" href="./icon.png" />
   <link rel="apple-touch-icon" href="./icon.png" />
   <link rel="manifest" href="./manifest.json" />
   <style>
     :root {
-      --bg: #050505;
-      --surface: #111111;
-      --surface-2: #1c1c1c;
+      --bg: #090d16;
+      --surface: #111827;
+      --surface-2: #1e293b;
       --border: rgba(255, 255, 255, 0.14);
-      --text: #ffffff;
-      --muted: #a3a3a3;
+      --text: #f8fafc;
+      --muted: #cbd5e1;
       --accent: #ffffff;
-      --accent-2: #d4d4d4;
-      --ink-on-accent: #050505;
-      --gold: #f5f5f5;
-      --danger: #ff5252;
-      --info: #e5e5e5;
-      --radius: 18px;
+      --accent-2: #e2e8f0;
+      --gold: #f8fafc;
+      --danger: #fca5a5;
+      --info: #e2e8f0;
+      --radius: 16px;
     }
 
     * {
@@ -43,6 +42,7 @@
       min-height: 100vh;
       display: flex;
       justify-content: center;
+      filter: grayscale(100%) contrast(1.06);
     }
 
     .app-shell {
@@ -53,19 +53,17 @@
       display: flex;
       flex-direction: column;
       position: relative;
-      padding-bottom: 86px;
-      border-left: 1px solid rgba(255, 255, 255, 0.05);
-      border-right: 1px solid rgba(255, 255, 255, 0.05);
+      padding-bottom: 84px;
     }
 
     .topbar {
       position: sticky;
       top: 0;
       z-index: 20;
-      background: rgba(5, 5, 5, 0.92);
-      backdrop-filter: blur(14px);
+      background: rgba(15, 23, 42, 0.94);
+      backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
-      padding: 13px 16px;
+      padding: 14px 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -82,19 +80,34 @@
       width: 38px;
       height: 38px;
       border-radius: 12px;
-      background: #ffffff;
-      color: #050505;
+      overflow: hidden;
       display: grid;
       place-items: center;
-      border: 1px solid rgba(255, 255, 255, 0.25);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      flex-shrink: 0;
+    }
+
+    .hero-pic-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .hero-pic {
+      width: 58px;
+      height: 58px;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.28);
       flex-shrink: 0;
     }
 
     .brand-title {
       font-size: 17px;
-      font-weight: 800;
-      letter-spacing: 0.4px;
+      font-weight: 700;
       line-height: 1.1;
+      color: #ffffff;
     }
 
     .brand-sub {
@@ -103,8 +116,8 @@
     }
 
     .coin-pill {
-      background: #181818;
-      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: #050811;
+      border: 1px solid rgba(255, 255, 255, 0.35);
       color: #ffffff;
       padding: 6px 12px;
       border-radius: 999px;
@@ -116,13 +129,13 @@
     }
 
     .install-btn {
-      background: #ffffff;
-      color: #050505;
-      border: none;
+      background: #050811;
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.45);
       border-radius: 999px;
       padding: 6px 11px;
       font-size: 12px;
-      font-weight: 800;
+      font-weight: 700;
       cursor: pointer;
     }
 
@@ -132,65 +145,14 @@
       border-radius: 999px;
       font-size: 12px;
       font-weight: 700;
-      background: var(--surface-2);
-      color: var(--text);
-      border: 1px solid var(--border);
+      background: #050811;
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
     }
 
     .content {
       padding: 16px;
       flex: 1;
-    }
-
-    .mono-hero {
-      position: relative;
-      border-radius: 20px;
-      overflow: hidden;
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      margin-bottom: 14px;
-      background: #0c0c0c;
-    }
-
-    .mono-hero-banner {
-      width: 100%;
-      height: 168px;
-      object-fit: cover;
-      filter: grayscale(100%) contrast(125%) brightness(72%);
-      display: block;
-    }
-
-    .mono-hero-overlay {
-      position: inset 0;
-      padding: 16px;
-      background: linear-gradient(180deg, rgba(5, 5, 5, 0.35) 0%, rgba(5, 5, 5, 0.92) 100%);
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-end;
-      min-height: 168px;
-    }
-
-    .mono-kicker {
-      font-size: 10px;
-      font-weight: 800;
-      letter-spacing: 1.8px;
-      text-transform: uppercase;
-      color: #d4d4d4;
-      margin-bottom: 4px;
-    }
-
-    .mono-hero-quote {
-      font-size: 15px;
-      font-weight: 800;
-      line-height: 1.35;
-      color: #ffffff;
-      margin-bottom: 10px;
-    }
-
-    .mono-hero-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
     }
 
     .card {
@@ -199,6 +161,11 @@
       border-radius: var(--radius);
       padding: 16px;
       margin-bottom: 14px;
+    }
+
+    .checkin-ads-highlight {
+      background: #0d1320;
+      border: 1px solid rgba(255, 255, 255, 0.32);
     }
 
     .user-box {
@@ -220,7 +187,7 @@
     }
 
     .cat-group {
-      background: #0d0d0d;
+      background: rgba(15, 23, 42, 0.65);
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 10px 12px;
@@ -247,8 +214,9 @@
 
     .card-title {
       font-size: 15px;
-      font-weight: 800;
+      font-weight: 700;
       margin-bottom: 6px;
+      color: #ffffff;
     }
 
     .muted {
@@ -260,16 +228,18 @@
     .btn {
       width: 100%;
       padding: 12px 14px;
-      border-radius: 999px;
-      border: none;
-      font-weight: 800;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: #050811;
+      color: #ffffff;
+      font-weight: 700;
       font-size: 14px;
       cursor: pointer;
       transition: transform 0.12s ease, opacity 0.15s ease, background 0.15s ease;
     }
 
     .btn:disabled {
-      opacity: 0.4;
+      opacity: 0.45;
       cursor: not-allowed;
     }
 
@@ -278,34 +248,38 @@
     }
 
     .btn-primary {
-      background: #ffffff;
-      color: #050505;
+      background: #050811;
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.5);
     }
 
     .btn-secondary {
-      background: var(--surface-2);
+      background: #090d16;
       color: #ffffff;
-      border: 1px solid var(--border);
+      border: 1px solid rgba(255, 255, 255, 0.25);
     }
 
     .btn-danger-text {
-      background: var(--surface-2);
-      color: var(--danger);
-      border: 1px solid var(--border);
+      background: #050811;
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
     }
 
     .btn-danger {
-      background: rgba(255, 82, 82, 0.14);
-      color: #ff9e9e;
-      border: 1px solid rgba(255, 82, 82, 0.35);
+      background: #050811;
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.4);
     }
 
     .btn-sm {
       width: auto;
-      padding: 8px 14px;
+      padding: 8px 12px;
       font-size: 12px;
-      border-radius: 999px;
+      border-radius: 10px;
       flex-shrink: 0;
+      background: #050811;
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
     }
 
     .quick-payout-grid {
@@ -317,10 +291,10 @@
 
     .quick-payout-btn {
       padding: 9px 8px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: var(--surface-2);
-      color: var(--text);
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: #050811;
+      color: #ffffff;
       font-size: 12px;
       font-weight: 700;
       cursor: pointer;
@@ -329,14 +303,14 @@
 
     .quick-payout-btn.active {
       border-color: #ffffff;
-      background: #ffffff;
-      color: #050505;
+      background: #141c2f;
+      color: #ffffff;
     }
 
     .captcha-box {
       background: var(--surface-2);
       border: 1px solid var(--border);
-      border-radius: 14px;
+      border-radius: 12px;
       padding: 12px;
       margin-bottom: 12px;
     }
@@ -355,7 +329,7 @@
       font-weight: 800;
       letter-spacing: 3px;
       color: #ffffff;
-      background: #050505;
+      background: #050811;
       border: 1px dashed rgba(255, 255, 255, 0.45);
       padding: 8px 14px;
       border-radius: 10px;
@@ -418,9 +392,9 @@
     .policy-open-btn {
       width: 100%;
       padding: 9px 10px;
-      border-radius: 12px;
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      background: rgba(255, 255, 255, 0.06);
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: #050811;
       color: #ffffff;
       font-size: 12px;
       font-weight: 700;
@@ -436,7 +410,7 @@
       padding: 14px;
       font-size: 12.5px;
       line-height: 1.65;
-      color: #e5e5e5;
+      color: #e2e8f0;
       margin-bottom: 14px;
     }
 
@@ -449,7 +423,7 @@
     }
 
     .terms-scroll h4 {
-      color: #d4d4d4;
+      color: #ffffff;
       font-size: 13px;
       margin: 12px 0 5px;
     }
@@ -463,8 +437,8 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      padding: 12px;
-      border-radius: 14px;
+      padding: 10px 12px;
+      border-radius: 10px;
       background: var(--surface-2);
       border: 1px solid var(--border);
       margin-bottom: 8px;
@@ -476,24 +450,25 @@
 
     .badge {
       display: inline-block;
-      padding: 3px 9px;
+      padding: 3px 8px;
       border-radius: 999px;
       font-size: 11px;
       font-weight: 700;
-      background: rgba(255, 255, 255, 0.14);
+      background: #050811;
       color: #ffffff;
-      border: 1px solid rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.3);
     }
 
     .badge-info {
-      background: rgba(255, 255, 255, 0.08);
-      color: #e5e5e5;
+      background: #050811;
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.3);
     }
 
     .badge-danger {
-      background: rgba(255, 82, 82, 0.16);
-      color: #ff9e9e;
-      border-color: rgba(255, 82, 82, 0.35);
+      background: #050811;
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.45);
     }
 
     .tabs-row {
@@ -505,9 +480,9 @@
 
     .tab-toggle {
       padding: 10px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--surface-2);
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: #050811;
       color: var(--muted);
       font-weight: 700;
       font-size: 13px;
@@ -515,15 +490,15 @@
     }
 
     .tab-toggle.active {
-      background: #ffffff;
-      color: #050505;
+      background: #141c2f;
+      color: #ffffff;
       border-color: #ffffff;
     }
 
     .ref-box {
       background: var(--surface-2);
       border: 1px dashed rgba(255, 255, 255, 0.4);
-      border-radius: 14px;
+      border-radius: 12px;
       padding: 12px;
       display: flex;
       align-items: center;
@@ -534,8 +509,8 @@
 
     .ref-code {
       font-size: 16px;
-      font-weight: 900;
-      letter-spacing: 1.5px;
+      font-weight: 800;
+      letter-spacing: 1px;
       color: #ffffff;
     }
 
@@ -546,13 +521,14 @@
     }
 
     .quote-box {
-      background: #161616;
+      background: var(--surface-2);
       border: 1px solid rgba(255, 255, 255, 0.16);
-      border-radius: 14px;
+      border-radius: 12px;
       padding: 12px;
       margin-top: 8px;
     }
 
+    /* Ads stay full-color and un-monochromed */
     .ad-slot-box {
       display: flex;
       justify-content: center;
@@ -561,14 +537,20 @@
       margin-top: 10px;
       overflow: hidden;
       border-radius: 12px;
-      background: rgba(255, 255, 255, 0.03);
-      filter: grayscale(100%);
+      background: rgba(255, 255, 255, 0.04);
+      filter: grayscale(0%) contrast(1);
+    }
+
+    .ad-slot-box iframe,
+    .ad-slot-box ins,
+    .ad-slot-box img {
+      filter: grayscale(0%) contrast(1) !important;
     }
 
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.85);
+      background: rgba(2, 6, 23, 0.85);
       backdrop-filter: blur(6px);
       z-index: 90;
       display: none;
@@ -581,10 +563,10 @@
       width: 100%;
       max-width: 430px;
       background: var(--surface);
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      border-radius: 20px;
+      border: 1px solid var(--border);
+      border-radius: 18px;
       padding: 18px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
     }
 
     .option-btn {
@@ -592,9 +574,9 @@
       text-align: left;
       padding: 11px 12px;
       border-radius: 12px;
-      border: 1px solid var(--border);
-      background: var(--surface-2);
-      color: var(--text);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: #050811;
+      color: #ffffff;
       font-size: 13px;
       font-weight: 600;
       cursor: pointer;
@@ -603,8 +585,8 @@
 
     .option-btn.selected {
       border-color: #ffffff;
-      background: #ffffff;
-      color: #050505;
+      background: #1e293b;
+      color: #ffffff;
     }
 
     .bottom-nav {
@@ -614,8 +596,8 @@
       transform: translateX(-50%);
       width: 100%;
       max-width: 480px;
-      background: rgba(8, 8, 8, 0.96);
-      backdrop-filter: blur(14px);
+      background: rgba(15, 23, 42, 0.96);
+      backdrop-filter: blur(12px);
       border-top: 1px solid var(--border);
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -643,7 +625,6 @@
 
     .nav-btn.active {
       color: #ffffff;
-      font-weight: 800;
     }
 
     .toast {
@@ -653,7 +634,7 @@
       transform: translateX(-50%);
       max-width: 420px;
       width: calc(100% - 32px);
-      background: #171717;
+      background: #050811;
       border: 1px solid rgba(255, 255, 255, 0.45);
       color: #ffffff;
       padding: 11px 14px;
@@ -662,12 +643,12 @@
       font-weight: 600;
       z-index: 110;
       display: none;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.7);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.55);
     }
 
     .toast.error {
-      border-color: rgba(255, 82, 82, 0.65);
-      background: #241010;
+      border-color: rgba(255, 255, 255, 0.65);
+      background: #111827;
     }
 
     .stat-grid {
@@ -680,25 +661,25 @@
     .stat-box {
       background: var(--surface-2);
       border: 1px solid var(--border);
-      border-radius: 14px;
+      border-radius: 12px;
       padding: 12px;
     }
 
     .stat-val {
       font-size: 18px;
-      font-weight: 900;
+      font-weight: 800;
       color: #ffffff;
       margin-top: 4px;
     }
 
     .code-box {
-      background: #050505;
+      background: #050811;
       border: 1px solid var(--border);
-      border-radius: 12px;
+      border-radius: 10px;
       padding: 10px;
       font-family: monospace;
       font-size: 11px;
-      color: #d4d4d4;
+      color: #cbd5e1;
       white-space: pre-wrap;
       word-break: break-all;
       margin-top: 8px;
@@ -715,14 +696,11 @@
   <div class="app-shell">
     <header class="topbar">
       <div class="brand">
-        <div class="brand-logo" aria-hidden="true">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#050505" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M4 6l8 13L20 6" />
-            <path d="M8 6l4 6 4-6" />
-          </svg>
+        <div class="brand-logo">
+          <img src="./icon.png" alt="MoneyGo Icon" style="width:100%;height:100%;object-fit:cover;" />
         </div>
         <div>
-          <div class="brand-title">VELOCE</div>
+          <div class="brand-title">MoneyGo</div>
           <div class="brand-sub" id="modeLabel">Live Ready Mode</div>
         </div>
       </div>
@@ -743,8 +721,8 @@
     <div class="toast" id="toastBox"></div>
     <main class="content" id="appRoot">
       <div class="card">
-        <div class="card-title">Loading Veloce...</div>
-        <p class="muted">Preparing your monochrome workspace...</p>
+        <div class="card-title">Loading MoneyGo...</div>
+        <p class="muted">Preparing your account screen...</p>
       </div>
     </main>
 
@@ -753,20 +731,20 @@
     </div>
 
     <nav class="bottom-nav" id="bottomNav" style="display:none;">
-      <button class="nav-btn active" data-tab="home" onclick="switchTab('home')">
-        <span>🏠</span><span data-i18n="navHome">Home</span>
-      </button>
-      <button class="nav-btn" data-tab="earn" onclick="switchTab('earn')">
-        <span>◎</span><span data-i18n="navEarn">Earn</span>
+      <button class="nav-btn active" data-tab="earn" onclick="switchTab('earn')">
+        <span>🎯</span><span data-i18n="navEarn">Earn</span>
       </button>
       <button class="nav-btn" data-tab="wallet" onclick="switchTab('wallet')">
         <span>💳</span><span data-i18n="navWallet">Wallet</span>
       </button>
+      <button class="nav-btn" data-tab="history" onclick="switchTab('history')">
+        <span>📜</span><span data-i18n="navHistory">History</span>
+      </button>
       <button class="nav-btn" data-tab="profile" onclick="switchTab('profile')">
-        <span>☺</span><span data-i18n="navProfile">Profile</span>
+        <span>🛡️</span><span data-i18n="navProfile">Profile</span>
       </button>
       <button class="nav-btn" id="adminNavBtn" data-tab="admin" style="display:none;" onclick="switchTab('admin')">
-        <span>♛</span><span data-i18n="navAdmin">Admin</span>
+        <span>👑</span><span data-i18n="navAdmin">Admin</span>
       </button>
     </nav>
   </div>
@@ -802,23 +780,13 @@
 
     const DEFAULT_SUPABASE_URL = "https://tdmfhzmwksedrpdqwixv.supabase.co";
     const DEFAULT_SUPABASE_ANON_KEY = "sb_publishable_Qpkml_Bfh94cgt3deouA3A_UpWkvXMN";
-    const DEFAULT_APP_SHARE_URL = "https://moneygo-app.github.io/moneygo/";
-
-    const MOTIVATIONAL_ART_DATA_URI = "data:image/svg+xml;utf8," + encodeURIComponent(
-      `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="400" viewBox="0 0 800 400">
-        <rect width="800" height="400" fill="#090909"/>
-        <circle cx="640" cy="120" r="140" fill="none" stroke="#ffffff" stroke-opacity="0.14" stroke-width="2"/>
-        <circle cx="640" cy="120" r="92" fill="none" stroke="#ffffff" stroke-opacity="0.22" stroke-width="1.5"/>
-        <line x1="0" y1="330" x2="800" y2="90" stroke="#ffffff" stroke-opacity="0.16" stroke-width="2"/>
-        <rect x="44" y="42" width="120" height="4" fill="#ffffff"/>
-      </svg>`
-    );
+    const DEFAULT_APP_SHARE_URL = "https://velos-app.github.io/velos/";
 
     const STORAGE_KEYS = {
-      USERS: "veloce_users_v1",
-      SESSION: "veloce_session_v1",
-      CONFIG: "veloce_config_v1",
-      ROTATION: "veloce_rotation_v2"
+      USERS: "moneygo_users_v1",
+      SESSION: "moneygo_session_v1",
+      CONFIG: "moneygo_config_v1",
+      ROTATION: "moneygo_rotation_v2"
     };
 
     const CATEGORY_META = {
@@ -835,12 +803,12 @@
     const CATEGORY_ORDER = ["check_in", "daily_ad", "survey", "task", "game", "referral_bonus", "payout", "other"];
 
     const ENGLISH_QUOTES = [
-      "Discipline is quiet, consistent, and unstoppable. Finish one focused step today.",
-      "Every small coin earned with patience builds real momentum over time.",
-      "Clarity beats speed. Show up daily and let compound progress work for you.",
-      "Turn ordinary minutes into deliberate progress — stay sharp and steady.",
-      "Focus on what you can execute right now; results follow consistency.",
-      "Resilience is built on ordinary days when you still choose to move forward."
+      "Small steps every day build big results. Complete one task today!",
+      "Consistency is your strongest advantage — keep moving forward.",
+      "Smart use of time turns everyday effort into real progress.",
+      "A simple start is enough for new growth; stay patient and consistent.",
+      "Today's small actions become tomorrow's achievements.",
+      "Don't stop at obstacles — learn, adapt, and keep going."
     ];
 
     const SURVEY_POOL = [
@@ -861,12 +829,12 @@
       { id: "task_bitlabs_offer", provider: "bitlabs", title: "BitLabs Partner Offer", sub: "Explore BitLabs offers & surveys • Open & claim", coins: 30 },
       { id: "task_cpx_offer", provider: "cpx", title: "CPX Partner Offerwall", sub: "Explore CPX offerwall tasks • Open & claim", coins: 30 },
       { id: "captcha_task_1", isCaptchaTask: true, title: "Captcha Verification Task", sub: "Solve captcha real → Watch ad → Claim coins", coins: 30 },
-      { id: "task_1", title: "Explore App Features", sub: "Check Wallet & Activity ledger and confirm", coins: 30, confirmText: "I checked the Wallet & Activity sections and reviewed my balance." },
+      { id: "task_1", title: "Explore App Features", sub: "Check Wallet & History tabs and confirm", coins: 30, confirmText: "I checked the Wallet & History sections and reviewed my balance." },
       { id: "task_2", title: "Share Referral Code", sub: "Copy or share your invite code and confirm", coins: 30, confirmText: "I copied or shared my referral code with friends." },
       { id: "task_3", title: "Profile & Link Check", sub: "Review your profile details & security shield", coins: 30, confirmText: "I reviewed my profile details, device shield, and link status." },
       { id: "task_4", title: "Payout Rule Verification", sub: "Check minimum payout (10,000 Coins = ₹100) & 24h rule", coins: 30, confirmText: "I reviewed the minimum withdrawal rule and 24-hour credit policy." },
-      { id: "task_5", title: "Ledger Integrity Check", sub: "Inspect your SHA-256 coin ledger entries in Wallet", coins: 30, confirmText: "I inspected my transaction ledger and integrity seals in Wallet." },
-      { id: "task_6", title: "Language & Display Check", sub: "Test language selector & monochrome interface", coins: 20, confirmText: "I checked the language switcher and display settings." },
+      { id: "task_5", title: "Ledger Integrity Check", sub: "Inspect your SHA-256 coin ledger entries in History", coins: 30, confirmText: "I inspected my transaction ledger and integrity seals in History." },
+      { id: "task_6", title: "Language & Display Check", sub: "Test language selector & interface layout", coins: 20, confirmText: "I checked the language switcher and display settings." },
       { id: "task_7", title: "Daily Check-In Progress Review", sub: "Check your 7-day check-in tracker and confirm", coins: 20, confirmText: "I checked my daily check-in progress and rules." },
       { id: "task_8", title: "Policy & About Us Review", sub: "Open About Us or Terms & Conditions in Profile", coins: 20, confirmText: "I reviewed the About Us and policy information in Profile." },
       { id: "task_9", title: "App Share Link Check", sub: "Check the App Download / Share Link card in Profile", coins: 20, confirmText: "I checked the App Download / Share Link section in Profile." }
@@ -946,7 +914,7 @@
           const c = Number(item.coins ?? item.delta_coins) || 0;
           const title = item.title || item.reason || "Entry";
           const sub = [item.time || (item.created_at ? new Date(item.created_at).toLocaleString() : ""), item.seal ? `Seal: ${item.seal}` : ""].filter(Boolean).join(" • ");
-          return `<div class="task-item"><div><div style="font-weight:700;font-size:13px;">${escapeAttr(title)}</div>${sub ? `<div class="muted">${escapeAttr(sub)}</div>` : ""}</div><div style="font-weight:800;color:${c >= 0 ? "#ffffff" : "var(--danger)"}">${c >= 0 ? "+" : ""}${c}</div></div>`;
+          return `<div class="task-item"><div><div style="font-weight:700;font-size:13px;">${escapeAttr(title)}</div>${sub ? `<div class="muted">${escapeAttr(sub)}</div>` : ""}</div><div style="font-weight:800;color:#ffffff">${c >= 0 ? "+" : ""}${c}</div></div>`;
         }).join("");
         return `<div class="cat-group"><div class="cat-group-head"><div class="cat-group-title">${meta.label} (${list.length})</div><span class="badge ${netCoins >= 0 ? "" : "badge-danger"}">${netCoins >= 0 ? "+" : ""}${netCoins} Coins</span></div>${rowsHtml}</div>`;
       }).join("");
@@ -973,7 +941,9 @@
         if (!Array.isArray(pool) || pool.length === 0) return [];
         const st = this.getState();
         let remaining = pool.filter(item => !st.completedInRound.includes(item.id));
-        if (remaining.length === 0) remaining = [...pool];
+        if (remaining.length === 0) {
+          remaining = [...pool];
+        }
 
         const catBonus = categoryKey === "survey" ? 1 : (categoryKey === "task" ? 2 : 3);
         const startOffset = Math.abs(this.getTimeSlotIndex() + st.manualShift + st.round + catBonus) % remaining.length;
@@ -983,11 +953,15 @@
         }
 
         const slice = ordered.slice(0, Math.min(count, ordered.length));
+
         if (categoryKey === "task" && !slice.some(item => item.isCaptchaTask)) {
           const captchaRemaining = remaining.find(item => item.isCaptchaTask);
           if (captchaRemaining) {
-            if (slice.length < count) slice.push(captchaRemaining);
-            else slice[slice.length - 1] = captchaRemaining;
+            if (slice.length < count) {
+              slice.push(captchaRemaining);
+            } else {
+              slice[slice.length - 1] = captchaRemaining;
+            }
           }
         }
         return slice;
@@ -1000,12 +974,22 @@
         const nextCompleted = st.completedInRound.includes(itemId)
           ? st.completedInRound
           : [...st.completedInRound, itemId];
-        const allIds = [...SURVEY_POOL, ...TASK_POOL, ...GAME_POOL].map(x => x.id);
+
+        const allPools = [...SURVEY_POOL, ...TASK_POOL, ...GAME_POOL];
+        const allIds = allPools.map(x => x.id);
         const allDone = allIds.every(id => nextCompleted.includes(id));
+
         if (allDone) {
-          this.saveState({ ...st, round: st.round + 1, completedInRound: [] });
+          this.saveState({
+            ...st,
+            round: st.round + 1,
+            completedInRound: []
+          });
         } else {
-          this.saveState({ ...st, completedInRound: nextCompleted });
+          this.saveState({
+            ...st,
+            completedInRound: nextCompleted
+          });
         }
       },
       rotateNow() {
@@ -1036,22 +1020,22 @@
       }
     };
 
-    const ABOUT_US_HTML = `<h3>ℹ️ ABOUT US — VELOCE</h3><h4>1. Monochrome Focus & Rewards</h4><p>Veloce pairs a distraction-free black-and-white interface and motivational daily prompts with surveys, BitLabs & CPX Research partners, polls, tasks, daily check-ins, advertisements, games, and referrals.</p><h4>2. Coin Conversion Rate</h4><p>Coins are virtual reward points with a reference conversion rate of <strong>100 Coins = ₹1.00</strong>.</p><h4>3. Daily Check-Ins, Ads & Continuous Activities</h4><p><strong>Daily Check-In:</strong> Up to <strong>7 days</strong> (+10 Coins/day, once per day).<br/><strong>Daily Advertisements:</strong> Maximum <strong>3 ads/day</strong> (+10 Coins per ad, up to +30 Coins/day).<br/><strong>Activities:</strong> Completed items are replaced immediately and cycle continuously.</p><h4>4. Payouts & 24-Hour Processing</h4><p>Minimum withdrawal is <strong>10,000 Coins (₹100.00)</strong>, processed with a target credit window of <strong>within 24 hours</strong>.</p><h4>5. Support</h4><p>Contact us at <strong>${SUPPORT_EMAIL}</strong>.</p>`;
-    const TERMS_ONLY_HTML = `<h3>📜 TERMS AND CONDITIONS — VELOCE</h3><h4>1. Eligibility</h4><p>Maintain one genuine personal account and follow fair-play rules.</p><h4>2. Coins & Payouts</h4><p>Reference rate: <strong>100 Coins = ₹1.00</strong>. Minimum withdrawal: <strong>10,000 Coins (₹100.00)</strong>.</p><h4>3. Anti-Abuse</h4><p>Automation, bots, emulators, or self-referrals are not permitted.</p>`;
-    const PRIVACY_ONLY_HTML = `<h3>🔒 PRIVACY POLICY — VELOCE</h3><h4>1. Data Collected</h4><p>Account details (name, mobile, email, hashed password), wallet/ledger/payout records, and device fingerprint data for security.</p><h4>2. Storage</h4><p>Stored locally in your browser and synced with Supabase tables (<code>wallets</code>, <code>coin_ledger</code>, <code>payout_requests</code>) when enabled.</p>`;
+    const ABOUT_US_HTML = `<h3>ℹ️ ABOUT US — MONEYGO</h3><h4>1. Our Mission & Vision</h4><p>MoneyGo is designed to make everyday digital engagement simple, transparent, and rewarding. We bring together short opinion surveys, BitLabs & CPX Research partners, polls, quick in-app tasks, daily check-ins, advertisements, micro games, and friend referrals inside a clean mobile-first web experience.</p><h4>2. How Coins & Rewards Work</h4><p>Users earn promotional virtual coins by completing eligible activities across the Earn tab. Under current Platform rules, the reference conversion rate is <strong>100 Coins = ₹1.00</strong>.</p><h4>3. Daily Check-Ins, Ads & Continuous Activities</h4><p><strong>Daily Check-In:</strong> Eligible for up to <strong>7 days</strong> (+10 Coins per valid daily check-in, once per calendar day).<br/><strong>Daily Advertisements:</strong> Limited to a maximum of <strong>3 advertisements per day</strong> (+10 Coins per completed ad, up to +30 Coins daily).<br/><strong>Surveys, Polls, Tasks & Games:</strong> Each completed item is replaced immediately, and once a cycle completes it automatically refreshes with new items without going inactive.</p><h4>4. Payouts & 24-Hour Processing</h4><p>The minimum payout threshold is <strong>10,000 Coins (₹100.00)</strong>. Once submitted and verified, payout requests are processed with a target credit window of <strong>within 24 hours</strong>.</p><h4>5. Support & Contact Information</h4><p>Reach our support team anytime via email at <strong>${SUPPORT_EMAIL}</strong>.</p>`;
+    const TERMS_ONLY_HTML = `<h3>📜 TERMS AND CONDITIONS — MONEYGO</h3><h4>1. Acceptance of Terms & Eligibility</h4><p>By creating an account, signing in, accessing, or using MoneyGo, you agree to be bound by these Terms and Conditions and maintain only one genuine personal account.</p><h4>2. Virtual Coins & Conversion Rate</h4><p>Coins are virtual reward points with a reference conversion rate of <strong>100 Coins = ₹1.00</strong> and a minimum payout threshold of <strong>10,000 Coins (₹100.00)</strong>.</p><h4>3. Fair Play & Anti-Abuse</h4><p>Bots, scripts, emulators, self-referrals, or balance tampering are strictly prohibited and may result in account suspension.</p>`;
+    const PRIVACY_ONLY_HTML = `<h3>🔒 PRIVACY POLICY — MONEYGO</h3><h4>1. Information We Collect</h4><p>We collect account details (name, mobile number, email, hashed password), wallet/ledger/payout records, and device fingerprint data for security and fraud prevention.</p><h4>2. Storage & Synchronization</h4><p>Data is stored in your browser's local storage and synchronized with Supabase tables (<code>wallets</code>, <code>coin_ledger</code>, <code>payout_requests</code>) when configured.</p>`;
 
     const TRANSLATIONS = {
       en: {
-        navHome: "Home", navEarn: "Earn", navWallet: "Wallet", navProfile: "Profile", navAdmin: "Admin",
+        navEarn: "Earn", navWallet: "Wallet", navHistory: "History", navProfile: "Profile", navAdmin: "Admin",
         liveSupabase: "Live Supabase Connected", sandboxMode: "Live Ready Mode",
         login: "Log In", signup: "Sign Up",
         appSubtitle: "100 Coins = ₹1 • Min Payout ₹100 • 3 Ads/Day • 7d Check-In",
         signupDescNew: "Signup Bonus: +200 Coins • Referral Bonus: +100 Coins (Total +300 with Refer).",
-        signupDescLogin: "Sign in to access your monochrome wallet, daily ads, referrals, and payouts.",
+        signupDescLogin: "Sign in to access your coins, daily ads, referrals, and payouts.",
         fullName: "Full Name", mobileNumber: "Mobile Number", email: "Email Address", password: "Password",
         refCodeOpt: "Referral Code (Optional — +100 Bonus Coins)",
-        agreePrivacyLabel: "I agree to the Privacy Policy of Veloce.",
-        agreeTermsLabel: "I agree to the Terms & Conditions of Veloce.",
+        agreePrivacyLabel: "I agree to the Privacy Policy of MoneyGo.",
+        agreeTermsLabel: "I agree to the Terms & Conditions of MoneyGo.",
         openPrivacyBtn: "Read Privacy Policy", openTermsBtn: "Read Terms & Conditions",
         createAccBtn: "Create Account (+200 Coins)", loginBtn: "Log In",
         hiUser: "Hi,", minPayoutShort: "Min Payout:", referralsLabel: "Referrals:", activeBadge: "Active",
@@ -1059,7 +1043,7 @@
         dailyAdsTitle: "📺 Daily Advertisements", oneAdBadge: "3/Day Limit",
         dailyAdsDesc: "Maximum <strong>3 ads</strong> per day (total <strong>+30 Coins</strong>/day). Remaining today:",
         watchAdBtn: "Watch Ad", earnAdSuffix: "— Earn +10 Coins", dailyLimitReached: "Daily Limit Reached (3/3 Ads Done)",
-        checkInTitle: "📅 Daily Check-In (7 Days Only)", checkInBadge: "Max 7 Days",
+        checkInTitle: "📅 Daily Check-In & Ads (7 Days Only)", checkInBadge: "Max 7 Days",
         checkInDesc: "Open the ad first, then claim <strong>+10 Coins/day</strong> for up to <strong>7 days</strong> only. Days claimed:",
         openCheckInAdBtn: "Open Check-In Ad", claimCheckInBtn: "Claim Daily Check-In (+10 Coins)",
         claimedTodayBtn: "Already Claimed Today", sevenDaysDoneBtn: "7-Day Check-In Completed (Max Reached)",
@@ -1077,36 +1061,36 @@
         yourRefCode: "YOUR REFERRAL CODE", copyBtn: "Copy",
         refRule1: "• Enter code while signing up with a new email.", refRule2: "• Self or same-device referral is not allowed.",
         waShare: "WhatsApp Share", shareInvite: "Share Invite",
-        hourlyQuoteTitle: "💡 Motivational Mindset", nextQuote: "Next Quote", quoteAutoNote: "Updates every hour in monochrome focus mode",
+        hourlyQuoteTitle: "💡 Hourly Motivation", nextQuote: "Next Quote", quoteAutoNote: "Automatically updates every hour",
         offerwallTitle: "Offerwall Partners (BitLabs & CPX)", offerwallDesc: "Launch BitLabs & CPX Research tracked with your user ID.",
-        availBal: "Available to Withdraw", coinsUnit: "Coins", cashEq: "Cash Equivalent:",
-        minPayoutRule: "• Minimum <strong>₹100 (10,000 Coins)</strong>", credit24hNote: "⏱️ Withdrawal amount credits within <strong>24 hours</strong>.",
+        availBal: "Available Balance", coinsUnit: "Coins", cashEq: "Cash Equivalent:",
+        minPayoutRule: "• Min payout: <strong>10,000 Coins (₹100)</strong>", credit24hNote: "⏱️ Withdrawal amount credits within <strong>24 hours</strong>.",
         reqPayoutTitle: "Request Payout (Min ₹100)", payoutMethod: "Payout Method",
         destLabel: "UPI ID / Phone / Voucher Email / PayPal", coinsRedeemLabel: "Coins to Redeem (Min 10,000 Coins = ₹100)",
-        submitPayoutBtn: "Withdraw (24h Credit)", payoutReqsTitle: "Payout Requests", noPayouts: "No payout requests yet.",
-        ledgerTitle: "Activity & Coin Ledger", ledgerDesc: "Grouped by category with SHA-256 verification seals.",
+        submitPayoutBtn: "Submit Payout Request (24h Credit)", payoutReqsTitle: "Payout Requests", noPayouts: "No payout requests yet.",
+        ledgerTitle: "Coin Ledger (User Box & Category Wise)", ledgerDesc: "Grouped by user and separated by category.",
         noTx: "No transactions yet.", accShieldTitle: "Account & Security Shield",
         myRefLabel: "My Referral Code:", totalRefLabel: "Total Referrals:", fpLabel: "Device Fingerprint:",
         shieldActive: "Anti-Bot • Double-Tap Lock • SHA-256 Seal", aboutUsBtn: "ℹ️ About Us",
-        logoutBtn: "Logout", deleteAccBtn: "Delete account", appLinkTitle: "📲 App Download / Share Link",
-        appLinkDesc: "Share or open your Veloce web link easily.",
-        noLinkYet: "No link set yet. Add below and save.", openDownloadBtn: "Open / Download", shareAppLinkBtn: "Share App Link",
-        bridgeTitle: "Supabase, Offerwall & App Link Settings", appShareInputLabel: "App Download / Share URL (Optional)",
+        logoutBtn: "Log Out", deleteAccBtn: "Delete Account", appLinkTitle: "📲 Velos App Share Link",
+        appLinkDesc: "Share the Velos link below so others can open Velos directly.",
+        noLinkYet: "No link set yet. Add below and save.", openDownloadBtn: "Open Velos", shareAppLinkBtn: "Share Velos Link",
+        bridgeTitle: "Supabase, Offerwall & Velos Share Settings", appShareInputLabel: "Velos Share URL",
         saveSettingsBtn: "Save Connection Settings", postbackLabel: "S2S Postback Callback URL:", schemaLabel: "Supabase SQL Schema (Unchanged):",
-        inviteMsg: (code, linkPart) => `Join Veloce and earn coins (100 Coins = ₹1, Min Payout ₹100)! Use my referral code: ${code} to get +100 bonus coins.${linkPart}`,
+        inviteMsg: (code, linkPart) => `Join Velos & earn coins (100 Coins = ₹1, Min Payout ₹100)! Use my referral code: ${code} to get +100 bonus coins.${linkPart}`,
         quotes: ENGLISH_QUOTES
       },
       ml: {
-        navHome: "Home", navEarn: "Earn", navWallet: "Wallet", navProfile: "Profile", navAdmin: "Admin",
+        navEarn: "Earn", navWallet: "Wallet", navHistory: "History", navProfile: "Profile", navAdmin: "Admin",
         liveSupabase: "Live Supabase Connected", sandboxMode: "Live Ready Mode",
         login: "Log In", signup: "Sign Up",
         appSubtitle: "100 Coins = ₹1 • Min Payout ₹100 • 3 Ads/Day • 7d Check-In",
         signupDescNew: "Signup Bonus: +200 Coins • Referral Bonus: +100 Coins (Total +300 with Refer).",
-        signupDescLogin: "നിങ്ങളുടെ വാലറ്റും ഡെയിലി ആഡ്സും റെഫറലും തുറക്കാൻ ലോഗിൻ ചെയ്യുക.",
+        signupDescLogin: "Sign in to access your coins, daily ads, referrals, and payouts.",
         fullName: "Full Name", mobileNumber: "Mobile Number", email: "Email Address", password: "Password",
         refCodeOpt: "Referral Code (Optional — +100 Bonus Coins)",
-        agreePrivacyLabel: "Veloce-യുടെ Privacy Policy ഞാൻ അംഗീകരിക്കുന്നു.",
-        agreeTermsLabel: "Veloce-യുടെ Terms & Conditions ഞാൻ അംഗീകരിക്കുന്നു.",
+        agreePrivacyLabel: "MoneyGo-യുടെ Privacy Policy ഞാൻ അംഗീകരിക്കുന്നു.",
+        agreeTermsLabel: "MoneyGo-യുടെ Terms & Conditions ഞാൻ അംഗീകരിക്കുന്നു.",
         openPrivacyBtn: "Privacy Policy വായിക്കുക", openTermsBtn: "Terms & Conditions വായിക്കുക",
         createAccBtn: "Create Account (+200 Coins)", loginBtn: "Log In",
         hiUser: "Hi,", minPayoutShort: "Min Payout:", referralsLabel: "Referrals:", activeBadge: "Active",
@@ -1114,12 +1098,12 @@
         dailyAdsTitle: "📺 Daily Advertisements", oneAdBadge: "3/Day Limit",
         dailyAdsDesc: "ദിവസം പരമാവധി <strong>3 പരസ്യങ്ങൾ</strong> മാത്രം (ആകെ <strong>+30 Coins</strong> / ദിവസം). ഇന്ന് ബാക്കിയുള്ളത്:",
         watchAdBtn: "Watch Ad", earnAdSuffix: "— Earn +10 Coins", dailyLimitReached: "Daily Limit Reached (3/3 Ads Done)",
-        checkInTitle: "📅 Daily Check-In (7 Days Only)", checkInBadge: "Max 7 Days",
+        checkInTitle: "📅 Daily Check-In & Ads (7 Days Only)", checkInBadge: "Max 7 Days",
         checkInDesc: "ആദ്യം പരസ്യം തുറന്ന ശേഷം പരമാവധി <strong>7 ദിവസത്തേക്ക് മാത്രം</strong> ദിവസം <strong>+10 Coins</strong> ക്ലെയിം ചെയ്യാം. പൂർത്തിയായ ദിവസങ്ങൾ:",
         openCheckInAdBtn: "Open Check-In Ad", claimCheckInBtn: "Claim Daily Check-In (+10 Coins)",
         claimedTodayBtn: "Already Claimed Today", sevenDaysDoneBtn: "7-Day Check-In Completed (Max Reached)",
         surveysTitle: "📝 Surveys & Polls (BitLabs • CPX • Polls)", surveysBadge: "Always Fresh",
-        surveysDesc: "BitLabs, CPX Research, സർവേകൾ, പോളുകൾ എല്ലാം തുടർച്ചയായി മാറി വരും!",
+        surveysDesc: "BitLabs, CPX Research, സർവേകൾ, പോളുകൾ എല്ലാം തുടർച്ചയായി മാറി വരും — ഒരിക്കലും ഇൻആക്റ്റീവ് ആവില്ല!",
         tasksTitle: "⚡ Tasks & Offers (BitLabs • CPX • Tasks)", tasksBadge: "Always Fresh",
         tasksDesc: "BitLabs, CPX ഓഫറുകളും ടാസ്കുകളും പൂർത്തിയാക്കുമ്പോൾ പുതിയത് റീപ്ലേസ് ആകും!",
         gamesTitle: "🎮 Gamezop Micro Games", gamesBadge: "Always Fresh",
@@ -1132,25 +1116,26 @@
         yourRefCode: "YOUR REFERRAL CODE", copyBtn: "Copy",
         refRule1: "• പുതിയ ഇമെയിലിൽ സൈൻ അപ്പ് ചെയ്യുമ്പോൾ കോഡ് നൽകുക.", refRule2: "• ഒരേ ഡിവൈസിൽ തന്നെ സെൽഫ് റെഫറൽ അനുവദനീയമല്ല.",
         waShare: "WhatsApp Share", shareInvite: "Share Invite",
-        hourlyQuoteTitle: "💡 Motivational Mindset", nextQuote: "Next Quote", quoteAutoNote: "ബ്ലാക്ക് & വൈറ്റ് മോട്ടിവേഷണൽ മോഡിൽ ഓരോ മണിക്കൂറിലും അപ്ഡേറ്റ് ആകുന്നു",
+        hourlyQuoteTitle: "💡 Hourly Motivation", nextQuote: "Next Quote", quoteAutoNote: "Automatically updates every hour",
         offerwallTitle: "Offerwall Partners (BitLabs & CPX)", offerwallDesc: "BitLabs & CPX Research എന്നിവ നിങ്ങളുടെ User ID വഴി തുറക്കാം.",
-        availBal: "Available to Withdraw", coinsUnit: "Coins", cashEq: "Cash Equivalent:",
-        minPayoutRule: "• Minimum <strong>₹100 (10,000 Coins)</strong>", credit24hNote: "⏱️ Withdrawal amount credits within <strong>24 hours</strong>.",
+        availBal: "Available Balance", coinsUnit: "Coins", cashEq: "Cash Equivalent:",
+        minPayoutRule: "• Min payout: <strong>10,000 Coins (₹100)</strong>", credit24hNote: "⏱️ Withdrawal amount credits within <strong>24 hours</strong>.",
         reqPayoutTitle: "Request Payout (Min ₹100)", payoutMethod: "Payout Method",
         destLabel: "UPI ID / Phone / Voucher Email / PayPal", coinsRedeemLabel: "Coins to Redeem (Min 10,000 Coins = ₹100)",
-        submitPayoutBtn: "Withdraw (24h Credit)", payoutReqsTitle: "Payout Requests", noPayouts: "No payout requests yet.",
-        ledgerTitle: "Activity & Coin Ledger", ledgerDesc: "കാറ്റഗറി തിരിച്ച് ക്രമീകരിച്ചിരിക്കുന്നു.",
+        submitPayoutBtn: "Submit Payout Request (24h Credit)", payoutReqsTitle: "Payout Requests", noPayouts: "No payout requests yet.",
+        ledgerTitle: "Coin Ledger (യൂസർ ബോക്സും കാറ്റഗറിയും തിരിച്ച്)", ledgerDesc: "യൂസറുടെ പേര് തിരിച്ച ബോക്സിൽ കാറ്റഗറി വൈസ് വേർതിരിച്ചിരിക്കുന്നു.",
         noTx: "No transactions yet.", accShieldTitle: "Account & Security Shield",
         myRefLabel: "My Referral Code:", totalRefLabel: "Total Referrals:", fpLabel: "Device Fingerprint:",
         shieldActive: "Anti-Bot • Double-Tap Lock • SHA-256 Seal", aboutUsBtn: "ℹ️ About Us",
-        logoutBtn: "Logout", deleteAccBtn: "Delete account", appLinkTitle: "📲 App Download / Share Link",
-        appLinkDesc: "നിങ്ങളുടെ വെബ് ലിങ്ക് / ആപ്പ് ലിങ്ക് താഴെ സേവ് ചെയ്താൽ മറ്റുള്ളവർക്ക് എളുപ്പത്തിൽ ഷെയർ ചെയ്യാം.",
-        noLinkYet: "No link set yet. Add below and save.", openDownloadBtn: "Open / Download", shareAppLinkBtn: "Share App Link",
-        bridgeTitle: "Supabase, Offerwall & App Link Settings", appShareInputLabel: "App Download / Share URL (Optional)",
+        logoutBtn: "Log Out", deleteAccBtn: "Delete Account", appLinkTitle: "📲 Velos App Share Link",
+        appLinkDesc: "Velos-ന്റെ ഷെയർ ലിങ്ക് താഴെ നൽകിയിട്ടുണ്ട് — ഷെയർ ചെയ്യുമ്പോൾ Velos ലിങ്ക് തന്നെയായിരിക്കും ലഭിക്കുക.",
+        noLinkYet: "No link set yet. Add below and save.", openDownloadBtn: "Open Velos", shareAppLinkBtn: "Share Velos Link",
+        bridgeTitle: "Supabase, Offerwall & Velos Share Settings", appShareInputLabel: "Velos Share URL",
         saveSettingsBtn: "Save Connection Settings", postbackLabel: "S2S Postback Callback URL:", schemaLabel: "Supabase SQL Schema (Unchanged):",
-        inviteMsg: (code, linkPart) => `Veloce-ൽ ചേർന്ന് കോയിൻ നേടൂ (100 Coins = ₹1, Min Payout ₹100)! എന്റെ റെഫറൽ കോഡ്: ${code} ഉപയോഗിക്കുമ്പോൾ +100 ബോണസ് കോയിനുകൾ ലഭിക്കും.${linkPart}`,
+        inviteMsg: (code, linkPart) => `Velos-ൽ ചേർന്ന് കോയിൻ നേടൂ (100 Coins = ₹1, Min Payout ₹100)! എന്റെ റെഫറൽ കോഡ്: ${code} ഉപയോഗിക്കുമ്പോൾ +100 ബോണസ് കോയിനുകൾ ലഭിക്കും.${linkPart}`,
         quotes: ENGLISH_QUOTES
-      }
+      },
+      hi: null, ar: null, es: null, fr: null
     };
     TRANSLATIONS.hi = TRANSLATIONS.en;
     TRANSLATIONS.ar = TRANSLATIONS.en;
@@ -1182,8 +1167,8 @@
         if (!this.session) return;
         const cbId = this.session.acceptCheckboxId;
         if (cbId) {
-          if (this.session.kind === "privacy") VeloceEngine.privacyAccepted = true;
-          if (this.session.kind === "terms") VeloceEngine.termsAccepted = true;
+          if (this.session.kind === "privacy") MoneyGoEngine.privacyAccepted = true;
+          if (this.session.kind === "terms") MoneyGoEngine.termsAccepted = true;
           const cb = document.getElementById(cbId);
           if (cb) cb.checked = true;
         }
@@ -1220,7 +1205,7 @@
       },
       launchPartnerOffer() {
         if (!this.session || this.session.kind !== "partner_offer") return;
-        const user = VeloceEngine.getSessionUser();
+        const user = MoneyGoEngine.getSessionUser();
         if (!user) return showToast("Login required", true);
         const url = sanitizeExternalUrl(BackendBridge.buildOfferwallUrl(this.session.item.provider, user));
         if (!url) return showToast("Invalid offerwall URL", true);
@@ -1317,7 +1302,7 @@
           ? `${s.item.title} (Captcha + Ad Verified)`
           : (s.kind === "partner_offer" ? `${s.item.title} (Partner Offer)` : `${s.item.title} (Completed)`);
 
-        const res = await VeloceEngine.creditCoins(titleLabel, s.item.coins, uniqueRunRef);
+        const res = await MoneyGoEngine.creditCoins(titleLabel, s.item.coins, uniqueRunRef);
         if (!res.ok) {
           showToast(res.error, true);
           if (btnEl) btnEl.disabled = false;
@@ -1325,7 +1310,7 @@
         }
         ActivityRotator.onItemCompleted(completedId);
         this.close();
-        showToast(`Completed! +${s.item.coins} Coins added`);
+        showToast(`Completed! +${s.item.coins} Coins added • പുതിയ ഐറ്റം റീപ്ലേസ് ആയി!`);
         safeRenderApp();
       },
       clearTimer() { if (this.timerId) { clearInterval(this.timerId); this.timerId = null; } },
@@ -1343,12 +1328,12 @@
         const s = this.session;
 
         if (s.kind === "about") {
-          card.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;"><div class="card-title" style="margin:0;">ℹ️ About Veloce</div><span class="badge">Veloce</span></div><div class="terms-scroll">${ABOUT_US_HTML}</div><button type="button" class="btn btn-primary" onclick="ActivityRunner.close()">Close</button>`;
+          card.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;"><div class="card-title" style="margin:0;">ℹ️ About MoneyGo</div><span class="badge">MoneyGo</span></div><div class="terms-scroll">${ABOUT_US_HTML}</div><button type="button" class="btn btn-primary" onclick="ActivityRunner.close()">Close</button>`;
           return;
         }
         if (s.kind === "privacy" || s.kind === "terms") {
           const isPriv = s.kind === "privacy";
-          card.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;"><div class="card-title" style="margin:0;">${isPriv ? "🔒 Privacy Policy" : "📜 Terms & Conditions"}</div><span class="badge">Veloce</span></div><div class="terms-scroll">${isPriv ? PRIVACY_ONLY_HTML : TERMS_ONLY_HTML}</div><div style="display:grid;grid-template-columns:${s.acceptCheckboxId ? "1fr 1fr" : "1fr"};gap:8px;">${s.acceptCheckboxId ? `<button type="button" class="btn btn-secondary" onclick="ActivityRunner.close()">Close</button><button type="button" class="btn btn-primary" onclick="ActivityRunner.acceptAndClosePolicy()">Tick & Agree</button>` : `<button type="button" class="btn btn-primary" onclick="ActivityRunner.close()">Close</button>`}</div>`;
+          card.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;"><div class="card-title" style="margin:0;">${isPriv ? "🔒 Privacy Policy" : "📜 Terms & Conditions"}</div><span class="badge">MoneyGo</span></div><div class="terms-scroll">${isPriv ? PRIVACY_ONLY_HTML : TERMS_ONLY_HTML}</div><div style="display:grid;grid-template-columns:${s.acceptCheckboxId ? "1fr 1fr" : "1fr"};gap:8px;">${s.acceptCheckboxId ? `<button type="button" class="btn btn-secondary" onclick="ActivityRunner.close()">Close</button><button type="button" class="btn btn-primary" onclick="ActivityRunner.acceptAndClosePolicy()">Tick & Agree</button>` : `<button type="button" class="btn btn-primary" onclick="ActivityRunner.close()">Close</button>`}</div>`;
           return;
         }
         if (s.kind === "partner_offer") {
@@ -1371,7 +1356,7 @@
         }
         if (s.kind === "game") {
           const readyToClaim = s.launched && s.remainingSec <= 0;
-          card.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;"><div class="card-title" style="margin:0;">${escapeAttr(s.item.title)}</div><span class="badge">+${s.item.coins} Coins</span></div><p class="muted" style="margin-bottom:12px;">${escapeAttr(s.item.sub)}</p><button type="button" class="btn btn-secondary" style="margin-bottom:10px;" onclick="ActivityRunner.launchGameExternal()">${s.launched ? "Open Gamezop Again" : "Launch Gamezop"}</button><div class="stat-box" style="margin-bottom:12px;text-align:center;"><div class="muted">Session Status</div><div style="font-size:15px;font-weight:800;color:${readyToClaim ? "#ffffff" : "var(--muted)"};margin-top:4px;">${!s.launched ? "Tap Launch Gamezop to start" : (readyToClaim ? "Game session completed! Ready to claim." : `Playing... ${s.remainingSec}s left`)}</div></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;"><button type="button" class="btn btn-secondary" onclick="ActivityRunner.close()">Cancel</button><button type="button" class="btn btn-primary" ${readyToClaim ? "" : "disabled"} onclick="ActivityRunner.completeCurrent(this)">Claim +${s.item.coins}</button></div>`;
+          card.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;"><div class="card-title" style="margin:0;">${escapeAttr(s.item.title)}</div><span class="badge">+${s.item.coins} Coins</span></div><p class="muted" style="margin-bottom:12px;">${escapeAttr(s.item.sub)}</p><button type="button" class="btn btn-secondary" style="margin-bottom:10px;" onclick="ActivityRunner.launchGameExternal()">${s.launched ? "Open Gamezop Again" : "Launch Gamezop"}</button><div class="stat-box" style="margin-bottom:12px;text-align:center;"><div class="muted">Session Status</div><div style="font-size:15px;font-weight:800;color:#ffffff;margin-top:4px;">${!s.launched ? "Tap Launch Gamezop to start" : (readyToClaim ? "Game session completed! Ready to claim." : `Playing... ${s.remainingSec}s left`)}</div></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;"><button type="button" class="btn btn-secondary" onclick="ActivityRunner.close()">Cancel</button><button type="button" class="btn btn-primary" ${readyToClaim ? "" : "disabled"} onclick="ActivityRunner.completeCurrent(this)">Claim +${s.item.coins}</button></div>`;
         }
       }
     };
@@ -1439,12 +1424,12 @@
         return "FP_" + hex.slice(0, 12).toUpperCase();
       },
       async sealLedger(uid, coins, txRef) {
-        const payload = `${uid}:${coins}:${txRef}:veloce_secret_salt_2026`;
+        const payload = `${uid}:${coins}:${txRef}:moneygo_secret_salt_2026`;
         const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(payload));
         return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("").slice(0, 16);
       },
       async hashPassword(password) {
-        const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(password + "::vl_pwd_salt"));
+        const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(password + "::mg_pwd_salt"));
         return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
       }
     };
@@ -1453,16 +1438,24 @@
       getConfig() {
         let saved = {};
         try { saved = JSON.parse(localStorage.getItem(STORAGE_KEYS.CONFIG)) || {}; } catch { saved = {}; }
+        const customUrl = sanitizeExternalUrl(saved.appShareUrl || "");
         return {
           ...saved,
           supabaseUrl: (saved.supabaseUrl || DEFAULT_SUPABASE_URL || "").trim(),
           supabaseAnonKey: (saved.supabaseAnonKey || DEFAULT_SUPABASE_ANON_KEY || "").trim(),
-          appShareUrl: sanitizeExternalUrl(saved.appShareUrl || DEFAULT_APP_SHARE_URL || "") || DEFAULT_APP_SHARE_URL
+          appShareUrl: customUrl || DEFAULT_APP_SHARE_URL
         };
       },
       saveConfig(cfg) {
         const prev = this.getConfig();
-        localStorage.setItem(STORAGE_KEYS.CONFIG, JSON.stringify({ ...prev, ...cfg }));
+        const nextUrl = cfg && Object.prototype.hasOwnProperty.call(cfg, "appShareUrl")
+          ? (sanitizeExternalUrl(cfg.appShareUrl) || DEFAULT_APP_SHARE_URL)
+          : prev.appShareUrl;
+        localStorage.setItem(STORAGE_KEYS.CONFIG, JSON.stringify({
+          ...prev,
+          ...cfg,
+          appShareUrl: nextUrl
+        }));
         updateModeBadge();
       },
       isSupabaseReady() {
@@ -1495,11 +1488,13 @@
           });
           clearTimeout(timeoutId);
           const data = await resp.json().catch(() => null);
-          if (!resp.ok || !data || !data.ok) return { ok: true, fallbackDirect: true };
+          if (!resp.ok || !data || !data.ok) {
+            return { ok: true, fallbackDirect: true, reason: (data && data.error) || `Edge fallback (${resp.status})` };
+          }
           return { ok: true, data };
         } catch {
           clearTimeout(timeoutId);
-          return { ok: true, fallbackDirect: true };
+          return { ok: true, fallbackDirect: true, reason: "Edge function unreachable; using REST sync" };
         }
       },
       async syncWalletToSupabase(user) {
@@ -1580,7 +1575,7 @@
         const cleanUid = String(targetUid || "").trim();
         if (!cleanUid) return { ok: false, error: "Enter a User ID first." };
 
-        const localUsers = VeloceEngine.getUsers().map(u => VeloceEngine.normalizeUser(u));
+        const localUsers = MoneyGoEngine.getUsers().map(u => MoneyGoEngine.normalizeUser(u));
         const localUser = localUsers.find(u => u.uid.toLowerCase() === cleanUid.toLowerCase()) || null;
 
         let remoteWallet = null;
@@ -1648,7 +1643,10 @@
         return {
           ok: true,
           record: {
-            uid, name, email, balance,
+            uid,
+            name,
+            email,
+            balance,
             source: remoteWallet ? "Supabase + Local" : "Local",
             entries: Array.from(mergedMap.values())
           }
@@ -1660,7 +1658,7 @@
         const subId = encodeURIComponent(user.uid);
         if (provider === "cpx") return `https://offers.cpx-research.com/index.php?app_id=${encodeURIComponent(appId)}&ext_user_id=${subId}`;
         if (provider === "bitlabs") return `https://web.bitlabs.ai/?uid=${subId}&token=${encodeURIComponent(appId)}`;
-        return `https://api.veloce.app/offerwall/demo?app_id=${encodeURIComponent(appId)}&uid=${subId}`;
+        return `https://api.moneygo.in/offerwall/demo?app_id=${encodeURIComponent(appId)}&uid=${subId}`;
       },
       getPostbackTemplate() {
         const cfg = this.getConfig();
@@ -1669,8 +1667,8 @@
       }
     };
 
-    const VeloceEngine = {
-      currentTab: "home",
+    const MoneyGoEngine = {
+      currentTab: "earn",
       authMode: "login",
       privacyAccepted: false,
       termsAccepted: false,
@@ -1763,8 +1761,8 @@
           if (users.some(u => u.email === cleanEmail)) return { ok: false, error: "Email already registered. Please log in." };
           const fp = await SecurityShield.getFingerprint();
           const pwdHash = await SecurityShield.hashPassword(password);
-          const uid = "VLC_" + Math.random().toString(36).substring(2, 8).toUpperCase();
-          const myRef = "VLC" + Math.floor(1000 + Math.random() * 9000);
+          const uid = "MGO_" + Math.random().toString(36).substring(2, 8).toUpperCase();
+          const myRef = "MGO" + Math.floor(1000 + Math.random() * 9000);
 
           let welcomeCoins = 200;
           let appliedRef = null;
@@ -1840,7 +1838,7 @@
       },
       logout() {
         ActivityRunner.close();
-        this.currentTab = "home";
+        this.currentTab = "earn";
         this.remoteWallets = null;
         this.remoteAuditRows = null;
         this.adminLookupResult = null;
@@ -1861,7 +1859,7 @@
           this.saveUsers(remainingUsers);
           await BackendBridge.deleteUserFromSupabase(user.uid);
           ActivityRunner.close();
-          this.currentTab = "home";
+          this.currentTab = "earn";
           this.remoteWallets = null;
           this.remoteAuditRows = null;
           this.adminLookupResult = null;
@@ -2047,9 +2045,9 @@
     }
 
     function switchTab(tab) {
-      const user = VeloceEngine.getSessionUser();
+      const user = MoneyGoEngine.getSessionUser();
       if (tab === "admin" && !isAdminUser(user)) return showToast("Admin access only", true);
-      VeloceEngine.currentTab = tab;
+      MoneyGoEngine.currentTab = tab;
       document.querySelectorAll(".nav-btn").forEach(btn => btn.classList.toggle("active", btn.dataset.tab === tab));
       safeRenderApp();
     }
@@ -2070,9 +2068,14 @@
       } catch { showToast(`${label || "Value"}: ${val}`); }
     }
 
-    function buildInviteMessage(code) {
+    function getAppDownloadOrShareLink() {
       const cfg = BackendBridge.getConfig();
-      const linkPart = cfg.appShareUrl ? `\nApp Link: ${cfg.appShareUrl}` : "";
+      return sanitizeExternalUrl(cfg.appShareUrl) || DEFAULT_APP_SHARE_URL;
+    }
+
+    function buildInviteMessage(code) {
+      const velosLink = getAppDownloadOrShareLink();
+      const linkPart = `\nVelos Link: ${velosLink}`;
       const fn = t("inviteMsg");
       return typeof fn === "function" ? fn(code, linkPart) : TRANSLATIONS.en.inviteMsg(code, linkPart);
     }
@@ -2084,47 +2087,37 @@
     async function shareInvite(code) {
       const text = buildInviteMessage(code);
       if (navigator.share) {
-        try { await navigator.share({ title: "Veloce Invite", text }); return; } catch (err) { if (err && err.name === "AbortError") return; }
+        try { await navigator.share({ title: "Velos Invite", text }); return; } catch (err) { if (err && err.name === "AbortError") return; }
       }
       await copyText(text, "Invite message copied");
     }
 
-    function getAppDownloadOrShareLink() {
-      const cfg = BackendBridge.getConfig();
-      const safeCfgLink = sanitizeExternalUrl(cfg.appShareUrl);
-      if (safeCfgLink) return safeCfgLink;
-      if (window.location && /^https?:\/\//i.test(window.location.href)) return window.location.href;
-      return DEFAULT_APP_SHARE_URL;
-    }
-
     async function shareAppLink() {
       const link = getAppDownloadOrShareLink();
-      if (!link) return showToast("App link not available", true);
-      const msg = `Veloce App Link: ${link}`;
+      const msg = `Velos Link: ${link}`;
       if (navigator.share) {
-        try { await navigator.share({ title: "Veloce App", text: msg, url: link }); return; } catch (err) { if (err && err.name === "AbortError") return; }
+        try { await navigator.share({ title: "Velos", text: msg, url: link }); return; } catch (err) { if (err && err.name === "AbortError") return; }
       }
-      await copyText(link, "App link copied");
+      await copyText(link, "Velos link copied");
     }
 
     function openAppDownloadLink() {
       const link = getAppDownloadOrShareLink();
-      if (!link) return showToast("App link not available", true);
       window.open(link, "_blank", "noopener,noreferrer");
     }
 
     async function handleDeleteAccount() {
-      const user = VeloceEngine.getSessionUser();
+      const user = MoneyGoEngine.getSessionUser();
       if (!user) return;
       if (!window.confirm(`Delete account (${user.email})?\nAll your local coins, ledger entries, and payout records will be permanently removed.`)) return;
-      const res = await VeloceEngine.deleteCurrentAccount();
+      const res = await MoneyGoEngine.deleteCurrentAccount();
       if (!res.ok) return showToast(res.error || "Could not delete account", true);
       showToast("Account deleted.");
       safeRenderApp();
     }
 
     function handleOpenDailyAd() {
-      const res = VeloceEngine.startDailyAdSmartlink();
+      const res = MoneyGoEngine.startDailyAdSmartlink();
       if (!res.ok) return showToast(res.error, true);
       showToast(`Ad #${res.pendingAdNo} opened! Tap "Claim +10 Coins" after viewing.`);
       safeRenderApp();
@@ -2132,7 +2125,7 @@
 
     async function handleWatchAd(btnEl) {
       if (btnEl) btnEl.disabled = true;
-      const res = await VeloceEngine.watchDailyAd();
+      const res = await MoneyGoEngine.watchDailyAd();
       if (!res.ok) { showToast(res.error, true); safeRenderApp(); return; }
       showToast(`Ad #${res.count}/3 complete! +${res.coins} Coins (Total: ${res.total})`);
       safeRenderApp();
@@ -2140,12 +2133,12 @@
 
     function handleRotateActivities() {
       ActivityRotator.rotateNow();
-      showToast("Refreshed activity list!");
+      showToast("പുതിയ ഐറ്റങ്ങളിലേക്ക് മാറ്റിയിട്ടുണ്ട്!");
       safeRenderApp();
     }
 
     function handleOpenCheckInAd() {
-      const res = VeloceEngine.openCheckInAdSmartlink();
+      const res = MoneyGoEngine.openCheckInAdSmartlink();
       if (!res.ok) return showToast(res.error, true);
       showToast("Check-in ad opened! Now tap Claim Daily Check-In (+10 Coins).");
       safeRenderApp();
@@ -2153,14 +2146,14 @@
 
     async function handleDailyCheckIn(btnEl) {
       if (btnEl) btnEl.disabled = true;
-      const res = await VeloceEngine.claimDailyCheckIn();
+      const res = await MoneyGoEngine.claimDailyCheckIn();
       if (!res.ok) { showToast(res.error, true); safeRenderApp(); return; }
       showToast(`Check-In Day ${res.day}/7! +${res.coins} Coins (Total: ${res.total})`);
       safeRenderApp();
     }
 
     function openOfferwall(provider) {
-      const user = VeloceEngine.getSessionUser();
+      const user = MoneyGoEngine.getSessionUser();
       if (!user) return showToast("Login required", true);
       const url = sanitizeExternalUrl(BackendBridge.buildOfferwallUrl(provider, user));
       if (!url) return showToast("Invalid offerwall URL", true);
@@ -2177,30 +2170,30 @@
       if (!(privCb && privCb.checked) || !(termsCb && termsCb.checked)) {
         return showToast("Please tick both Privacy Policy and Terms & Conditions boxes", true);
       }
-      if (VeloceEngine.authMode === "signup") {
+      if (MoneyGoEngine.authMode === "signup") {
         const name = document.getElementById("authName").value;
         const mobile = document.getElementById("authMobile").value;
         const ref = document.getElementById("authRef").value;
         const capEl = document.getElementById("authCaptchaInput");
         const humEl = document.getElementById("authHumanCb");
-        const typedCap = (capEl ? capEl.value : VeloceEngine.signupCaptchaInput || "").trim().toUpperCase();
-        const isHuman = Boolean(humEl ? humEl.checked : VeloceEngine.signupHumanVerified);
-        if (typedCap !== VeloceEngine.signupCaptchaCode) return showToast("Incorrect captcha code. Please verify captcha!", true);
-        if (!isHuman || !VeloceEngine.signupHumanVerified) return showToast("Please complete Captcha & Verify Human first!", true);
-        const res = await VeloceEngine.signUp(name, mobile, email, password, ref, true, true, true);
+        const typedCap = (capEl ? capEl.value : MoneyGoEngine.signupCaptchaInput || "").trim().toUpperCase();
+        const isHuman = Boolean(humEl ? humEl.checked : MoneyGoEngine.signupHumanVerified);
+        if (typedCap !== MoneyGoEngine.signupCaptchaCode) return showToast("Incorrect captcha code. Please verify captcha!", true);
+        if (!isHuman || !MoneyGoEngine.signupHumanVerified) return showToast("Please complete Captcha & Verify Human first!", true);
+        const res = await MoneyGoEngine.signUp(name, mobile, email, password, ref, true, true, true);
         if (!res.ok) return showToast(res.error, true);
         showToast("Account created! +200 Signup coins credited.");
       } else {
-        const res = await VeloceEngine.login(email, password, true);
+        const res = await MoneyGoEngine.login(email, password, true);
         if (!res.ok) return showToast(res.error, true);
-        showToast("Welcome back to Veloce!");
+        showToast("Welcome back!");
       }
       safeRenderApp();
     }
 
     function selectQuickPayout(coins) {
       const validCoins = Number(coins) || 10000;
-      VeloceEngine.selectedPayoutCoins = validCoins;
+      MoneyGoEngine.selectedPayoutCoins = validCoins;
       const wdCoinsInput = document.getElementById("wdCoins");
       if (wdCoinsInput) wdCoinsInput.value = String(validCoins);
       safeRenderApp();
@@ -2208,7 +2201,7 @@
 
     async function handleWithdrawSubmit(e) {
       e.preventDefault();
-      const res = await VeloceEngine.requestWithdrawal(document.getElementById("wdMethod").value, document.getElementById("wdDest").value, document.getElementById("wdCoins").value);
+      const res = await MoneyGoEngine.requestWithdrawal(document.getElementById("wdMethod").value, document.getElementById("wdDest").value, document.getElementById("wdCoins").value);
       if (!res.ok) return showToast(res.error, true);
       showToast(`₹${res.payout.inr} payout requested! Credits within 24 hours.`);
       safeRenderApp();
@@ -2216,19 +2209,20 @@
 
     function handleSaveBridge(e) {
       e.preventDefault();
-      if (!isAdminUser(VeloceEngine.getSessionUser())) return showToast("Admin access only", true);
+      if (!isAdminUser(MoneyGoEngine.getSessionUser())) return showToast("Admin access only", true);
+      const enteredShareUrl = document.getElementById("appShareUrl").value.trim();
       BackendBridge.saveConfig({
         supabaseUrl: document.getElementById("sbUrl").value.trim(),
         supabaseAnonKey: document.getElementById("sbKey").value.trim(),
         offerwallAppId: document.getElementById("owAppId").value.trim(),
-        appShareUrl: document.getElementById("appShareUrl").value.trim()
+        appShareUrl: enteredShareUrl || DEFAULT_APP_SHARE_URL
       });
       showToast("Settings saved without losing any data!");
       safeRenderApp();
     }
 
     async function handleAdminPayoutAction(uid, pid, decision) {
-      const res = await VeloceEngine.adminDecidePayout(uid, pid, decision);
+      const res = await MoneyGoEngine.adminDecidePayout(uid, pid, decision);
       if (!res.ok) return showToast(res.error, true);
       showToast(`Payout ${res.status}`);
       safeRenderApp();
@@ -2236,19 +2230,19 @@
 
     async function handleAdminUserLookup(e) {
       if (e) e.preventDefault();
-      if (!isAdminUser(VeloceEngine.getSessionUser())) return showToast("Admin access only", true);
+      if (!isAdminUser(MoneyGoEngine.getSessionUser())) return showToast("Admin access only", true);
       const inp = document.getElementById("adminLookupUidInput");
-      const queryUid = (inp ? inp.value : VeloceEngine.adminLookupUid || "").trim();
-      VeloceEngine.adminLookupUid = queryUid;
-      VeloceEngine.adminLookupLoading = true;
+      const queryUid = (inp ? inp.value : MoneyGoEngine.adminLookupUid || "").trim();
+      MoneyGoEngine.adminLookupUid = queryUid;
+      MoneyGoEngine.adminLookupLoading = true;
       safeRenderApp();
       const res = await BackendBridge.lookupUserWalletAndLedger(queryUid);
-      VeloceEngine.adminLookupLoading = false;
+      MoneyGoEngine.adminLookupLoading = false;
       if (!res.ok) {
-        VeloceEngine.adminLookupResult = { error: res.error };
+        MoneyGoEngine.adminLookupResult = { error: res.error };
         showToast(res.error, true);
       } else {
-        VeloceEngine.adminLookupResult = { record: res.record };
+        MoneyGoEngine.adminLookupResult = { record: res.record };
         showToast(`Loaded ${res.record.uid} (${res.record.balance} Coins)`);
       }
       safeRenderApp();
@@ -2257,135 +2251,57 @@
     async function handleRefreshRemoteWallets() {
       const rows = await BackendBridge.fetchSupabaseRows("wallets");
       if (!rows) return showToast("Supabase not connected or RLS blocked read", true);
-      VeloceEngine.remoteWallets = rows;
+      MoneyGoEngine.remoteWallets = rows;
       showToast(`Loaded ${rows.length} wallet rows from Supabase`);
       safeRenderApp();
     }
 
     async function handleRefreshAuditView() {
       const result = await BackendBridge.fetchSupabaseAuditRows(100);
-      if (!result || !Array.isArray(result.rows)) return showToast("Unable to load audit view", true);
-      VeloceEngine.remoteAuditRows = result.rows;
-      showToast(`Loaded ${result.rows.length} rows from ${result.source}`);
+      if (!result || !Array.isArray(result.rows)) return showToast("Audit view ലോഡ് ചെയ്യാൻ കഴിഞ്ഞില്ല (Supabase / RLS പരിശോധിക്കുക)", true);
+      MoneyGoEngine.remoteAuditRows = result.rows;
+      showToast(`${result.source}-ൽ നിന്ന് ${result.rows.length} എൻട്രികൾ ലോഡ് ചെയ്തു`);
       safeRenderApp();
     }
 
     function renderAuthView(root) {
-      const isSignup = VeloceEngine.authMode === "signup";
-      const draft = VeloceEngine.signupDraft || { name: "", mobile: "", email: "", ref: "" };
-      const quoteText = getHourlyQuote(VeloceEngine.quoteOffset);
+      const isSignup = MoneyGoEngine.authMode === "signup";
+      const draft = MoneyGoEngine.signupDraft || { name: "", mobile: "", email: "", ref: "" };
       root.innerHTML = `
-        <div class="mono-hero">
-          <img class="mono-hero-banner" src="${MOTIVATIONAL_ART_DATA_URI}" alt="Veloce Monochrome Mindset" />
-          <div class="mono-hero-overlay">
-            <div class="mono-kicker">VELOCE • MONOCHROME FOCUS</div>
-            <div class="mono-hero-quote">“${escapeAttr(quoteText)}”</div>
-            <div class="mono-hero-bar">
-              <span class="muted" style="font-size:11px;">${t("appSubtitle")}</span>
-              <button type="button" class="btn btn-secondary btn-sm" onclick="VeloceEngine.quoteOffset += 1; safeRenderApp();">${t("nextQuote")}</button>
-            </div>
-          </div>
-        </div>
         <div class="card">
+          <div class="hero-pic-wrap">
+            <div class="hero-pic"><img src="./icon.png" alt="MoneyGo Icon" style="width:100%;height:100%;object-fit:cover;" /></div>
+            <div><div class="card-title" style="margin-bottom:2px;">MoneyGo Rewards</div><div class="muted">${t("appSubtitle")}</div></div>
+          </div>
           <div class="tabs-row">
-            <button type="button" class="tab-toggle ${!isSignup ? "active" : ""}" onclick="VeloceEngine.authMode='login';safeRenderApp();">${t("login")}</button>
-            <button type="button" class="tab-toggle ${isSignup ? "active" : ""}" onclick="VeloceEngine.authMode='signup';safeRenderApp();">${t("signup")}</button>
+            <button type="button" class="tab-toggle ${!isSignup ? "active" : ""}" onclick="MoneyGoEngine.authMode='login';safeRenderApp();">${t("login")}</button>
+            <button type="button" class="tab-toggle ${isSignup ? "active" : ""}" onclick="MoneyGoEngine.authMode='signup';safeRenderApp();">${t("signup")}</button>
           </div>
           <p class="muted" style="margin-bottom:14px;">${isSignup ? t("signupDescNew") : t("signupDescLogin")}</p>
           <form onsubmit="handleAuthSubmit(event)">
             ${isSignup ? `
-              <div class="input-group"><label>${t("fullName")}</label><input class="input" id="authName" type="text" required value="${escapeAttr(draft.name)}" oninput="VeloceEngine.signupDraft.name=this.value" placeholder="Your name" /></div>
-              <div class="input-group"><label>${t("mobileNumber")}</label><input class="input" id="authMobile" type="tel" required minlength="10" maxlength="15" value="${escapeAttr(draft.mobile)}" oninput="VeloceEngine.signupDraft.mobile=this.value" placeholder="e.g. 9876543210" /></div>
+              <div class="input-group"><label>${t("fullName")}</label><input class="input" id="authName" type="text" required value="${escapeAttr(draft.name)}" oninput="MoneyGoEngine.signupDraft.name=this.value" placeholder="Your name" /></div>
+              <div class="input-group"><label>${t("mobileNumber")}</label><input class="input" id="authMobile" type="tel" required minlength="10" maxlength="15" value="${escapeAttr(draft.mobile)}" oninput="MoneyGoEngine.signupDraft.mobile=this.value" placeholder="e.g. 9876543210" /></div>
             ` : ""}
-            <div class="input-group"><label>${t("email")}</label><input class="input" id="authEmail" type="email" required value="${isSignup ? escapeAttr(draft.email) : ""}" oninput="if(VeloceEngine.authMode==='signup')VeloceEngine.signupDraft.email=this.value" placeholder="you@example.com" /></div>
+            <div class="input-group"><label>${t("email")}</label><input class="input" id="authEmail" type="email" required value="${isSignup ? escapeAttr(draft.email) : ""}" oninput="if(MoneyGoEngine.authMode==='signup')MoneyGoEngine.signupDraft.email=this.value" placeholder="you@example.com" /></div>
             <div class="input-group"><label>${t("password")}</label><input class="input" id="authPassword" type="password" required minlength="6" placeholder="Minimum 6 characters" /></div>
             ${isSignup ? `
-              <div class="input-group"><label>${t("refCodeOpt")}</label><input class="input" id="authRef" type="text" value="${escapeAttr(draft.ref)}" oninput="VeloceEngine.signupDraft.ref=this.value" placeholder="e.g. VLC1234" /></div>
+              <div class="input-group"><label>${t("refCodeOpt")}</label><input class="input" id="authRef" type="text" value="${escapeAttr(draft.ref)}" oninput="MoneyGoEngine.signupDraft.ref=this.value" placeholder="e.g. MGO1234" /></div>
               <div class="captcha-box">
-                <div class="captcha-code-row"><span class="captcha-challenge">${escapeAttr(VeloceEngine.signupCaptchaCode)}</span><button type="button" class="btn btn-secondary btn-sm" onclick="VeloceEngine.refreshSignupCaptcha()">↻ New</button></div>
-                <div class="input-group" style="margin-bottom:8px;"><label>Captcha Code</label><input class="input" id="authCaptchaInput" type="text" maxlength="8" value="${escapeAttr(VeloceEngine.signupCaptchaInput)}" oninput="VeloceEngine.signupCaptchaInput=this.value" placeholder="Enter captcha shown above" /></div>
-                <label style="display:flex;align-items:center;gap:8px;margin-bottom:10px;cursor:pointer;"><input type="checkbox" id="authHumanCb" ${VeloceEngine.signupHumanVerified ? "checked" : ""} onchange="VeloceEngine.signupHumanVerified=this.checked" style="width:17px;height:17px;accent-color:#ffffff;" /><span style="font-size:13px;font-weight:600;">Verify Human (I am not a robot)</span></label>
-                ${VeloceEngine.signupHumanVerified ? `<span class="badge">✅ Human & Captcha Verified</span>` : `<button type="button" class="btn btn-secondary" onclick="VeloceEngine.verifySignupHumanAndCaptcha()">Verify Human & Captcha</button>`}
+                <div class="captcha-code-row"><span class="captcha-challenge">${escapeAttr(MoneyGoEngine.signupCaptchaCode)}</span><button type="button" class="btn btn-secondary btn-sm" onclick="MoneyGoEngine.refreshSignupCaptcha()">↻ New</button></div>
+                <div class="input-group" style="margin-bottom:8px;"><label>Captcha Code</label><input class="input" id="authCaptchaInput" type="text" maxlength="8" value="${escapeAttr(MoneyGoEngine.signupCaptchaInput)}" oninput="MoneyGoEngine.signupCaptchaInput=this.value" placeholder="Enter captcha shown above" /></div>
+                <label style="display:flex;align-items:center;gap:8px;margin-bottom:10px;cursor:pointer;"><input type="checkbox" id="authHumanCb" ${MoneyGoEngine.signupHumanVerified ? "checked" : ""} onchange="MoneyGoEngine.signupHumanVerified=this.checked" style="width:17px;height:17px;accent-color:#ffffff;" /><span style="font-size:13px;font-weight:600;">Verify Human (I am not a robot)</span></label>
+                ${MoneyGoEngine.signupHumanVerified ? `<span class="badge">✅ Human & Captcha Verified</span>` : `<button type="button" class="btn btn-secondary" onclick="MoneyGoEngine.verifySignupHumanAndCaptcha()">Verify Human & Captcha</button>`}
               </div>
             ` : ""}
-            <div class="terms-box"><input type="checkbox" id="agreePrivacyCb" ${VeloceEngine.privacyAccepted ? "checked" : ""} onchange="VeloceEngine.privacyAccepted=this.checked" /><div class="muted" style="font-size:12px;">${t("agreePrivacyLabel")}</div></div>
-            <div class="terms-box"><input type="checkbox" id="agreeTermsCb" ${VeloceEngine.termsAccepted ? "checked" : ""} onchange="VeloceEngine.termsAccepted=this.checked" /><div class="muted" style="font-size:12px;">${t("agreeTermsLabel")}</div></div>
+            <div class="terms-box"><input type="checkbox" id="agreePrivacyCb" ${MoneyGoEngine.privacyAccepted ? "checked" : ""} onchange="MoneyGoEngine.privacyAccepted=this.checked" /><div class="muted" style="font-size:12px;">${t("agreePrivacyLabel")}</div></div>
+            <div class="terms-box"><input type="checkbox" id="agreeTermsCb" ${MoneyGoEngine.termsAccepted ? "checked" : ""} onchange="MoneyGoEngine.termsAccepted=this.checked" /><div class="muted" style="font-size:12px;">${t("agreeTermsLabel")}</div></div>
             <div class="policy-btn-row">
               <button type="button" class="policy-open-btn" onclick="ActivityRunner.openPrivacy('agreePrivacyCb')">🔒 ${t("openPrivacyBtn")}</button>
               <button type="button" class="policy-open-btn" onclick="ActivityRunner.openTerms('agreeTermsCb')">📜 ${t("openTermsBtn")}</button>
             </div>
             <button class="btn btn-primary" type="submit">${isSignup ? t("createAccBtn") : t("loginBtn")}</button>
           </form>
-        </div>
-      `;
-    }
-
-    function renderHomeTab(root, user) {
-      const refCount = Number(user.referralCount) || 0;
-      const quoteText = getHourlyQuote(VeloceEngine.quoteOffset);
-      const recentActivity = Array.isArray(user.ledger) ? user.ledger.slice(0, 3) : [];
-
-      const recentHtml = recentActivity.length === 0
-        ? `<p class="muted">${t("noTx")}</p>`
-        : recentActivity.map(item => {
-            const c = Number(item.coins) || 0;
-            return `<div class="task-item"><div><div style="font-weight:700;font-size:13px;">${escapeAttr(item.title)}</div><div class="muted">${escapeAttr(item.time || "")}</div></div><div style="font-weight:800;color:${c >= 0 ? "#ffffff" : "var(--danger)"}">${c >= 0 ? "+" : ""}${c}</div></div>`;
-          }).join("");
-
-      root.innerHTML = `
-        <div class="mono-hero">
-          <img class="mono-hero-banner" src="${MOTIVATIONAL_ART_DATA_URI}" alt="Motivational Banner" />
-          <div class="mono-hero-overlay">
-            <div class="mono-kicker">YOUR VELOCE BALANCE • ${escapeAttr(user.uid)}</div>
-            <div style="font-size:28px;font-weight:900;letter-spacing:-0.5px;">🪙 ${user.coins} <span style="font-size:15px;font-weight:600;color:#d4d4d4;">≈ ₹${(user.coins / 100).toFixed(2)}</span></div>
-            <div class="mono-hero-bar" style="margin-top:10px;">
-              <span class="muted" style="font-size:12px;">${t("minPayoutShort")} <strong>₹100</strong> • ${t("referralsLabel")} <strong>${refCount}</strong></span>
-              <button type="button" class="btn btn-primary btn-sm" onclick="switchTab('wallet')">Withdraw</button>
-            </div>
-          </div>
-        </div>
-
-        <div class="card">
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-            <div class="card-title" style="margin:0;">Ways to earn</div>
-            <button type="button" class="btn btn-secondary btn-sm" onclick="switchTab('earn')">See all</button>
-          </div>
-          <div class="stat-grid" style="margin-top:0;">
-            <button type="button" class="stat-box" style="text-align:left;cursor:pointer;" onclick="switchTab('earn')">
-              <div style="font-weight:800;font-size:13px;">📅 Check-In & Ads</div>
-              <div class="muted" style="font-size:11px;margin-top:2px;">Up to +10 & 3 ads/day</div>
-            </button>
-            <button type="button" class="stat-box" style="text-align:left;cursor:pointer;" onclick="switchTab('earn')">
-              <div style="font-weight:800;font-size:13px;">📝 Surveys & Tasks</div>
-              <div class="muted" style="font-size:11px;margin-top:2px;">BitLabs • CPX • Polls</div>
-            </button>
-          </div>
-          <div class="task-item" style="margin-top:10px;">
-            <div>
-              <div style="font-weight:800;font-size:13px;">Refer & Earn</div>
-              <div class="muted">You get +150 coins • Friend gets +100 bonus</div>
-            </div>
-            <span class="badge">+150 Coins</span>
-          </div>
-        </div>
-
-        <div class="card">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-            <div class="card-title">${t("hourlyQuoteTitle")}</div>
-            <button type="button" class="btn btn-secondary btn-sm" onclick="VeloceEngine.quoteOffset += 1; safeRenderApp();">${t("nextQuote")}</button>
-          </div>
-          <div class="quote-box">
-            <div style="font-size:13px;line-height:1.5;font-weight:600;">“${escapeAttr(quoteText)}”</div>
-            <div class="muted" style="font-size:11px;margin-top:6px;">${t("quoteAutoNote")}</div>
-          </div>
-        </div>
-
-        <div class="card">
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-            <div class="card-title" style="margin:0;">Recent Activity</div>
-            <button type="button" class="btn btn-secondary btn-sm" onclick="switchTab('wallet')">Ledger</button>
-          </div>
-          ${recentHtml}
         </div>
       `;
     }
@@ -2400,6 +2316,7 @@
       const alreadyCheckedInToday = Boolean(user.checkIn && user.checkIn.lastDate === todayKey);
       const checkInAdOpenedToday = Boolean(user.checkIn && user.checkIn.adOpenedDate === todayKey);
       const checkInMaxed = daysClaimed >= 7;
+      const quoteText = getHourlyQuote(MoneyGoEngine.quoteOffset);
 
       const activeSurveys = ActivityRotator.getActiveSurveys();
       const activeTasks = ActivityRotator.getActiveTasks();
@@ -2423,11 +2340,11 @@
 
       root.innerHTML = `
         <div class="card">
-          <div style="display:flex;justify-content:space-between;align-items:center;"><div><div class="card-title">${t("hiUser")} ${escapeAttr(user.name)}</div><div class="muted">100 Coins = ₹1.00 • ${t("minPayoutShort")} <strong>₹100</strong> • ${t("referralsLabel")} <strong>${refCount}</strong></div></div><span class="badge">${t("activeBadge")}</span></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;"><div><div class="card-title">${t("hiUser")} ${escapeAttr(user.name)}</div><div class="muted">100 Coins = ₹1.00 • ${t("minPayoutShort")} <strong style="color:#ffffff">₹100</strong> • ${t("referralsLabel")} <strong style="color:#ffffff">${refCount}</strong></div></div><span class="badge">${t("activeBadge")}</span></div>
           <div class="stat-grid"><div class="stat-box"><div class="muted">${t("coinBalance")}</div><div class="stat-val">🪙 ${user.coins}</div></div><div class="stat-box"><div class="muted">${t("estValue")}</div><div class="stat-val">₹${(user.coins / 100).toFixed(2)}</div></div></div>
         </div>
-        <div class="card"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;"><div class="card-title">${t("checkInTitle")}</div><span class="badge badge-info">${t("checkInBadge")}</span></div><p class="muted" style="margin-bottom:10px;">${t("checkInDesc")} <strong>${daysClaimed}/7</strong>.</p>${checkInActionHtml}</div>
-        <div class="card"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;"><div class="card-title">${t("dailyAdsTitle")} (${adsUsed}/3)</div><span class="badge">${t("oneAdBadge")}</span></div><p class="muted" style="margin-bottom:10px;">${t("dailyAdsDesc")} <strong>${adsLeft}</strong>.</p>${adActionHtml}</div>
+        <div class="card checkin-ads-highlight"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;"><div class="card-title">${t("checkInTitle")}</div><span class="badge badge-info">${t("checkInBadge")}</span></div><p class="muted" style="margin-bottom:10px;">${t("checkInDesc")} <strong>${daysClaimed}/7</strong>.</p>${checkInActionHtml}</div>
+        <div class="card checkin-ads-highlight"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;"><div class="card-title">${t("dailyAdsTitle")} (${adsUsed}/3)</div><span class="badge">${t("oneAdBadge")}</span></div><p class="muted" style="margin-bottom:10px;">${t("dailyAdsDesc")} <strong>${adsLeft}</strong>.</p>${adActionHtml}</div>
         <div class="card"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;"><div class="card-title">${t("surveysTitle")}</div><div style="display:flex;align-items:center;gap:6px;"><span class="badge">${t("surveysBadge")}</span><button type="button" class="btn btn-secondary btn-sm" onclick="handleRotateActivities()">↻</button></div></div><p class="muted" style="margin-bottom:10px;">${t("surveysDesc")}</p>${surveysHtml}</div>
         <div class="card"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;"><div class="card-title">${t("tasksTitle")}</div><div style="display:flex;align-items:center;gap:6px;"><span class="badge badge-info">${t("tasksBadge")}</span><button type="button" class="btn btn-secondary btn-sm" onclick="handleRotateActivities()">↻</button></div></div><p class="muted" style="margin-bottom:10px;">${t("tasksDesc")}</p>${tasksHtml}</div>
         <div class="card"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;"><div class="card-title">${t("gamesTitle")}</div><div style="display:flex;align-items:center;gap:6px;"><span class="badge">${t("gamesBadge")}</span><button type="button" class="btn btn-secondary btn-sm" onclick="handleRotateActivities()">↻</button></div></div><p class="muted" style="margin-bottom:10px;">${t("gamesDesc")}</p>${gamesHtml}</div>
@@ -2435,47 +2352,30 @@
         <div class="card">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;"><div class="card-title">${t("referEarnTitle")}</div><span class="badge">${t("rateBadge")}</span></div>
           <p class="muted" style="margin-bottom:10px;">${t("referDesc")}</p>
-          <div class="task-item" style="margin-bottom:8px;"><div><div style="font-weight:700;font-size:13px;">${t("youGet150")}</div><div class="muted">${t("youGet150Sub")}</div></div><span class="badge">₹1.50</span></div>
-          <div class="task-item" style="margin-bottom:10px;"><div><div style="font-weight:700;font-size:13px;">${t("signupRefer300")}</div><div class="muted">${t("signupRefer300Sub")}</div></div><span class="badge badge-info">₹3.00</span></div>
+          <div class="task-item" style="margin-bottom:8px;"><div><div style="font-weight:700;font-size:13px;color:#ffffff;">${t("youGet150")}</div><div class="muted">${t("youGet150Sub")}</div></div><span class="badge">₹1.50</span></div>
+          <div class="task-item" style="margin-bottom:10px;"><div><div style="font-weight:700;font-size:13px;color:#ffffff;">${t("signupRefer300")}</div><div class="muted">${t("signupRefer300Sub")}</div></div><span class="badge badge-info">₹3.00</span></div>
           <div class="ref-box"><div><div class="muted" style="font-size:11px;">${t("yourRefCode")}</div><div class="ref-code">${escapeAttr(user.myRef)}</div></div><button type="button" class="btn btn-secondary btn-sm" onclick="copyText('${escapeAttr(user.myRef)}', 'Referral code copied')">${t("copyBtn")}</button></div>
           <p class="muted" style="font-size:12px;margin-bottom:10px;">${t("refRule1")}<br/>${t("refRule2")}</p>
           <div class="share-actions"><button type="button" class="btn btn-primary" onclick="shareOnWhatsApp('${escapeAttr(user.myRef)}')">${t("waShare")}</button><button type="button" class="btn btn-secondary" onclick="shareInvite('${escapeAttr(user.myRef)}')">${t("shareInvite")}</button></div>
         </div>
+        <div class="card"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;"><div class="card-title">${t("hourlyQuoteTitle")}</div><button type="button" class="btn btn-secondary btn-sm" onclick="MoneyGoEngine.quoteOffset += 1; safeRenderApp();">${t("nextQuote")}</button></div><div class="quote-box"><div style="font-size:13px;line-height:1.5;font-weight:600;">“${escapeAttr(quoteText)}”</div><div class="muted" style="font-size:11px;margin-top:6px;">${t("quoteAutoNote")}</div></div></div>
         <div class="card"><div class="card-title">${t("offerwallTitle")}</div><p class="muted" style="margin-bottom:10px;">${t("offerwallDesc")}</p><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;"><button type="button" class="btn btn-secondary btn-sm" style="width:100%;padding:10px;" onclick="openOfferwall('bitlabs')">BitLabs</button><button type="button" class="btn btn-secondary btn-sm" style="width:100%;padding:10px;" onclick="openOfferwall('cpx')">CPX Research</button></div></div>
       `;
       AdsterraLoader.mountBanner("banner300x250Slot", ADSTERRA_BANNER_300X250);
     }
 
     function renderWalletTab(root, user) {
-      const selectedCoins = Number(VeloceEngine.selectedPayoutCoins) || 10000;
+      const selectedCoins = Number(MoneyGoEngine.selectedPayoutCoins) || 10000;
       const quickButtonsHtml = QUICK_PAYOUT_TIERS.map(tier => `<button type="button" class="quick-payout-btn ${selectedCoins === tier.coins ? "active" : ""}" onclick="selectQuickPayout(${tier.coins})">${escapeAttr(tier.label)}</button>`).join("");
       root.innerHTML = `
-        <div class="card">
-          <div class="muted" style="letter-spacing:1px;font-size:11px;text-transform:uppercase;">${t("availBal")}</div>
-          <div style="font-size:28px;font-weight:900;margin:4px 0;">₹${(user.coins / 100).toFixed(2)}</div>
-          <div class="muted">${user.coins} ${t("coinsUnit")} ${t("minPayoutRule")}</div>
-          <div class="muted" style="margin-top:4px;">${t("credit24hNote")}</div>
-        </div>
-        <div class="card">
-          <div class="card-title">${t("reqPayoutTitle")}</div>
-          <form onsubmit="handleWithdrawSubmit(event)">
-            <div class="input-group"><label>${t("payoutMethod")}</label><select id="wdMethod"><option value="UPI (PhonePe / GPay / Paytm)">UPI (PhonePe / GPay / Paytm)</option><option value="Bank Account (IMPS / NEFT)">Bank Account (IMPS / NEFT)</option><option value="Amazon Gift Voucher">Amazon Gift Voucher</option><option value="Flipkart Gift Voucher">Flipkart Gift Voucher</option><option value="Google Play Redeem Code">Google Play Redeem Code</option><option value="PayPal">PayPal</option></select></div>
-            <div class="input-group"><label>${t("destLabel")}</label><input class="input" id="wdDest" type="text" required placeholder="name@upi or account / email" /></div>
-            <div class="input-group"><label>Quick Payout Options (Min ₹100)</label><div class="quick-payout-grid">${quickButtonsHtml}</div></div>
-            <div class="input-group"><label>${t("coinsRedeemLabel")}</label><input class="input" id="wdCoins" type="number" min="10000" step="100" required value="${selectedCoins}" oninput="VeloceEngine.selectedPayoutCoins=Number(this.value)||10000;" /></div>
-            <button class="btn btn-primary" type="submit">${t("submitPayoutBtn")}</button>
-          </form>
-        </div>
-        <div class="card">
-          <div class="card-title">${t("payoutReqsTitle")} (${user.payouts.length})</div>
-          ${user.payouts.length === 0 ? `<p class="muted">${t("noPayouts")}</p>` : user.payouts.map(p => `<div class="task-item"><div><div style="font-weight:700;font-size:13px;">₹${escapeAttr(p.inr)} • ${escapeAttr(p.method)}</div><div class="muted">${escapeAttr(p.destination)} • ${escapeAttr(p.time)}</div></div><span class="badge ${p.status === "Rejected" ? "badge-danger" : "badge-info"}">${escapeAttr(p.status)}</span></div>`).join("")}
-        </div>
-        <div class="card">
-          <div class="card-title">${t("ledgerTitle")}</div>
-          <p class="muted" style="margin-bottom:12px;">${t("ledgerDesc")}</p>
-          ${renderCategoryBoxesHtml(user.ledger, t("noTx"))}
-        </div>
+        <div class="card"><div class="muted">${t("availBal")}</div><div style="font-size:26px;font-weight:800;color:#ffffff;margin:4px 0;">🪙 ${user.coins} ${t("coinsUnit")}</div><div class="muted">${t("cashEq")} <strong style="color:#ffffff">₹${(user.coins / 100).toFixed(2)}</strong> ${t("minPayoutRule")}</div><div class="muted" style="margin-top:4px;color:#ffffff;">${t("credit24hNote")}</div></div>
+        <div class="card"><div class="card-title">${t("reqPayoutTitle")}</div><form onsubmit="handleWithdrawSubmit(event)"><div class="input-group"><label>${t("payoutMethod")}</label><select id="wdMethod"><option value="UPI (PhonePe / GPay / Paytm)">UPI (PhonePe / GPay / Paytm)</option><option value="Amazon Gift Voucher">Amazon Gift Voucher</option><option value="Flipkart Gift Voucher">Flipkart Gift Voucher</option><option value="Google Play Redeem Code">Google Play Redeem Code</option><option value="PayPal">PayPal</option></select></div><div class="input-group"><label>${t("destLabel")}</label><input class="input" id="wdDest" type="text" required placeholder="name@upi or email@domain.com" /></div><div class="input-group"><label>Quick Payout Options (Min ₹100)</label><div class="quick-payout-grid">${quickButtonsHtml}</div></div><div class="input-group"><label>${t("coinsRedeemLabel")}</label><input class="input" id="wdCoins" type="number" min="10000" step="100" required value="${selectedCoins}" oninput="MoneyGoEngine.selectedPayoutCoins=Number(this.value)||10000;" /></div><button class="btn btn-primary" type="submit">${t("submitPayoutBtn")}</button></form></div>
+        <div class="card"><div class="card-title">${t("payoutReqsTitle")} (${user.payouts.length})</div>${user.payouts.length === 0 ? `<p class="muted">${t("noPayouts")}</p>` : user.payouts.map(p => `<div class="task-item"><div><div style="font-weight:700;font-size:13px;">₹${escapeAttr(p.inr)} • ${escapeAttr(p.method)}</div><div class="muted">${escapeAttr(p.destination)} • ${escapeAttr(p.time)}</div></div><span class="badge ${p.status === "Rejected" ? "badge-danger" : "badge-info"}">${escapeAttr(p.status)}</span></div>`).join("")}</div>
       `;
+    }
+
+    function renderHistoryTab(root, user) {
+      root.innerHTML = `<div class="card"><div class="card-title">${t("ledgerTitle")}</div><p class="muted" style="margin-bottom:12px;">${t("ledgerDesc")}</p><div class="user-box" style="margin-bottom:0;"><div class="user-box-header"><div><div style="font-weight:800;font-size:14px;">👤 ${escapeAttr(user.name)}</div><div class="muted">${escapeAttr(user.email)} • ID: ${escapeAttr(user.uid)}</div></div><span class="badge">🪙 ${user.coins}</span></div>${renderCategoryBoxesHtml(user.ledger, t("noTx"))}</div></div>`;
     }
 
     function renderAdminTab(root, user) {
@@ -2484,12 +2384,12 @@
         return;
       }
 
-      const lookupState = VeloceEngine.adminLookupResult;
+      const lookupState = MoneyGoEngine.adminLookupResult;
       let lookupResultHtml = "";
-      if (VeloceEngine.adminLookupLoading) {
+      if (MoneyGoEngine.adminLookupLoading) {
         lookupResultHtml = `<p class="muted" style="margin-top:8px;">Loading wallet & ledger...</p>`;
       } else if (lookupState && lookupState.error) {
-        lookupResultHtml = `<div class="task-item" style="margin-top:10px;border-color:rgba(255,82,82,0.4);"><div style="color:#ff9e9e;font-size:13px;font-weight:600;">${escapeAttr(lookupState.error)}</div></div>`;
+        lookupResultHtml = `<div class="task-item" style="margin-top:10px;border-color:rgba(255,255,255,0.4);"><div style="color:#ffffff;font-size:13px;font-weight:600;">${escapeAttr(lookupState.error)}</div></div>`;
       } else if (lookupState && lookupState.record) {
         const rec = lookupState.record;
         lookupResultHtml = `
@@ -2512,18 +2412,18 @@
             <div class="card-title" style="margin:0;">🔎 Admin Wallet & Ledger Checker</div>
             <span class="badge">Admin Only</span>
           </div>
-          <p class="muted" style="margin-bottom:10px;">Enter any User ID and tap <strong>Load</strong> to inspect wallet balance and ledger history.</p>
+          <p class="muted" style="margin-bottom:10px;">ഏതെങ്കിലും User ID അടിച്ച് <strong>Load</strong> അമർത്തി ആ യൂസറുടെ വാലറ്റ് ബാലൻസും ലെഡ്ജർ ഹിസ്റ്ററിയും കാണാം.</p>
           <form onsubmit="handleAdminUserLookup(event)">
             <div class="row" style="margin-top:0;">
-              <input class="input" id="adminLookupUidInput" type="text" value="${escapeAttr(VeloceEngine.adminLookupUid || "")}" oninput="VeloceEngine.adminLookupUid=this.value" placeholder="User ID (e.g. VLC_ABC123)" />
-              <button class="btn btn-primary btn-sm" type="submit" ${VeloceEngine.adminLookupLoading ? "disabled" : ""}>${VeloceEngine.adminLookupLoading ? "..." : "Load"}</button>
+              <input class="input" id="adminLookupUidInput" type="text" value="${escapeAttr(MoneyGoEngine.adminLookupUid || "")}" oninput="MoneyGoEngine.adminLookupUid=this.value" placeholder="User ID (ഉദാ: MGO_Y923RB)" />
+              <button class="btn btn-primary btn-sm" type="submit" ${MoneyGoEngine.adminLookupLoading ? "disabled" : ""}>${MoneyGoEngine.adminLookupLoading ? "..." : "Load"}</button>
             </div>
           </form>
           ${lookupResultHtml}
         </div>
       `;
 
-      const allUsers = VeloceEngine.getUsers().map(u => VeloceEngine.normalizeUser(u));
+      const allUsers = MoneyGoEngine.getUsers().map(u => MoneyGoEngine.normalizeUser(u));
       const allPendingOrRecent = [];
       allUsers.forEach(u => u.payouts.forEach(p => allPendingOrRecent.push({ user: u, payout: p })));
       const payoutsHtml = allPendingOrRecent.length === 0
@@ -2533,8 +2433,8 @@
             return `<div class="task-item" style="flex-direction:column;align-items:stretch;gap:8px;"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;"><div><div style="font-weight:700;font-size:13px;">${escapeAttr(u.name)} (${escapeAttr(u.email)})</div><div class="muted">₹${escapeAttr(p.inr)} (${p.coins} Coins) • ${escapeAttr(p.method)}</div><div class="muted">To: <strong>${escapeAttr(p.destination)}</strong> • ${escapeAttr(p.time)}</div></div><span class="badge ${p.status === "Approved" ? "" : (p.status === "Rejected" ? "badge-danger" : "badge-info")}">${escapeAttr(p.status)}</span></div>${!finalized ? `<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;"><button type="button" class="btn btn-primary btn-sm" style="width:100%;" onclick="handleAdminPayoutAction('${u.uid}', '${p.id}', 'approve')">Approve</button><button type="button" class="btn btn-danger btn-sm" style="width:100%;" onclick="handleAdminPayoutAction('${u.uid}', '${p.id}', 'reject')">Reject & Refund</button></div>` : ""}</div>`;
           }).join("");
 
-      const selectedSource = VeloceEngine.auditSourceFilter || "all";
-      const remoteRows = Array.isArray(VeloceEngine.remoteAuditRows) ? VeloceEngine.remoteAuditRows : [];
+      const selectedSource = MoneyGoEngine.auditSourceFilter || "all";
+      const remoteRows = Array.isArray(MoneyGoEngine.remoteAuditRows) ? MoneyGoEngine.remoteAuditRows : [];
       const userBoxesHtml = allUsers.map(u => {
         const localEntries = u.ledger.map(item => ({ ...item, source_type: detectCategoryKey(item) }));
         const remoteForUser = remoteRows
@@ -2553,17 +2453,17 @@
           seenRefs.add(key);
           return selectedSource === "all" || detectCategoryKey(item) === selectedSource;
         });
-        return `<div class="user-box"><div class="user-box-header"><div><div style="font-weight:800;font-size:14px;">👤 ${escapeAttr(u.name)}</div><div class="muted">${escapeAttr(u.email)} • ID: ${escapeAttr(u.uid)} • Ref: ${escapeAttr(u.myRef)}</div></div><span class="badge">🪙 ${u.coins} (₹${(u.coins / 100).toFixed(2)})</span></div>${renderCategoryBoxesHtml(combinedEntries, "No entries in this category.")}</div>`;
+        return `<div class="user-box"><div class="user-box-header"><div><div style="font-weight:800;font-size:14px;">👤 ${escapeAttr(u.name)}</div><div class="muted">${escapeAttr(u.email)} • ID: ${escapeAttr(u.uid)} • Ref: ${escapeAttr(u.myRef)}</div></div><span class="badge">🪙 ${u.coins} (₹${(u.coins / 100).toFixed(2)})</span></div>${renderCategoryBoxesHtml(combinedEntries, "ഈ കാറ്റഗറിയിൽ എൻട്രികൾ ഒന്നുമില്ല.")}</div>`;
       }).join("");
 
-      const remoteHtml = Array.isArray(VeloceEngine.remoteWallets)
-        ? `<div class="code-box">${escapeAttr(JSON.stringify(VeloceEngine.remoteWallets, null, 2))}</div>`
+      const remoteHtml = Array.isArray(MoneyGoEngine.remoteWallets)
+        ? `<div class="code-box">${escapeAttr(JSON.stringify(MoneyGoEngine.remoteWallets, null, 2))}</div>`
         : `<p class="muted" style="margin-top:8px;">Tap Refresh to load wallets from Supabase.</p>`;
 
       root.innerHTML = `
-        <div class="card"><div style="display:flex;justify-content:space-between;align-items:center;"><div><div class="card-title">♛ Admin Overview</div><div class="muted">Visible only to <strong>${escapeAttr(ADMIN_EMAIL)}</strong></div></div><span class="badge badge-info">${allUsers.length} Users</span></div></div>
+        <div class="card"><div style="display:flex;justify-content:space-between;align-items:center;"><div><div class="card-title">👑 Admin Overview</div><div class="muted">Visible only to <strong>${escapeAttr(ADMIN_EMAIL)}</strong></div></div><span class="badge badge-info">${allUsers.length} Users</span></div></div>
         ${quickCheckerCardHtml}
-        <div class="card"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;"><div class="card-title" style="margin:0;">📊 User Boxes & Category Breakdown</div><button type="button" class="btn btn-secondary btn-sm" onclick="handleRefreshAuditView()">Sync Cloud</button></div><div class="input-group" style="margin-bottom:12px;"><label>Filter Categories Across All User Boxes</label><select onchange="VeloceEngine.auditSourceFilter=this.value;safeRenderApp();"><option value="all" ${selectedSource === "all" ? "selected" : ""}>All Categories</option><option value="check_in" ${selectedSource === "check_in" ? "selected" : ""}>📅 Daily Check-In</option><option value="daily_ad" ${selectedSource === "daily_ad" ? "selected" : ""}>📺 Daily Ads</option><option value="survey" ${selectedSource === "survey" ? "selected" : ""}>📝 Surveys & Polls</option><option value="task" ${selectedSource === "task" ? "selected" : ""}>⚡ Tasks & Offers</option><option value="game" ${selectedSource === "game" ? "selected" : ""}>🎮 Games</option><option value="referral_bonus" ${selectedSource === "referral_bonus" ? "selected" : ""}>🎁 Referral & Signup</option><option value="payout" ${selectedSource === "payout" ? "selected" : ""}>💳 Wallet / Payout</option></select></div>${userBoxesHtml}</div>
+        <div class="card"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;"><div class="card-title" style="margin:0;">📊 User Boxes & Category Breakdown</div><button type="button" class="btn btn-secondary btn-sm" onclick="handleRefreshAuditView()">Sync Cloud</button></div><div class="input-group" style="margin-bottom:12px;"><label>Filter Categories Across All User Boxes</label><select onchange="MoneyGoEngine.auditSourceFilter=this.value;safeRenderApp();"><option value="all" ${selectedSource === "all" ? "selected" : ""}>All Categories</option><option value="check_in" ${selectedSource === "check_in" ? "selected" : ""}>📅 Daily Check-In</option><option value="daily_ad" ${selectedSource === "daily_ad" ? "selected" : ""}>📺 Daily Ads</option><option value="survey" ${selectedSource === "survey" ? "selected" : ""}>📝 Surveys & Polls</option><option value="task" ${selectedSource === "task" ? "selected" : ""}>⚡ Tasks & Offers</option><option value="game" ${selectedSource === "game" ? "selected" : ""}>🎮 Games</option><option value="referral_bonus" ${selectedSource === "referral_bonus" ? "selected" : ""}>🎁 Referral & Signup</option><option value="payout" ${selectedSource === "payout" ? "selected" : ""}>💳 Wallet / Payout</option></select></div>${userBoxesHtml}</div>
         <div class="card"><div class="card-title">💸 Payout Requests (${allPendingOrRecent.length})</div><p class="muted" style="margin-bottom:10px;">Approve paid requests or Reject to automatically refund coins to the user's ledger.</p>${payoutsHtml}</div>
         <div class="card"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;"><div class="card-title">☁️ Supabase Wallets Check</div><button type="button" class="btn btn-secondary btn-sm" onclick="handleRefreshRemoteWallets()">Refresh</button></div>${remoteHtml}</div>
       `;
@@ -2574,7 +2474,7 @@
       const activeLink = getAppDownloadOrShareLink();
       const adminOnly = isAdminUser(user);
 
-      const supportCardHtml = `<div class="card"><div class="card-title">🛟 Help & support</div><p class="muted" style="margin-bottom:10px;">Need help with payouts, referrals, or your account? Reach out anytime.</p><p class="muted" style="margin-bottom:10px;">Support Email: <strong>${escapeAttr(SUPPORT_EMAIL)}</strong></p><a class="btn btn-secondary" style="text-align:center;text-decoration:none;display:inline-block;" href="mailto:${escapeAttr(SUPPORT_EMAIL)}?subject=${encodeURIComponent(`Veloce Support — ${user.uid}`)}">✉️ Email Support</a></div>`;
+      const supportCardHtml = `<div class="card"><div class="card-title">🛟 Help & Support</div><p class="muted" style="margin-bottom:10px;">Need help with payouts, referrals, your account, or anything else? Reach out via email.</p><p class="muted" style="margin-bottom:10px;">Support Email: <strong>${escapeAttr(SUPPORT_EMAIL)}</strong></p><a class="btn btn-primary" style="text-align:center;text-decoration:none;display:inline-block;" href="mailto:${escapeAttr(SUPPORT_EMAIL)}?subject=${encodeURIComponent(`MoneyGo Support — ${user.uid}`)}">✉️ Email Support</a></div>`;
 
       const sqlSchema = `create table if not exists public.wallets (
   user_id text primary key,
@@ -2606,34 +2506,25 @@ create table if not exists public.payout_requests (
   created_at timestamptz default now()
 );`;
 
-      const adminSettingsCard = adminOnly ? `<div class="card"><div class="card-title">${t("bridgeTitle")}</div><form onsubmit="handleSaveBridge(event)"><div class="input-group"><label>${t("appShareInputLabel")}</label><input class="input" id="appShareUrl" type="url" value="${escapeAttr(cfg.appShareUrl || "")}" placeholder="https://moneygo-app.github.io/moneygo/" /></div><div class="input-group"><label>Supabase Project URL</label><input class="input" id="sbUrl" type="url" value="${escapeAttr(cfg.supabaseUrl || "")}" placeholder="https://xxxx.supabase.co" /></div><div class="input-group"><label>Supabase Anon / Publishable Key</label><input class="input" id="sbKey" type="text" value="${escapeAttr(cfg.supabaseAnonKey || "")}" placeholder="sb_publishable_... or eyJ..." /></div><div class="input-group"><label>Offerwall App ID (BitLabs / CPX)</label><input class="input" id="owAppId" type="text" value="${escapeAttr(cfg.offerwallAppId || "")}" placeholder="Your App ID" /></div><button class="btn btn-primary" type="submit">${t("saveSettingsBtn")}</button></form><div style="margin-top:14px;"><div class="muted"><strong>${t("postbackLabel")}</strong></div><div class="code-box">${escapeAttr(BackendBridge.getPostbackTemplate())}</div></div><div style="margin-top:12px;"><div class="muted"><strong>${t("schemaLabel")}</strong></div><div class="code-box">${escapeAttr(sqlSchema)}</div></div></div>` : "";
+      const adminSettingsCard = adminOnly ? `<div class="card"><div class="card-title">${t("bridgeTitle")}</div><form onsubmit="handleSaveBridge(event)"><div class="input-group"><label>${t("appShareInputLabel")}</label><input class="input" id="appShareUrl" type="url" value="${escapeAttr(cfg.appShareUrl || DEFAULT_APP_SHARE_URL)}" placeholder="${escapeAttr(DEFAULT_APP_SHARE_URL)}" /></div><div class="input-group"><label>Supabase Project URL</label><input class="input" id="sbUrl" type="url" value="${escapeAttr(cfg.supabaseUrl || "")}" placeholder="https://xxxx.supabase.co" /></div><div class="input-group"><label>Supabase Anon / Publishable Key</label><input class="input" id="sbKey" type="text" value="${escapeAttr(cfg.supabaseAnonKey || "")}" placeholder="sb_publishable_... or eyJ..." /></div><div class="input-group"><label>Offerwall App ID (BitLabs / CPX)</label><input class="input" id="owAppId" type="text" value="${escapeAttr(cfg.offerwallAppId || "")}" placeholder="Your App ID" /></div><button class="btn btn-primary" type="submit">${t("saveSettingsBtn")}</button></form><div style="margin-top:14px;"><div class="muted"><strong>${t("postbackLabel")}</strong></div><div class="code-box">${escapeAttr(BackendBridge.getPostbackTemplate())}</div></div><div style="margin-top:12px;"><div class="muted"><strong>${t("schemaLabel")}</strong></div><div class="code-box">${escapeAttr(sqlSchema)}</div></div></div>` : "";
 
       root.innerHTML = `
         <div class="card">
-          <div class="card-title">Profile</div>
-          <div class="cat-group" style="margin-bottom:10px;">
-            <div class="muted" style="font-size:11px;">Login status</div>
-            <div style="font-weight:800;font-size:14px;margin-bottom:8px;">Logged in</div>
-            <div class="muted" style="font-size:11px;">Name & User ID</div>
-            <div style="font-weight:800;font-size:14px;margin-bottom:8px;">${escapeAttr(user.name)} • ${escapeAttr(user.uid)}</div>
-            ${user.mobile ? `<div class="muted" style="font-size:11px;">Phone</div><div style="font-weight:800;font-size:14px;margin-bottom:8px;">${escapeAttr(user.mobile)}</div>` : ""}
-            <div class="muted" style="font-size:11px;">Email</div>
-            <div style="font-weight:800;font-size:14px;margin-bottom:8px;">${escapeAttr(user.email)}</div>
-            <div class="muted" style="font-size:11px;">${t("myRefLabel")}</div>
-            <div style="font-weight:900;font-size:14px;margin-bottom:8px;">${escapeAttr(user.myRef)} (${Number(user.referralCount) || 0} referrals)</div>
-            <div class="muted" style="font-size:11px;">${t("fpLabel")}</div>
-            <div style="font-weight:700;font-size:12px;">${escapeAttr(user.deviceFp)}</div>
-          </div>
-          <p class="muted" style="margin-bottom:10px;"><span class="badge">${t("shieldActive")}</span></p>
-          <button type="button" class="btn btn-secondary" style="margin-bottom:8px;" onclick="VeloceEngine.logout()">${t("logoutBtn")}</button>
-          <button type="button" class="btn btn-secondary" style="margin-bottom:8px;" onclick="switchTab('wallet')">Bank & Payouts</button>
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px;"><button type="button" class="btn btn-secondary" onclick="ActivityRunner.openPrivacy(null)">Privacy</button><button type="button" class="btn btn-secondary" onclick="ActivityRunner.openTerms(null)">Terms</button></div>
-          <button type="button" class="btn btn-secondary" style="margin-bottom:10px;" onclick="ActivityRunner.openAbout()">${t("aboutUsBtn")}</button>
-          <button type="button" class="btn btn-danger-text" onclick="handleDeleteAccount()">${t("deleteAccBtn")}</button>
+          <div class="card-title">${t("accShieldTitle")}</div>
+          <p class="muted">User ID: <strong>${escapeAttr(user.uid)}</strong></p>
+          <p class="muted">Email: <strong>${escapeAttr(user.email)}</strong></p>
+          ${user.mobile ? `<p class="muted">Mobile: <strong>${escapeAttr(user.mobile)}</strong></p>` : ""}
+          <p class="muted">${t("myRefLabel")} <strong style="color:#ffffff">${escapeAttr(user.myRef)}</strong></p>
+          <p class="muted">${t("totalRefLabel")} <strong>${Number(user.referralCount) || 0}</strong></p>
+          <p class="muted">${t("fpLabel")} <strong>${escapeAttr(user.deviceFp)}</strong></p>
+          <p class="muted" style="margin-top:6px;"><span class="badge">${t("shieldActive")}</span></p>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px;"><button type="button" class="btn btn-secondary" onclick="ActivityRunner.openPrivacy(null)">🔒 Privacy Policy</button><button type="button" class="btn btn-secondary" onclick="ActivityRunner.openTerms(null)">📜 Terms & Conditions</button></div>
+          <button type="button" class="btn btn-secondary" style="margin-top:8px;" onclick="ActivityRunner.openAbout()">${t("aboutUsBtn")}</button>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px;"><button type="button" class="btn btn-secondary" onclick="MoneyGoEngine.logout()">${t("logoutBtn")}</button><button type="button" class="btn btn-danger-text" onclick="handleDeleteAccount()">${t("deleteAccBtn")}</button></div>
         </div>
         <div class="ad-slot-box" id="banner320x50Slot"></div>
         ${supportCardHtml}
-        <div class="card"><div class="card-title">${t("appLinkTitle")}</div><p class="muted" style="margin-bottom:10px;">${t("appLinkDesc")}</p><div class="code-box" style="margin-bottom:10px;">${escapeAttr(activeLink || t("noLinkYet"))}</div><div class="share-actions"><button type="button" class="btn btn-primary" onclick="openAppDownloadLink()">${t("openDownloadBtn")}</button><button type="button" class="btn btn-secondary" onclick="shareAppLink()">${t("shareAppLinkBtn")}</button></div></div>
+        <div class="card"><div class="card-title">${t("appLinkTitle")}</div><p class="muted" style="margin-bottom:10px;">${t("appLinkDesc")}</p><div class="code-box" style="margin-bottom:10px;">${escapeAttr(activeLink)}</div><div class="share-actions"><button type="button" class="btn btn-primary" onclick="openAppDownloadLink()">${t("openDownloadBtn")}</button><button type="button" class="btn btn-secondary" onclick="shareAppLink()">${t("shareAppLinkBtn")}</button></div></div>
         ${adminSettingsCard}
       `;
       AdsterraLoader.mountBanner("banner320x50Slot", ADSTERRA_BANNER_320X50);
@@ -2646,7 +2537,7 @@ create table if not exists public.payout_requests (
       const nav = document.getElementById("bottomNav");
       const adminBtn = document.getElementById("adminNavBtn");
       const headerCoins = document.getElementById("headerCoins");
-      const user = VeloceEngine.getSessionUser();
+      const user = MoneyGoEngine.getSessionUser();
       if (!root) return;
 
       if (!user) {
@@ -2661,16 +2552,16 @@ create table if not exists public.payout_requests (
       const adminActive = isAdminUser(user);
       if (nav) { nav.style.display = "grid"; nav.classList.toggle("admin-nav", adminActive); }
       if (adminBtn) adminBtn.style.display = adminActive ? "flex" : "none";
-      if (!adminActive && VeloceEngine.currentTab === "admin") VeloceEngine.currentTab = "home";
+      if (!adminActive && MoneyGoEngine.currentTab === "admin") MoneyGoEngine.currentTab = "earn";
 
-      document.querySelectorAll(".nav-btn").forEach(btn => btn.classList.toggle("active", btn.dataset.tab === VeloceEngine.currentTab));
+      document.querySelectorAll(".nav-btn").forEach(btn => btn.classList.toggle("active", btn.dataset.tab === MoneyGoEngine.currentTab));
       if (headerCoins) headerCoins.textContent = `🪙 ${user.coins}`;
 
-      if (VeloceEngine.currentTab === "earn") renderEarnTab(root, user);
-      else if (VeloceEngine.currentTab === "wallet") renderWalletTab(root, user);
-      else if (VeloceEngine.currentTab === "profile") renderProfileTab(root, user);
-      else if (VeloceEngine.currentTab === "admin" && adminActive) renderAdminTab(root, user);
-      else renderHomeTab(root, user);
+      if (MoneyGoEngine.currentTab === "wallet") renderWalletTab(root, user);
+      else if (MoneyGoEngine.currentTab === "history") renderHistoryTab(root, user);
+      else if (MoneyGoEngine.currentTab === "profile") renderProfileTab(root, user);
+      else if (MoneyGoEngine.currentTab === "admin" && adminActive) renderAdminTab(root, user);
+      else renderEarnTab(root, user);
       root.dataset.renderedOk = "1";
     }
 
