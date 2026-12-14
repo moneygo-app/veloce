@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta http-equiv="X-Content-Type-Options" content="nosniff" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
-  <title>MoneyGo — Task, Survey & Gaming Rewards</title>
+  <title>VELOCE — Task, Survey & Gaming Rewards</title>
   <link rel="icon" type="image/png" href="./icon.png" />
   <link rel="apple-touch-icon" href="./icon.png" />
   <link rel="manifest" href="./manifest.json" />
@@ -528,7 +528,6 @@
       margin-top: 8px;
     }
 
-    /* Ads stay full-color and un-monochromed */
     .ad-slot-box {
       display: flex;
       justify-content: center;
@@ -697,10 +696,10 @@
     <header class="topbar">
       <div class="brand">
         <div class="brand-logo">
-          <img src="./icon.png" alt="MoneyGo Icon" style="width:100%;height:100%;object-fit:cover;" />
+          <img src="./icon.png" alt="VELOCE Icon" style="width:100%;height:100%;object-fit:cover;" />
         </div>
         <div>
-          <div class="brand-title">MoneyGo</div>
+          <div class="brand-title">VELOCE</div>
           <div class="brand-sub" id="modeLabel">Live Ready Mode</div>
         </div>
       </div>
@@ -721,7 +720,7 @@
     <div class="toast" id="toastBox"></div>
     <main class="content" id="appRoot">
       <div class="card">
-        <div class="card-title">Loading MoneyGo...</div>
+        <div class="card-title">Loading VELOCE...</div>
         <p class="muted">Preparing your account screen...</p>
       </div>
     </main>
@@ -780,7 +779,7 @@
 
     const DEFAULT_SUPABASE_URL = "https://tdmfhzmwksedrpdqwixv.supabase.co";
     const DEFAULT_SUPABASE_ANON_KEY = "sb_publishable_Qpkml_Bfh94cgt3deouA3A_UpWkvXMN";
-    const DEFAULT_APP_SHARE_URL = "https://velos-app.github.io/velos/";
+    const DEFAULT_APP_SHARE_URL = "https://veloce-app.github.io/veloce/";
 
     const STORAGE_KEYS = {
       USERS: "moneygo_users_v1",
@@ -1020,9 +1019,9 @@
       }
     };
 
-    const ABOUT_US_HTML = `<h3>ℹ️ ABOUT US — MONEYGO</h3><h4>1. Our Mission & Vision</h4><p>MoneyGo is designed to make everyday digital engagement simple, transparent, and rewarding. We bring together short opinion surveys, BitLabs & CPX Research partners, polls, quick in-app tasks, daily check-ins, advertisements, micro games, and friend referrals inside a clean mobile-first web experience.</p><h4>2. How Coins & Rewards Work</h4><p>Users earn promotional virtual coins by completing eligible activities across the Earn tab. Under current Platform rules, the reference conversion rate is <strong>100 Coins = ₹1.00</strong>.</p><h4>3. Daily Check-Ins, Ads & Continuous Activities</h4><p><strong>Daily Check-In:</strong> Eligible for up to <strong>7 days</strong> (+10 Coins per valid daily check-in, once per calendar day).<br/><strong>Daily Advertisements:</strong> Limited to a maximum of <strong>3 advertisements per day</strong> (+10 Coins per completed ad, up to +30 Coins daily).<br/><strong>Surveys, Polls, Tasks & Games:</strong> Each completed item is replaced immediately, and once a cycle completes it automatically refreshes with new items without going inactive.</p><h4>4. Payouts & 24-Hour Processing</h4><p>The minimum payout threshold is <strong>10,000 Coins (₹100.00)</strong>. Once submitted and verified, payout requests are processed with a target credit window of <strong>within 24 hours</strong>.</p><h4>5. Support & Contact Information</h4><p>Reach our support team anytime via email at <strong>${SUPPORT_EMAIL}</strong>.</p>`;
-    const TERMS_ONLY_HTML = `<h3>📜 TERMS AND CONDITIONS — MONEYGO</h3><h4>1. Acceptance of Terms & Eligibility</h4><p>By creating an account, signing in, accessing, or using MoneyGo, you agree to be bound by these Terms and Conditions and maintain only one genuine personal account.</p><h4>2. Virtual Coins & Conversion Rate</h4><p>Coins are virtual reward points with a reference conversion rate of <strong>100 Coins = ₹1.00</strong> and a minimum payout threshold of <strong>10,000 Coins (₹100.00)</strong>.</p><h4>3. Fair Play & Anti-Abuse</h4><p>Bots, scripts, emulators, self-referrals, or balance tampering are strictly prohibited and may result in account suspension.</p>`;
-    const PRIVACY_ONLY_HTML = `<h3>🔒 PRIVACY POLICY — MONEYGO</h3><h4>1. Information We Collect</h4><p>We collect account details (name, mobile number, email, hashed password), wallet/ledger/payout records, and device fingerprint data for security and fraud prevention.</p><h4>2. Storage & Synchronization</h4><p>Data is stored in your browser's local storage and synchronized with Supabase tables (<code>wallets</code>, <code>coin_ledger</code>, <code>payout_requests</code>) when configured.</p>`;
+    const ABOUT_US_HTML = `<h3>ℹ️ ABOUT US — VELOCE</h3><h4>1. Our Mission & Vision</h4><p>VELOCE is designed to make everyday digital engagement simple, transparent, and rewarding. We bring together short opinion surveys, BitLabs & CPX Research partners, polls, quick in-app tasks, daily check-ins, advertisements, micro games, and friend referrals inside a clean mobile-first web experience.</p><h4>2. How Coins & Rewards Work</h4><p>Users earn promotional virtual coins by completing eligible activities across the Earn tab. Under current Platform rules, the reference conversion rate is <strong>100 Coins = ₹1.00</strong>.</p><h4>3. Daily Check-Ins, Ads & Continuous Activities</h4><p><strong>Daily Check-In:</strong> Eligible for up to <strong>7 days</strong> (+10 Coins per valid daily check-in, once per calendar day).<br/><strong>Daily Advertisements:</strong> Limited to a maximum of <strong>3 advertisements per day</strong> (+10 Coins per completed ad, up to +30 Coins daily).<br/><strong>Surveys, Polls, Tasks & Games:</strong> Each completed item is replaced immediately, and once a cycle completes it automatically refreshes with new items without going inactive.</p><h4>4. Payouts & 24-Hour Processing</h4><p>The minimum payout threshold is <strong>10,000 Coins (₹100.00)</strong>. Once submitted and verified, payout requests are processed with a target credit window of <strong>within 24 hours</strong>.</p><h4>5. Support & Contact Information</h4><p>Reach our support team anytime via email at <strong>${SUPPORT_EMAIL}</strong>.</p>`;
+    const TERMS_ONLY_HTML = `<h3>📜 TERMS AND CONDITIONS — VELOCE</h3><h4>1. Acceptance of Terms & Eligibility</h4><p>By creating an account, signing in, accessing, or using VELOCE, you agree to be bound by these Terms and Conditions and maintain only one genuine personal account.</p><h4>2. Virtual Coins & Conversion Rate</h4><p>Coins are virtual reward points with a reference conversion rate of <strong>100 Coins = ₹1.00</strong> and a minimum payout threshold of <strong>10,000 Coins (₹100.00)</strong>.</p><h4>3. Fair Play & Anti-Abuse</h4><p>Bots, scripts, emulators, self-referrals, or balance tampering are strictly prohibited and may result in account suspension.</p>`;
+    const PRIVACY_ONLY_HTML = `<h3>🔒 PRIVACY POLICY — VELOCE</h3><h4>1. Information We Collect</h4><p>We collect account details (name, mobile number, email, hashed password), wallet/ledger/payout records, and device fingerprint data for security and fraud prevention.</p><h4>2. Storage & Synchronization</h4><p>Data is stored in your browser's local storage and synchronized with Supabase tables (<code>wallets</code>, <code>coin_ledger</code>, <code>payout_requests</code>) when configured.</p>`;
 
     const TRANSLATIONS = {
       en: {
@@ -1034,8 +1033,8 @@
         signupDescLogin: "Sign in to access your coins, daily ads, referrals, and payouts.",
         fullName: "Full Name", mobileNumber: "Mobile Number", email: "Email Address", password: "Password",
         refCodeOpt: "Referral Code (Optional — +100 Bonus Coins)",
-        agreePrivacyLabel: "I agree to the Privacy Policy of MoneyGo.",
-        agreeTermsLabel: "I agree to the Terms & Conditions of MoneyGo.",
+        agreePrivacyLabel: "I agree to the Privacy Policy of VELOCE.",
+        agreeTermsLabel: "I agree to the Terms & Conditions of VELOCE.",
         openPrivacyBtn: "Read Privacy Policy", openTermsBtn: "Read Terms & Conditions",
         createAccBtn: "Create Account (+200 Coins)", loginBtn: "Log In",
         hiUser: "Hi,", minPayoutShort: "Min Payout:", referralsLabel: "Referrals:", activeBadge: "Active",
@@ -1072,12 +1071,12 @@
         noTx: "No transactions yet.", accShieldTitle: "Account & Security Shield",
         myRefLabel: "My Referral Code:", totalRefLabel: "Total Referrals:", fpLabel: "Device Fingerprint:",
         shieldActive: "Anti-Bot • Double-Tap Lock • SHA-256 Seal", aboutUsBtn: "ℹ️ About Us",
-        logoutBtn: "Log Out", deleteAccBtn: "Delete Account", appLinkTitle: "📲 Velos App Share Link",
-        appLinkDesc: "Share the Velos link below so others can open Velos directly.",
-        noLinkYet: "No link set yet. Add below and save.", openDownloadBtn: "Open Velos", shareAppLinkBtn: "Share Velos Link",
-        bridgeTitle: "Supabase, Offerwall & Velos Share Settings", appShareInputLabel: "Velos Share URL",
+        logoutBtn: "Log Out", deleteAccBtn: "Delete Account", appLinkTitle: "📲 VELOCE App Share Link",
+        appLinkDesc: "Share the VELOCE link below so others can open VELOCE directly.",
+        noLinkYet: "No link set yet. Add below and save.", openDownloadBtn: "Open VELOCE", shareAppLinkBtn: "Share VELOCE Link",
+        bridgeTitle: "Supabase, Offerwall & VELOCE Share Settings", appShareInputLabel: "VELOCE Share URL",
         saveSettingsBtn: "Save Connection Settings", postbackLabel: "S2S Postback Callback URL:", schemaLabel: "Supabase SQL Schema (Unchanged):",
-        inviteMsg: (code, linkPart) => `Join Velos & earn coins (100 Coins = ₹1, Min Payout ₹100)! Use my referral code: ${code} to get +100 bonus coins.${linkPart}`,
+        inviteMsg: (code, linkPart) => `Join VELOCE & earn coins (100 Coins = ₹1, Min Payout ₹100)! Use my referral code: ${code} to get +100 bonus coins.${linkPart}`,
         quotes: ENGLISH_QUOTES
       },
       ml: {
@@ -1089,8 +1088,8 @@
         signupDescLogin: "Sign in to access your coins, daily ads, referrals, and payouts.",
         fullName: "Full Name", mobileNumber: "Mobile Number", email: "Email Address", password: "Password",
         refCodeOpt: "Referral Code (Optional — +100 Bonus Coins)",
-        agreePrivacyLabel: "MoneyGo-യുടെ Privacy Policy ഞാൻ അംഗീകരിക്കുന്നു.",
-        agreeTermsLabel: "MoneyGo-യുടെ Terms & Conditions ഞാൻ അംഗീകരിക്കുന്നു.",
+        agreePrivacyLabel: "VELOCE-യുടെ Privacy Policy ഞാൻ അംഗീകരിക്കുന്നു.",
+        agreeTermsLabel: "VELOCE-യുടെ Terms & Conditions ഞാൻ അംഗീകരിക്കുന്നു.",
         openPrivacyBtn: "Privacy Policy വായിക്കുക", openTermsBtn: "Terms & Conditions വായിക്കുക",
         createAccBtn: "Create Account (+200 Coins)", loginBtn: "Log In",
         hiUser: "Hi,", minPayoutShort: "Min Payout:", referralsLabel: "Referrals:", activeBadge: "Active",
@@ -1127,12 +1126,12 @@
         noTx: "No transactions yet.", accShieldTitle: "Account & Security Shield",
         myRefLabel: "My Referral Code:", totalRefLabel: "Total Referrals:", fpLabel: "Device Fingerprint:",
         shieldActive: "Anti-Bot • Double-Tap Lock • SHA-256 Seal", aboutUsBtn: "ℹ️ About Us",
-        logoutBtn: "Log Out", deleteAccBtn: "Delete Account", appLinkTitle: "📲 Velos App Share Link",
-        appLinkDesc: "Velos-ന്റെ ഷെയർ ലിങ്ക് താഴെ നൽകിയിട്ടുണ്ട് — ഷെയർ ചെയ്യുമ്പോൾ Velos ലിങ്ക് തന്നെയായിരിക്കും ലഭിക്കുക.",
-        noLinkYet: "No link set yet. Add below and save.", openDownloadBtn: "Open Velos", shareAppLinkBtn: "Share Velos Link",
-        bridgeTitle: "Supabase, Offerwall & Velos Share Settings", appShareInputLabel: "Velos Share URL",
+        logoutBtn: "Log Out", deleteAccBtn: "Delete Account", appLinkTitle: "📲 VELOCE App Share Link",
+        appLinkDesc: "VELOCE-ന്റെ ഷെയർ ലിങ്ക് താഴെ നൽകിയിട്ടുണ്ട് — ഷെയർ ചെയ്യുമ്പോൾ VELOCE ലിങ്ക് തന്നെയായിരിക്കും ലഭിക്കുക.",
+        noLinkYet: "No link set yet. Add below and save.", openDownloadBtn: "Open VELOCE", shareAppLinkBtn: "Share VELOCE Link",
+        bridgeTitle: "Supabase, Offerwall & VELOCE Share Settings", appShareInputLabel: "VELOCE Share URL",
         saveSettingsBtn: "Save Connection Settings", postbackLabel: "S2S Postback Callback URL:", schemaLabel: "Supabase SQL Schema (Unchanged):",
-        inviteMsg: (code, linkPart) => `Velos-ൽ ചേർന്ന് കോയിൻ നേടൂ (100 Coins = ₹1, Min Payout ₹100)! എന്റെ റെഫറൽ കോഡ്: ${code} ഉപയോഗിക്കുമ്പോൾ +100 ബോണസ് കോയിനുകൾ ലഭിക്കും.${linkPart}`,
+        inviteMsg: (code, linkPart) => `VELOCE-ൽ ചേർന്ന് കോയിൻ നേടൂ (100 Coins = ₹1, Min Payout ₹100)! എന്റെ റെഫറൽ കോഡ്: ${code} ഉപയോഗിക്കുമ്പോൾ +100 ബോണസ് കോയിനുകൾ ലഭിക്കും.${linkPart}`,
         quotes: ENGLISH_QUOTES
       },
       hi: null, ar: null, es: null, fr: null
@@ -1328,12 +1327,12 @@
         const s = this.session;
 
         if (s.kind === "about") {
-          card.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;"><div class="card-title" style="margin:0;">ℹ️ About MoneyGo</div><span class="badge">MoneyGo</span></div><div class="terms-scroll">${ABOUT_US_HTML}</div><button type="button" class="btn btn-primary" onclick="ActivityRunner.close()">Close</button>`;
+          card.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;"><div class="card-title" style="margin:0;">ℹ️ About VELOCE</div><span class="badge">VELOCE</span></div><div class="terms-scroll">${ABOUT_US_HTML}</div><button type="button" class="btn btn-primary" onclick="ActivityRunner.close()">Close</button>`;
           return;
         }
         if (s.kind === "privacy" || s.kind === "terms") {
           const isPriv = s.kind === "privacy";
-          card.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;"><div class="card-title" style="margin:0;">${isPriv ? "🔒 Privacy Policy" : "📜 Terms & Conditions"}</div><span class="badge">MoneyGo</span></div><div class="terms-scroll">${isPriv ? PRIVACY_ONLY_HTML : TERMS_ONLY_HTML}</div><div style="display:grid;grid-template-columns:${s.acceptCheckboxId ? "1fr 1fr" : "1fr"};gap:8px;">${s.acceptCheckboxId ? `<button type="button" class="btn btn-secondary" onclick="ActivityRunner.close()">Close</button><button type="button" class="btn btn-primary" onclick="ActivityRunner.acceptAndClosePolicy()">Tick & Agree</button>` : `<button type="button" class="btn btn-primary" onclick="ActivityRunner.close()">Close</button>`}</div>`;
+          card.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;"><div class="card-title" style="margin:0;">${isPriv ? "🔒 Privacy Policy" : "📜 Terms & Conditions"}</div><span class="badge">VELOCE</span></div><div class="terms-scroll">${isPriv ? PRIVACY_ONLY_HTML : TERMS_ONLY_HTML}</div><div style="display:grid;grid-template-columns:${s.acceptCheckboxId ? "1fr 1fr" : "1fr"};gap:8px;">${s.acceptCheckboxId ? `<button type="button" class="btn btn-secondary" onclick="ActivityRunner.close()">Close</button><button type="button" class="btn btn-primary" onclick="ActivityRunner.acceptAndClosePolicy()">Tick & Agree</button>` : `<button type="button" class="btn btn-primary" onclick="ActivityRunner.close()">Close</button>`}</div>`;
           return;
         }
         if (s.kind === "partner_offer") {
@@ -2074,8 +2073,8 @@
     }
 
     function buildInviteMessage(code) {
-      const velosLink = getAppDownloadOrShareLink();
-      const linkPart = `\nVelos Link: ${velosLink}`;
+      const veloceLink = getAppDownloadOrShareLink();
+      const linkPart = `\nVELOCE Link: ${veloceLink}`;
       const fn = t("inviteMsg");
       return typeof fn === "function" ? fn(code, linkPart) : TRANSLATIONS.en.inviteMsg(code, linkPart);
     }
@@ -2087,18 +2086,18 @@
     async function shareInvite(code) {
       const text = buildInviteMessage(code);
       if (navigator.share) {
-        try { await navigator.share({ title: "Velos Invite", text }); return; } catch (err) { if (err && err.name === "AbortError") return; }
+        try { await navigator.share({ title: "VELOCE Invite", text }); return; } catch (err) { if (err && err.name === "AbortError") return; }
       }
       await copyText(text, "Invite message copied");
     }
 
     async function shareAppLink() {
       const link = getAppDownloadOrShareLink();
-      const msg = `Velos Link: ${link}`;
+      const msg = `VELOCE Link: ${link}`;
       if (navigator.share) {
-        try { await navigator.share({ title: "Velos", text: msg, url: link }); return; } catch (err) { if (err && err.name === "AbortError") return; }
+        try { await navigator.share({ title: "VELOCE", text: msg, url: link }); return; } catch (err) { if (err && err.name === "AbortError") return; }
       }
-      await copyText(link, "Velos link copied");
+      await copyText(link, "VELOCE link copied");
     }
 
     function openAppDownloadLink() {
@@ -2270,8 +2269,8 @@
       root.innerHTML = `
         <div class="card">
           <div class="hero-pic-wrap">
-            <div class="hero-pic"><img src="./icon.png" alt="MoneyGo Icon" style="width:100%;height:100%;object-fit:cover;" /></div>
-            <div><div class="card-title" style="margin-bottom:2px;">MoneyGo Rewards</div><div class="muted">${t("appSubtitle")}</div></div>
+            <div class="hero-pic"><img src="./icon.png" alt="VELOCE Icon" style="width:100%;height:100%;object-fit:cover;" /></div>
+            <div><div class="card-title" style="margin-bottom:2px;">VELOCE Rewards</div><div class="muted">${t("appSubtitle")}</div></div>
           </div>
           <div class="tabs-row">
             <button type="button" class="tab-toggle ${!isSignup ? "active" : ""}" onclick="MoneyGoEngine.authMode='login';safeRenderApp();">${t("login")}</button>
@@ -2474,7 +2473,7 @@
       const activeLink = getAppDownloadOrShareLink();
       const adminOnly = isAdminUser(user);
 
-      const supportCardHtml = `<div class="card"><div class="card-title">🛟 Help & Support</div><p class="muted" style="margin-bottom:10px;">Need help with payouts, referrals, your account, or anything else? Reach out via email.</p><p class="muted" style="margin-bottom:10px;">Support Email: <strong>${escapeAttr(SUPPORT_EMAIL)}</strong></p><a class="btn btn-primary" style="text-align:center;text-decoration:none;display:inline-block;" href="mailto:${escapeAttr(SUPPORT_EMAIL)}?subject=${encodeURIComponent(`MoneyGo Support — ${user.uid}`)}">✉️ Email Support</a></div>`;
+      const supportCardHtml = `<div class="card"><div class="card-title">🛟 Help & Support</div><p class="muted" style="margin-bottom:10px;">Need help with payouts, referrals, your account, or anything else? Reach out via email.</p><p class="muted" style="margin-bottom:10px;">Support Email: <strong>${escapeAttr(SUPPORT_EMAIL)}</strong></p><a class="btn btn-primary" style="text-align:center;text-decoration:none;display:inline-block;" href="mailto:${escapeAttr(SUPPORT_EMAIL)}?subject=${encodeURIComponent(`VELOCE Support — ${user.uid}`)}">✉️ Email Support</a></div>`;
 
       const sqlSchema = `create table if not exists public.wallets (
   user_id text primary key,
