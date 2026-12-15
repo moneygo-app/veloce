@@ -45,7 +45,6 @@
     body {
       display: flex;
       justify-content: center;
-      filter: grayscale(100%) contrast(1.06);
     }
 
     .app-shell {
@@ -105,47 +104,6 @@
       border: 1px solid rgba(255, 255, 255, 0.28);
       background: #111827;
       flex-shrink: 0;
-    }
-
-    /* Earn Tab മാറുന്ന മോണോക്രോം ഹീറോ ഫോട്ടോ ബാനർ (ബ്ലാക്ക് ആവാതെ സുരക്ഷിതം) */
-    .earn-mono-banner {
-      position: relative;
-      height: 132px;
-      border-radius: 14px;
-      overflow: hidden;
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      background-color: #111827;
-      margin-bottom: 12px;
-      display: flex;
-      align-items: flex-end;
-      padding: 12px;
-    }
-
-    .earn-mono-banner img {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      filter: grayscale(100%) contrast(1.1);
-      z-index: 0;
-    }
-
-    .earn-mono-scrim {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(to top, rgba(9, 13, 22, 0.88), rgba(9, 13, 22, 0.25));
-      z-index: 1;
-    }
-
-    .earn-mono-caption {
-      position: relative;
-      z-index: 2;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      width: 100%;
-      gap: 8px;
     }
 
     .brand-title {
@@ -584,6 +542,29 @@
       margin-top: 8px;
     }
 
+    .feed-photo-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      margin-top: 8px;
+    }
+
+    .feed-photo-card img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .feed-photo-meta {
+      padding: 10px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
     .ad-slot-box {
       display: flex;
       justify-content: center;
@@ -593,13 +574,6 @@
       overflow: hidden;
       border-radius: 12px;
       background: rgba(255, 255, 255, 0.04);
-      filter: grayscale(0%) contrast(1);
-    }
-
-    .ad-slot-box iframe,
-    .ad-slot-box ins,
-    .ad-slot-box img {
-      filter: grayscale(0%) contrast(1) !important;
     }
 
     .modal-backdrop {
@@ -815,23 +789,12 @@
     const ADMIN_EMAIL = "adheeb064@gmail.com";
     const SUPPORT_EMAIL = "moneygo.support.help@gmail.com";
 
-    // മണിക്കൂറുകളോ ദിവസങ്ങളോ മാറുന്നതിനനുസരിച്ച് മാറുന്ന മോണോക്രോം ഫോട്ടോ സ്ലൈഡുകൾ
-    const MONOCHROME_HERO_SLIDES = [
-      { id: "mono_1", label: "Monochrome Horizon", src: "./icon.png" },
-      { id: "mono_2", label: "Monochrome Focus", src: "./icon.png" },
-      { id: "mono_3", label: "Monochrome Rhythm", src: "./icon.png" }
+    // മുകളിലത്തെ ഫീഡിൽ കാണിക്കാവുന്ന മോട്ടിവേഷണൽ ഫോട്ടോ ലിസ്റ്റ് (നിങ്ങൾക്ക് ഇഷ്ടമുള്ള URL/ഫയലുകൾ ചേർക്കാം)
+    const MOTIVATIONAL_FEED_PHOTOS = [
+      { title: "Soaring Above the Clouds", tag: "Flight & Ambition", src: "./icon.png" },
+      { title: "Leaders on the Balcony", tag: "Business & Vision", src: "./icon.png" },
+      { title: "Steady Daily Growth", tag: "Focus & Consistency", src: "./icon.png" }
     ];
-
-    function getScheduledMonochromeSlide(mode = "hourly") {
-      if (!Array.isArray(MONOCHROME_HERO_SLIDES) || MONOCHROME_HERO_SLIDES.length === 0) {
-        return { id: "default", label: "Monochrome View", src: "./icon.png" };
-      }
-      const now = new Date();
-      const unitMs = mode === "daily" ? 1000 * 60 * 60 * 24 : 1000 * 60 * 60;
-      const bucket = Math.floor(now.getTime() / unitMs);
-      const idx = Math.abs(bucket) % MONOCHROME_HERO_SLIDES.length;
-      return MONOCHROME_HERO_SLIDES[idx];
-    }
 
     const ADSTERRA_SMARTLINK = "https://arwf.org/4/f596092fd73703d7d870e3397c1c94a5";
     const ADSTERRA_BANNER_300X250 = {
@@ -1132,7 +1095,7 @@
         yourRefCode: "YOUR REFERRAL CODE", copyBtn: "Copy",
         refRule1: "• Enter code while signing up with a new email.", refRule2: "• Self or same-device referral is not allowed.",
         waShare: "WhatsApp Share", shareInvite: "Share Invite",
-        hourlyQuoteTitle: "💡 Hourly Motivation", nextQuote: "Next Quote", quoteAutoNote: "Automatically updates every hour",
+        hourlyQuoteTitle: "💡 Hourly Motivation & Highlights", nextQuote: "Next Quote", quoteAutoNote: "Automatically updates every hour",
         offerwallTitle: "Offerwall Partners (BitLabs & CPX)", offerwallDesc: "Launch BitLabs & CPX Research tracked with your user ID.",
         availBal: "Available Balance", coinsUnit: "Coins", cashEq: "Cash Equivalent:",
         minPayoutRule: "• Min payout: <strong>10,000 Coins (₹100)</strong>", credit24hNote: "⏱️ Withdrawal amount credits within <strong>24 hours</strong>.",
@@ -1187,7 +1150,7 @@
         yourRefCode: "YOUR REFERRAL CODE", copyBtn: "Copy",
         refRule1: "• പുതിയ ഇമെയിലിൽ സൈൻ അപ്പ് ചെയ്യുമ്പോൾ കോഡ് നൽകുക.", refRule2: "• ഒരേ ഡിവൈസിൽ തന്നെ സെൽഫ് റെഫറൽ അനുവദനീയമല്ല.",
         waShare: "WhatsApp Share", shareInvite: "Share Invite",
-        hourlyQuoteTitle: "💡 Hourly Motivation", nextQuote: "Next Quote", quoteAutoNote: "Automatically updates every hour",
+        hourlyQuoteTitle: "💡 Hourly Motivation & Highlights", nextQuote: "Next Quote", quoteAutoNote: "Automatically updates every hour",
         offerwallTitle: "Offerwall Partners (BitLabs & CPX)", offerwallDesc: "BitLabs & CPX Research എന്നിവ നിങ്ങളുടെ User ID വഴി തുറക്കാം.",
         availBal: "Available Balance", coinsUnit: "Coins", cashEq: "Cash Equivalent:",
         minPayoutRule: "• Min payout: <strong>10,000 Coins (₹100)</strong>", credit24hNote: "⏱️ Withdrawal amount credits within <strong>24 hours</strong>.",
@@ -1473,6 +1436,14 @@
       const quotesArr = Array.isArray(list) && list.length > 0 ? list : ENGLISH_QUOTES;
       const hourBucket = Math.floor(Date.now() / (1000 * 60 * 60)) + offset;
       return quotesArr[Math.abs(hourBucket) % quotesArr.length];
+    }
+
+    function getCurrentFeedPhoto(offset = 0) {
+      if (!Array.isArray(MOTIVATIONAL_FEED_PHOTOS) || MOTIVATIONAL_FEED_PHOTOS.length === 0) {
+        return { title: "VELOCE Highlights", tag: "Rewards", src: "./icon.png" };
+      }
+      const hourBucket = Math.floor(Date.now() / (1000 * 60 * 60)) + offset;
+      return MOTIVATIONAL_FEED_PHOTOS[Math.abs(hourBucket) % MOTIVATIONAL_FEED_PHOTOS.length];
     }
 
     const SecurityShield = {
@@ -2388,7 +2359,7 @@
       const checkInAdOpenedToday = Boolean(user.checkIn && user.checkIn.adOpenedDate === todayKey);
       const checkInMaxed = daysClaimed >= 7;
       const quoteText = getHourlyQuote(MoneyGoEngine.quoteOffset);
-      const monoSlide = getScheduledMonochromeSlide("hourly");
+      const feedPhoto = getCurrentFeedPhoto(MoneyGoEngine.quoteOffset);
 
       const activeSurveys = ActivityRotator.getActiveSurveys();
       const activeTasks = ActivityRotator.getActiveTasks();
@@ -2412,17 +2383,7 @@
 
       root.innerHTML = `
         <div class="card">
-          <div class="earn-mono-banner">
-            <img src="${escapeAttr(monoSlide.src)}" alt="${escapeAttr(monoSlide.label)}" />
-            <div class="earn-mono-scrim"></div>
-            <div class="earn-mono-caption">
-              <div>
-                <div class="card-title" style="margin-bottom:2px;">${t("hiUser")} ${escapeAttr(user.name)}</div>
-                <div class="muted">100 Coins = ₹1.00 • ${t("minPayoutShort")} <strong style="color:#ffffff">₹100</strong> • ${t("referralsLabel")} <strong style="color:#ffffff">${refCount}</strong></div>
-              </div>
-              <span class="badge">${t("activeBadge")}</span>
-            </div>
-          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;"><div><div class="card-title">${t("hiUser")} ${escapeAttr(user.name)}</div><div class="muted">100 Coins = ₹1.00 • ${t("minPayoutShort")} <strong style="color:#ffffff">₹100</strong> • ${t("referralsLabel")} <strong style="color:#ffffff">${refCount}</strong></div></div><span class="badge">${t("activeBadge")}</span></div>
           <div class="stat-grid"><div class="stat-box"><div class="muted">${t("coinBalance")}</div><div class="stat-val">🪙 ${user.coins}</div></div><div class="stat-box"><div class="muted">${t("estValue")}</div><div class="stat-val">₹${(user.coins / 100).toFixed(2)}</div></div></div>
         </div>
         <div class="card checkin-ads-highlight"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;"><div class="card-title">${t("checkInTitle")}</div><span class="badge badge-info">${t("checkInBadge")}</span></div><p class="muted" style="margin-bottom:10px;">${t("checkInDesc")} <strong>${daysClaimed}/7</strong>.</p>${checkInActionHtml}</div>
@@ -2440,7 +2401,17 @@
           <p class="muted" style="font-size:12px;margin-bottom:10px;">${t("refRule1")}<br/>${t("refRule2")}</p>
           <div class="share-actions"><button type="button" class="btn btn-primary" onclick="shareOnWhatsApp('${escapeAttr(user.myRef)}')">${t("waShare")}</button><button type="button" class="btn btn-secondary" onclick="shareInvite('${escapeAttr(user.myRef)}')">${t("shareInvite")}</button></div>
         </div>
-        <div class="card"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;"><div class="card-title">${t("hourlyQuoteTitle")}</div><button type="button" class="btn btn-secondary btn-sm" onclick="MoneyGoEngine.quoteOffset += 1; safeRenderApp();">${t("nextQuote")}</button></div><div class="quote-box"><div style="font-size:13px;line-height:1.5;font-weight:600;">“${escapeAttr(quoteText)}”</div><div class="muted" style="font-size:11px;margin-top:6px;">${t("quoteAutoNote")}</div></div></div>
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;"><div class="card-title">${t("hourlyQuoteTitle")}</div><button type="button" class="btn btn-secondary btn-sm" onclick="MoneyGoEngine.quoteOffset += 1; safeRenderApp();">${t("nextQuote")}</button></div>
+          <div class="feed-photo-card">
+            <img src="${escapeAttr(feedPhoto.src)}" alt="${escapeAttr(feedPhoto.title)}" />
+            <div class="feed-photo-meta">
+              <div><div style="font-size:13px;font-weight:700;">${escapeAttr(feedPhoto.title)}</div><div class="muted" style="font-size:11px;">${escapeAttr(feedPhoto.tag)}</div></div>
+              <span class="badge">Feed</span>
+            </div>
+          </div>
+          <div class="quote-box"><div style="font-size:13px;line-height:1.5;font-weight:600;">“${escapeAttr(quoteText)}”</div><div class="muted" style="font-size:11px;margin-top:6px;">${t("quoteAutoNote")}</div></div>
+        </div>
         <div class="card"><div class="card-title">${t("offerwallTitle")}</div><p class="muted" style="margin-bottom:10px;">${t("offerwallDesc")}</p><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;"><button type="button" class="btn btn-secondary btn-sm" style="width:100%;padding:10px;" onclick="openOfferwall('bitlabs')">BitLabs</button><button type="button" class="btn btn-secondary btn-sm" style="width:100%;padding:10px;" onclick="openOfferwall('cpx')">CPX Research</button></div></div>
       `;
       AdsterraLoader.mountBanner("banner300x250Slot", ADSTERRA_BANNER_300X250);
