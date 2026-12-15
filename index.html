@@ -210,16 +210,25 @@
       overflow: hidden;
       border-bottom-left-radius: var(--radius-xl);
       border-bottom-right-radius: var(--radius-xl);
+      background: #111115;
     }
 
-    .hero-bg-svg {
+    .hero-bg-fallback {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+    }
+
+    .hero-bg-img {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
       object-fit: cover;
-      z-index: 0;
-      filter: grayscale(100%) contrast(1.08);
+      z-index: 1;
+      filter: grayscale(100%) contrast(1.12) brightness(0.85);
     }
 
     .hero-scrim {
@@ -227,16 +236,16 @@
       inset: 0;
       background: linear-gradient(
         180deg,
-        rgba(9, 9, 11, 0.65) 0%,
-        rgba(9, 9, 11, 0.42) 45%,
-        rgba(9, 9, 11, 0.92) 100%
+        rgba(9, 9, 11, 0.68) 0%,
+        rgba(9, 9, 11, 0.36) 45%,
+        rgba(9, 9, 11, 0.94) 100%
       );
-      z-index: 1;
+      z-index: 2;
     }
 
     .hero-content {
       position: relative;
-      z-index: 2;
+      z-index: 3;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -265,7 +274,7 @@
 
     .tagline {
       font-size: 12px;
-      color: rgba(255, 255, 255, 0.82);
+      color: rgba(255, 255, 255, 0.85);
       margin-top: 2px;
     }
 
@@ -297,7 +306,7 @@
       font-size: 11px;
       letter-spacing: 0.12em;
       text-transform: uppercase;
-      color: rgba(255, 255, 255, 0.78);
+      color: rgba(255, 255, 255, 0.8);
       font-weight: 600;
       margin-bottom: 6px;
     }
@@ -312,7 +321,7 @@
     .inr-sub {
       font-size: 20px;
       font-weight: 600;
-      color: rgba(255, 255, 255, 0.86);
+      color: rgba(255, 255, 255, 0.88);
       margin-top: 6px;
     }
 
@@ -735,9 +744,10 @@
     <div id="authView" class="auth-wrap">
       <div class="brand-mark">
         <svg width="48" height="48" viewBox="0 0 192 192" aria-hidden="true">
-          <rect width="192" height="192" rx="44" fill="#141418" stroke="rgba(255,255,255,0.14)" stroke-width="4"/>
-          <path d="M52 64 L92 134 L138 58" fill="none" stroke="#ffffff" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
-          <circle cx="144" cy="52" r="10" fill="#facc15"/>
+          <rect width="192" height="192" rx="44" fill="#141418" stroke="rgba(255,255,255,0.16)" stroke-width="4"/>
+          <path d="M48 66 L88 132 L134 58" fill="none" stroke="#ffffff" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="148" cy="48" r="17" fill="#facc15"/>
+          <path d="M141 48 L146 53 L155 43" fill="none" stroke="#09090b" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
         <div>
           <div class="brand-title">VELOCE</div>
@@ -785,8 +795,8 @@
       <!-- HOME TAB -->
       <section id="tab-home">
         <div class="hero-banner">
-          <!-- Original copyright-safe monochrome geometric architectural & motion vector background -->
-          <svg class="hero-bg-svg" viewBox="0 0 600 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <!-- Fallback SVG graphic if external image is offline -->
+          <svg class="hero-bg-fallback" viewBox="0 0 600 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
             <defs>
               <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
                 <stop offset="0%" stop-color="#27272a"/>
@@ -797,12 +807,15 @@
             <rect width="600" height="520" fill="url(#skyGrad)"/>
             <circle cx="440" cy="130" r="95" fill="#ffffff" fill-opacity="0.05"/>
             <path d="M0 370 Q180 280 340 330 T600 250 L600 520 L0 520 Z" fill="#111115"/>
-            <rect x="65" y="160" width="54" height="220" fill="#202026" stroke="rgba(255,255,255,0.06)"/>
-            <rect x="135" y="110" width="68" height="270" fill="#1b1b20" stroke="rgba(255,255,255,0.06)"/>
-            <rect x="220" y="195" width="48" height="185" fill="#232329" stroke="rgba(255,255,255,0.06)"/>
-            <line x1="0" y1="382" x2="600" y2="382" stroke="rgba(255,255,255,0.14)" stroke-width="2"/>
-            <path d="M80 445 L520 395" stroke="rgba(255,255,255,0.12)" stroke-width="2" stroke-dasharray="10 8"/>
           </svg>
+
+          <!-- Copyright-free B&W landscape/sky hero photo -->
+          <img
+            class="hero-bg-img"
+            src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=900&q=80"
+            alt="VELOCE monochrome hero"
+            onerror="this.style.display='none'"
+          />
           <div class="hero-scrim"></div>
 
           <div class="hero-content">
@@ -811,7 +824,9 @@
                 <div class="top-logo-row">
                   <svg width="28" height="28" viewBox="0 0 192 192" aria-hidden="true">
                     <rect width="192" height="192" rx="44" fill="#ffffff"/>
-                    <path d="M52 64 L92 134 L138 58" fill="none" stroke="#09090b" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M46 66 L86 132 L132 58" fill="none" stroke="#09090b" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+                    <circle cx="148" cy="48" r="18" fill="#facc15"/>
+                    <path d="M141 48 L146 53 L155 43" fill="none" stroke="#09090b" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
                   </svg>
                   <span class="top-logo-text">VELOCE</span>
                 </div>
@@ -1077,7 +1092,8 @@
        ========================================================================= */
     const VeloceBackendBridge = (() => {
       const ADMIN_EMAIL = "adheeb064@gmail.com";
-      const COINS_PER_INR = 10; // 10 coins = ₹1.00
+      const DEFAULT_BRIDGE_URL = "https://cjhpveyectfenlmutooy.supabase.co";
+      const COINS_PER_INR = 10;
       const MIN_WITHDRAW_INR = 100;
       const MAX_FAILED_ATTEMPTS = 5;
       const LOCKOUT_MS = 5 * 60 * 1000;
@@ -1264,7 +1280,6 @@
         users.push(newUser);
         writeJson(KEYS.users, users);
         createSessionToken(newUser.id, newUser.email);
-        syncToExternalBridge("user_signup", { userId: newUser.id, email: newUser.email }).catch(() => {});
         return newUser;
       }
 
@@ -1330,6 +1345,26 @@
           return {
             ...u,
             coins: nextCoins,
+            activity: [tx, ...(u.activity || [])].slice(0, 50)
+          };
+        });
+      }
+
+      function claimReferralOnce(userId) {
+        return updateUserRecord(userId, u => {
+          if (u.claimedRef) {
+            throw new Error("Referral bonus already claimed on this account");
+          }
+          const tx = {
+            id: "tx_" + randomHex(6),
+            title: "Refer VELOCE bonus",
+            deltaCoins: 50,
+            dateLabel: new Date().toLocaleDateString("en-GB", { day: "numeric", month: "short" })
+          };
+          return {
+            ...u,
+            claimedRef: true,
+            coins: u.coins + 50,
             activity: [tx, ...(u.activity || [])].slice(0, 50)
           };
         });
@@ -1402,7 +1437,6 @@
         localStorage.removeItem(KEYS.session);
       }
 
-      /* Admin-only Bridge Methods */
       function adminGetAllUsers(actor) {
         assertAdmin(actor);
         return readJson(KEYS.users, []);
@@ -1441,7 +1475,7 @@
       function saveBridgeConfig(actor, url, apiKey) {
         assertAdmin(actor);
         const cfg = {
-          url: sanitizeText(url, 200),
+          url: sanitizeText(url, 200) || DEFAULT_BRIDGE_URL,
           apiKey: sanitizeText(apiKey, 250),
           updatedAt: new Date().toISOString()
         };
@@ -1450,26 +1484,23 @@
       }
 
       function getBridgeConfig() {
-        return readJson(KEYS.bridgeCfg, { url: "", apiKey: "" });
-      }
-
-      async function syncToExternalBridge(eventName, payload) {
-        const cfg = getBridgeConfig();
-        if (!cfg.url || !cfg.apiKey) return { synced: false, reason: "Bridge not configured" };
-        // Ready for Supabase REST / custom edge bridge integration
-        return { synced: true, eventName, timestamp: Date.now() };
+        const saved = readJson(KEYS.bridgeCfg, null);
+        return {
+          url: saved?.url || DEFAULT_BRIDGE_URL,
+          apiKey: saved?.apiKey || ""
+        };
       }
 
       return {
         ADMIN_EMAIL,
         COINS_PER_INR,
         MIN_WITHDRAW_INR,
-        sanitizeText,
         signUp,
         login,
         logout,
         getVerifiedSession,
         mutateCoins,
+        claimReferralOnce,
         requestWithdraw,
         setBankAccount,
         setLocation,
@@ -1596,11 +1627,9 @@
       roleBadge.textContent = isAdmin ? "ADMIN" : "MEMBER";
       roleBadge.className = "badge " + (isAdmin ? "badge-admin" : "badge-ok");
 
-      // Home
       document.getElementById("homeCoins").textContent = `${currentUser.coins} coins`;
       document.getElementById("homeInr").textContent = `≈ ${formatInr(currentUser.coins)}`;
 
-      // Earn Grid
       document.getElementById("earnGrid").innerHTML = EARN_CATEGORIES.map(cat => `
         <div class="earn-tile" onclick="handleEarnTile('${escapeHtml(cat.key)}', ${cat.reward})">
           ${cat.svg}
@@ -1609,7 +1638,6 @@
         </div>
       `).join("");
 
-      // Wallet
       document.getElementById("walletInr").textContent = formatInr(currentUser.coins);
       document.getElementById("walletCoinsSub").textContent =
         `${currentUser.coins} coins · minimum ₹${VeloceBackendBridge.MIN_WITHDRAW_INR}`;
@@ -1644,7 +1672,6 @@
         }).join("");
       }
 
-      // Profile
       document.getElementById("profName").textContent = currentUser.name || "Complete";
       document.getElementById("profEmail").textContent = currentUser.email;
       document.getElementById("profPhone").textContent = currentUser.phone;
@@ -1686,12 +1713,7 @@
 
     function claimReferralReward() {
       try {
-        if (currentUser.claimedRef) {
-          showToast("Referral bonus already claimed on this account");
-          return;
-        }
-        currentUser = VeloceBackendBridge.mutateCoins(currentUser.id, 50, "Refer VELOCE bonus");
-        currentUser.claimedRef = true;
+        currentUser = VeloceBackendBridge.claimReferralOnce(currentUser.id);
         renderAuthenticatedApp();
         showToast("+50 coins referral bonus credited!");
       } catch (e) {
@@ -1834,7 +1856,6 @@
       logoutUser();
     }
 
-    /* Admin View Helpers */
     function renderAdminPanel() {
       if (!currentUser || currentUser.role !== "admin") return;
       const cfg = VeloceBackendBridge.getBridgeConfig();
@@ -1918,7 +1939,6 @@
       }
     }
 
-    // Boot
     (function init() {
       const existing = VeloceBackendBridge.getVerifiedSession();
       if (existing) {
