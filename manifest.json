@@ -1,24 +1,24 @@
 {
-  "name": "VELOCE — Task, Survey & Gaming Rewards",
+  "name": "VELOCE",
   "short_name": "VELOCE",
-  "description": "Earn coins with daily check-ins, ads, surveys, tasks, games, and referrals.",
-  "start_url": "https://veloce-app.github.io/veloce/",
-  "scope": "https://veloce-app.github.io/veloce/",
+  "description": "VELOCE Rewards, Wallet & Earn Web App",
+  "start_url": "./index.html",
+  "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#090d16",
-  "theme_color": "#090d16",
+  "background_color": "#09090b",
+  "theme_color": "#09090b",
   "icons": [
     {
-      "src": "./icon.png",
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='44' fill='%23111216'/%3E%3Ccircle cx='96' cy='96' r='62' fill='none' stroke='%23ffffff' stroke-width='6' stroke-opacity='0.15'/%3E%3Cpath d='M54 64 L92 134 L138 58' fill='none' stroke='%23ffffff' stroke-width='14' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='144' cy='52' r='10' fill='%23facc15'/%3E%3C/svg%3E",
       "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "any"
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
     },
     {
-      "src": "./icon.png",
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%23111216'/%3E%3Ccircle cx='256' cy='256' r='168' fill='none' stroke='%23ffffff' stroke-width='14' stroke-opacity='0.15'/%3E%3Cpath d='M144 170 L246 356 L368 154' fill='none' stroke='%23ffffff' stroke-width='36' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='384' cy='138' r='26' fill='%23facc15'/%3E%3C/svg%3E",
       "sizes": "512x512",
-      "type": "image/png",
+      "type": "image/svg+xml",
       "purpose": "any maskable"
     }
   ]
