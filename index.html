@@ -61,7 +61,6 @@
       padding-bottom: 84px;
     }
 
-    /* Auth Screen */
     .auth-wrap {
       padding: 28px 20px 40px;
       min-height: 100vh;
@@ -199,7 +198,6 @@
       cursor: pointer;
     }
 
-    /* Home Hero Banner */
     .hero-banner {
       position: relative;
       min-height: 360px;
@@ -325,7 +323,6 @@
       margin-top: 6px;
     }
 
-    /* Section below hero */
     .section {
       padding: 18px 16px 0;
     }
@@ -407,7 +404,6 @@
       white-space: nowrap;
     }
 
-    /* Earn Grid */
     .page-pad {
       padding: 20px 16px 12px;
     }
@@ -459,7 +455,6 @@
       color: var(--text-secondary);
     }
 
-    /* Wallet */
     .wallet-card {
       background: var(--bg-card);
       border: 1px solid var(--border-subtle);
@@ -547,7 +542,6 @@
       white-space: nowrap;
     }
 
-    /* Profile */
     .profile-info-card {
       background: var(--bg-card);
       border: 1px solid var(--border-subtle);
@@ -613,7 +607,6 @@
       cursor: pointer;
     }
 
-    /* Bottom Navigation */
     .bottom-nav {
       position: fixed;
       bottom: 0;
@@ -649,7 +642,6 @@
       font-weight: 700;
     }
 
-    /* Toast & Modal */
     .toast {
       position: fixed;
       top: 16px;
@@ -751,7 +743,7 @@
         </svg>
         <div>
           <div class="brand-title">VELOCE</div>
-          <div class="brand-sub">Hardened Auth &amp; Reward Ledger Bridge</div>
+          <div class="brand-sub">Hardened Auth &amp; Supabase Ledger Bridge</div>
         </div>
       </div>
 
@@ -786,7 +778,7 @@
       </form>
 
       <div class="card" style="font-size:12px;color:var(--text-secondary);line-height:1.5;">
-        <strong style="color:#fff;">Security Active:</strong> PBKDF2-SHA256 password hashing, per-user salt, brute-force lockout protection, session token validation, and isolated <code>veloce_</code> bridge storage.
+        <strong style="color:#fff;">Security Active:</strong> PBKDF2-SHA256 hashing, brute-force lockout protection, session token validation, and Supabase REST sync.
       </div>
     </div>
 
@@ -795,7 +787,6 @@
       <!-- HOME TAB -->
       <section id="tab-home">
         <div class="hero-banner">
-          <!-- Fallback SVG graphic if external image is offline -->
           <svg class="hero-bg-fallback" viewBox="0 0 600 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
             <defs>
               <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
@@ -809,7 +800,6 @@
             <path d="M0 370 Q180 280 340 330 T600 250 L600 520 L0 520 Z" fill="#111115"/>
           </svg>
 
-          <!-- Copyright-free B&W landscape/sky hero photo -->
           <img
             class="hero-bg-img"
             src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=900&q=80"
@@ -887,7 +877,6 @@
       <section id="tab-earn" class="page-pad hidden">
         <div class="page-title">Earn</div>
         <div class="page-sub">Every way to earn, all in one place.</div>
-
         <div id="earnGrid" class="earn-grid"></div>
       </section>
 
@@ -986,16 +975,19 @@
         <button class="btn-danger-outline" onclick="deleteAccount()">Delete account</button>
       </section>
 
-      <!-- DEDICATED ADMIN PANEL TAB (Admin Email Only) -->
+      <!-- DEDICATED ADMIN PANEL TAB -->
       <section id="tab-admin" class="page-pad hidden">
         <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px;">
           <div class="page-title" style="margin-bottom:0;">Admin Panel</div>
           <span class="badge badge-admin">ADMIN ONLY</span>
         </div>
-        <div class="page-sub">Manage users, coins, payouts &amp; backend bridge</div>
+        <div class="page-sub">Manage users, coins, payouts &amp; Supabase bridge</div>
 
         <div class="card" style="margin-bottom:14px;">
-          <div style="font-size:14px;font-weight:700;margin-bottom:10px;">Backend Bridge Config</div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+            <span style="font-size:14px;font-weight:700;">Backend Bridge Config</span>
+            <span id="bridgeSyncStatus" class="badge badge-pend">LOCAL + READY</span>
+          </div>
           <div class="field">
             <label>Bridge Endpoint / Supabase URL</label>
             <input id="bridgeUrlInput" class="input" type="text" placeholder="https://your-project.supabase.co" />
@@ -1005,6 +997,10 @@
             <input id="bridgeKeyInput" class="input" type="password" placeholder="sb_publishable_..." />
           </div>
           <button class="btn-primary" onclick="saveBridgeConfig()">Save Bridge Config</button>
+          <div class="mini-row">
+            <button class="btn-secondary" onclick="syncNowToSupabase()">Sync to Supabase Now</button>
+            <button class="btn-secondary" onclick="pullFromSupabase()">Pull from Supabase</button>
+          </div>
         </div>
 
         <div class="card" style="margin-bottom:14px;">
@@ -1088,7 +1084,7 @@
 
   <script>
     /* =========================================================================
-       BACKEND BRIDGE LAYER (Hardened Security, Auth, Ledger & External Sync)
+       BACKEND BRIDGE LAYER (PBKDF2 Security + Local Ledger + Supabase REST)
        ========================================================================= */
     const VeloceBackendBridge = (() => {
       const ADMIN_EMAIL = "adheeb064@gmail.com";
@@ -1164,6 +1160,128 @@
           256
         );
         return Array.from(new Uint8Array(derivedBits), b => b.toString(16).padStart(2, "0")).join("");
+      }
+
+      function getBridgeConfig() {
+        const saved = readJson(KEYS.bridgeCfg, null);
+        return {
+          url: (saved?.url || DEFAULT_BRIDGE_URL).replace(/\/+$/, ""),
+          apiKey: saved?.apiKey || ""
+        };
+      }
+
+      function hasSupabaseReady() {
+        const cfg = getBridgeConfig();
+        return Boolean(cfg.url && cfg.url.startsWith("https://") && cfg.apiKey && cfg.apiKey.length > 10);
+      }
+
+      async function sbRequest(path, method = "GET", body = null) {
+        const cfg = getBridgeConfig();
+        if (!cfg.url || !cfg.apiKey) return { ok: false, skipped: true };
+        const res = await fetch(`${cfg.url}/rest/v1/${path}`, {
+          method,
+          headers: {
+            "apikey": cfg.apiKey,
+            "Authorization": `Bearer ${cfg.apiKey}`,
+            "Content-Type": "application/json",
+            "Prefer": "resolution=merge-duplicates,return=representation"
+          },
+          body: body ? JSON.stringify(body) : undefined
+        });
+        const text = await res.text();
+        let data = null;
+        try { data = text ? JSON.parse(text) : null; } catch { data = text; }
+        return { ok: res.ok, status: res.status, data };
+      }
+
+      async function pushUserToSupabase(user, latestTx = null, latestPayout = null) {
+        if (!hasSupabaseReady() || !user) return { ok: false, skipped: true };
+        try {
+          await sbRequest("wallets?on_conflict=user_id", "POST", [{
+            user_id: user.id,
+            email: user.email,
+            name: user.name,
+            phone: user.phone,
+            location: user.location,
+            public_id: user.publicId,
+            coins: user.coins,
+            claimed_ref: Boolean(user.claimedRef),
+            bank_account: user.bankAccount,
+            updated_at: new Date().toISOString()
+          }]);
+
+          if (latestTx) {
+            await sbRequest("coin_ledger?on_conflict=id", "POST", [{
+              id: latestTx.id,
+              user_id: user.id,
+              title: latestTx.title,
+              delta_coins: latestTx.deltaCoins,
+              date_label: latestTx.dateLabel
+            }]);
+          }
+
+          if (latestPayout) {
+            await sbRequest("payout_requests?on_conflict=id", "POST", [{
+              id: latestPayout.id,
+              user_id: user.id,
+              user_email: user.email,
+              amount_inr: latestPayout.amountInr,
+              coins_used: latestPayout.coinsUsed,
+              bank_holder: latestPayout.bankHolder,
+              bank_account: latestPayout.bankAccount,
+              ifsc: latestPayout.ifsc,
+              status: latestPayout.status
+            }]);
+          }
+
+          return { ok: true };
+        } catch (err) {
+          return { ok: false, error: err.message };
+        }
+      }
+
+      async function syncAllLocalUsersToSupabase() {
+        if (!hasSupabaseReady()) {
+          throw new Error("Enter Bridge Public Key first and click Save Bridge Config.");
+        }
+        const users = readJson(KEYS.users, []);
+        for (const u of users) {
+          const res = await pushUserToSupabase(u, (u.activity || [])[0] || null, (u.payouts || [])[0] || null);
+          if (!res.ok && !res.skipped) {
+            throw new Error(res.error || `Supabase HTTP ${res.status}. Check SQL tables.`);
+          }
+        }
+        return users.length;
+      }
+
+      async function pullWalletsFromSupabase() {
+        if (!hasSupabaseReady()) {
+          throw new Error("Enter Bridge Public Key first and click Save Bridge Config.");
+        }
+        const res = await sbRequest("wallets?select=*");
+        if (!res.ok) {
+          throw new Error(`Could not read wallets table (HTTP ${res.status}).`);
+        }
+        const remoteRows = Array.isArray(res.data) ? res.data : [];
+        const localUsers = readJson(KEYS.users, []);
+        const byId = new Map(localUsers.map(u => [u.id, u]));
+
+        for (const r of remoteRows) {
+          const existing = byId.get(r.user_id);
+          if (existing) {
+            byId.set(r.user_id, {
+              ...existing,
+              name: r.name || existing.name,
+              phone: r.phone || existing.phone,
+              location: r.location || existing.location,
+              coins: typeof r.coins === "number" ? r.coins : existing.coins,
+              claimedRef: typeof r.claimed_ref === "boolean" ? r.claimed_ref : existing.claimedRef,
+              bankAccount: r.bank_account || existing.bankAccount
+            });
+          }
+        }
+        writeJson(KEYS.users, Array.from(byId.values()));
+        return remoteRows.length;
       }
 
       function checkLockout(email) {
@@ -1252,6 +1370,13 @@
         const passwordHash = await hashPassword(password, salt);
         const handlePrefix = (cleanPhone.replace(/[^\d]/g, "") || cleanEmail.split("@")[0]).slice(0, 18);
 
+        const initTx = {
+          id: "tx_" + randomHex(6),
+          title: "Account created",
+          deltaCoins: 0,
+          dateLabel: new Date().toLocaleDateString("en-GB", { day: "numeric", month: "short" })
+        };
+
         const newUser = {
           id: "usr_" + randomHex(8),
           name: cleanName,
@@ -1264,14 +1389,7 @@
           passwordHash,
           coins: 0,
           bankAccount: null,
-          activity: [
-            {
-              id: "tx_" + randomHex(6),
-              title: "Account created",
-              deltaCoins: 0,
-              dateLabel: new Date().toLocaleDateString("en-GB", { day: "numeric", month: "short" })
-            }
-          ],
+          activity: [initTx],
           payouts: [],
           claimedRef: false,
           createdAt: new Date().toISOString()
@@ -1280,6 +1398,7 @@
         users.push(newUser);
         writeJson(KEYS.users, users);
         createSessionToken(newUser.id, newUser.email);
+        pushUserToSupabase(newUser, initTx, null).catch(() => {});
         return newUser;
       }
 
@@ -1311,6 +1430,7 @@
         user.role = user.email === ADMIN_EMAIL ? "admin" : "member";
         writeJson(KEYS.users, users);
         createSessionToken(user.id, user.email);
+        pushUserToSupabase(user, null, null).catch(() => {});
         return user;
       }
 
@@ -1333,10 +1453,11 @@
         if (!Number.isInteger(delta) || delta === 0) {
           throw new Error("Coin change must be a non-zero integer.");
         }
-        return updateUserRecord(userId, u => {
+        let createdTx = null;
+        const updated = updateUserRecord(userId, u => {
           const nextCoins = u.coins + delta;
           if (nextCoins < 0) throw new Error("Insufficient coin balance.");
-          const tx = {
+          createdTx = {
             id: "tx_" + randomHex(6),
             title: sanitizeText(title, 80),
             deltaCoins: delta,
@@ -1345,17 +1466,20 @@
           return {
             ...u,
             coins: nextCoins,
-            activity: [tx, ...(u.activity || [])].slice(0, 50)
+            activity: [createdTx, ...(u.activity || [])].slice(0, 50)
           };
         });
+        pushUserToSupabase(updated, createdTx, null).catch(() => {});
+        return updated;
       }
 
       function claimReferralOnce(userId) {
-        return updateUserRecord(userId, u => {
+        let createdTx = null;
+        const updated = updateUserRecord(userId, u => {
           if (u.claimedRef) {
             throw new Error("Referral bonus already claimed on this account");
           }
-          const tx = {
+          createdTx = {
             id: "tx_" + randomHex(6),
             title: "Refer VELOCE bonus",
             deltaCoins: 50,
@@ -1365,9 +1489,11 @@
             ...u,
             claimedRef: true,
             coins: u.coins + 50,
-            activity: [tx, ...(u.activity || [])].slice(0, 50)
+            activity: [createdTx, ...(u.activity || [])].slice(0, 50)
           };
         });
+        pushUserToSupabase(updated, createdTx, null).catch(() => {});
+        return updated;
       }
 
       function requestWithdraw(userId, amountInr) {
@@ -1376,16 +1502,17 @@
           throw new Error(`Minimum withdrawal is ₹${MIN_WITHDRAW_INR}.`);
         }
         const coinsNeeded = Math.round(amt * COINS_PER_INR);
-        return updateUserRecord(userId, u => {
+        let payoutEntry = null;
+        let createdTx = null;
+        const updated = updateUserRecord(userId, u => {
           if (!u.bankAccount || !u.bankAccount.accountNo) {
             throw new Error("Please add your bank account details first.");
           }
           if (u.coins < coinsNeeded) {
             throw new Error("Insufficient coins for this withdrawal.");
           }
-          const payoutId = "po_" + randomHex(6);
-          const payoutEntry = {
-            id: payoutId,
+          payoutEntry = {
+            id: "po_" + randomHex(6),
             userId: u.id,
             userEmail: u.email,
             amountInr: amt,
@@ -1396,7 +1523,7 @@
             status: "pending",
             createdAt: new Date().toISOString()
           };
-          const tx = {
+          createdTx = {
             id: "tx_" + randomHex(6),
             title: `Withdraw request (₹${amt.toFixed(2)})`,
             deltaCoins: -coinsNeeded,
@@ -1406,9 +1533,11 @@
             ...u,
             coins: u.coins - coinsNeeded,
             payouts: [payoutEntry, ...(u.payouts || [])],
-            activity: [tx, ...(u.activity || [])].slice(0, 50)
+            activity: [createdTx, ...(u.activity || [])].slice(0, 50)
           };
         });
+        pushUserToSupabase(updated, createdTx, payoutEntry).catch(() => {});
+        return updated;
       }
 
       function setBankAccount(userId, { holder, accountNo, ifsc }) {
@@ -1418,16 +1547,20 @@
         if (!h || acc.length < 6 || code.length < 4) {
           throw new Error("Please provide valid bank holder name, account number, and IFSC.");
         }
-        return updateUserRecord(userId, u => ({
+        const updated = updateUserRecord(userId, u => ({
           ...u,
           bankAccount: { holder: h, accountNo: acc, ifsc: code }
         }));
+        pushUserToSupabase(updated, null, null).catch(() => {});
+        return updated;
       }
 
       function setLocation(userId, location) {
         const loc = sanitizeText(location, 60);
         if (!loc) throw new Error("Location cannot be empty.");
-        return updateUserRecord(userId, u => ({ ...u, location: loc }));
+        const updated = updateUserRecord(userId, u => ({ ...u, location: loc }));
+        pushUserToSupabase(updated, null, null).catch(() => {});
+        return updated;
       }
 
       function deleteUserAccount(userId) {
@@ -1435,6 +1568,9 @@
         const filtered = users.filter(u => u.id !== userId);
         writeJson(KEYS.users, filtered);
         localStorage.removeItem(KEYS.session);
+        if (hasSupabaseReady()) {
+          sbRequest(`wallets?user_id=eq.${encodeURIComponent(userId)}`, "DELETE").catch(() => {});
+        }
       }
 
       function adminGetAllUsers(actor) {
@@ -1450,45 +1586,44 @@
       function adminDecidePayout(actor, targetUserId, payoutId, decision) {
         assertAdmin(actor);
         if (!["approved", "rejected"].includes(decision)) throw new Error("Invalid decision.");
-        return updateUserRecord(targetUserId, u => {
+        let decidedPayout = null;
+        let refundTx = null;
+        const updated = updateUserRecord(targetUserId, u => {
           let refundCoins = 0;
           const payouts = (u.payouts || []).map(p => {
             if (p.id === payoutId && p.status === "pending") {
               if (decision === "rejected") refundCoins = p.coinsUsed;
-              return { ...p, status: decision };
+              decidedPayout = { ...p, status: decision };
+              return decidedPayout;
             }
             return p;
           });
           const nextCoins = u.coins + refundCoins;
-          const activity = refundCoins > 0
-            ? [{
-                id: "tx_" + randomHex(6),
-                title: "Withdrawal rejected (coins refunded)",
-                deltaCoins: refundCoins,
-                dateLabel: new Date().toLocaleDateString("en-GB", { day: "numeric", month: "short" })
-              }, ...(u.activity || [])]
-            : (u.activity || []);
+          let activity = u.activity || [];
+          if (refundCoins > 0) {
+            refundTx = {
+              id: "tx_" + randomHex(6),
+              title: "Withdrawal rejected (coins refunded)",
+              deltaCoins: refundCoins,
+              dateLabel: new Date().toLocaleDateString("en-GB", { day: "numeric", month: "short" })
+            };
+            activity = [refundTx, ...activity];
+          }
           return { ...u, coins: nextCoins, payouts, activity: activity.slice(0, 50) };
         });
+        pushUserToSupabase(updated, refundTx, decidedPayout).catch(() => {});
+        return updated;
       }
 
       function saveBridgeConfig(actor, url, apiKey) {
         assertAdmin(actor);
         const cfg = {
-          url: sanitizeText(url, 200) || DEFAULT_BRIDGE_URL,
+          url: sanitizeText(url, 200).replace(/\/+$/, "") || DEFAULT_BRIDGE_URL,
           apiKey: sanitizeText(apiKey, 250),
           updatedAt: new Date().toISOString()
         };
         writeJson(KEYS.bridgeCfg, cfg);
         return cfg;
-      }
-
-      function getBridgeConfig() {
-        const saved = readJson(KEYS.bridgeCfg, null);
-        return {
-          url: saved?.url || DEFAULT_BRIDGE_URL,
-          apiKey: saved?.apiKey || ""
-        };
       }
 
       return {
@@ -1509,7 +1644,10 @@
         adminAdjustUserCoins,
         adminDecidePayout,
         saveBridgeConfig,
-        getBridgeConfig
+        getBridgeConfig,
+        hasSupabaseReady,
+        syncAllLocalUsersToSupabase,
+        pullWalletsFromSupabase
       };
     })();
 
@@ -1545,7 +1683,7 @@
       el.textContent = msg;
       el.style.display = "block";
       clearTimeout(showToast._t);
-      showToast._t = setTimeout(() => { el.style.display = "none"; }, 2600);
+      showToast._t = setTimeout(() => { el.style.display = "none"; }, 2800);
     }
 
     function openModal(html) {
@@ -1694,7 +1832,7 @@
           <button class="link-muted" onclick="closeModal()">Close</button>
         </div>
         <p style="font-size:13px;color:var(--text-secondary);margin-bottom:14px;">
-          No live partner campaign is queued for <strong>${escapeHtml(key)}</strong> right now. You can test a demo reward (+${reward} coins) or add tasks from Admin Panel.
+          No live partner campaign is queued for <strong>${escapeHtml(key)}</strong> right now. You can test a demo reward (+${reward} coins).
         </p>
         <button class="btn-primary" onclick="claimDemoTask('${escapeHtml(key)}', ${reward})">Claim Demo +${reward} Coins</button>
       `);
@@ -1844,7 +1982,7 @@
           <button class="link-muted" onclick="closeModal()">Cancel</button>
         </div>
         <p style="font-size:13px;color:var(--text-secondary);margin-bottom:14px;">
-          This will permanently remove your local VELOCE account and balance.
+          This will permanently remove your VELOCE account and balance.
         </p>
         <button class="btn-danger-outline" onclick="confirmDeleteAccount()">Confirm Delete</button>
       `);
@@ -1861,6 +1999,15 @@
       const cfg = VeloceBackendBridge.getBridgeConfig();
       document.getElementById("bridgeUrlInput").value = cfg.url || "";
       document.getElementById("bridgeKeyInput").value = cfg.apiKey || "";
+
+      const statusBadge = document.getElementById("bridgeSyncStatus");
+      if (VeloceBackendBridge.hasSupabaseReady()) {
+        statusBadge.textContent = "SUPABASE READY";
+        statusBadge.className = "badge badge-ok";
+      } else {
+        statusBadge.textContent = "KEY NEEDED";
+        statusBadge.className = "badge badge-pend";
+      }
 
       const users = VeloceBackendBridge.adminGetAllUsers(currentUser);
       const sel = document.getElementById("adminUserSelect");
@@ -1910,7 +2057,27 @@
           document.getElementById("bridgeUrlInput").value,
           document.getElementById("bridgeKeyInput").value
         );
+        renderAdminPanel();
         showToast("Backend bridge configuration saved");
+      } catch (e) {
+        showToast(e.message);
+      }
+    }
+
+    async function syncNowToSupabase() {
+      try {
+        const count = await VeloceBackendBridge.syncAllLocalUsersToSupabase();
+        showToast(`Synced ${count} user(s) to Supabase`);
+      } catch (e) {
+        showToast(e.message);
+      }
+    }
+
+    async function pullFromSupabase() {
+      try {
+        const count = await VeloceBackendBridge.pullWalletsFromSupabase();
+        renderAuthenticatedApp();
+        showToast(`Pulled ${count} wallet(s) from Supabase`);
       } catch (e) {
         showToast(e.message);
       }
