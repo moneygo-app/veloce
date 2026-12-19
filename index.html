@@ -67,7 +67,7 @@
       display: flex;
       flex-direction: column;
       justify-content: center;
-      gap: 20px;
+      gap: 18px;
     }
 
     .brand-mark {
@@ -146,6 +146,92 @@
 
     .input:focus, .select:focus {
       border-color: var(--border-strong);
+    }
+
+    .captcha-box {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+
+    .captcha-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .captcha-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: 0.28em;
+      color: var(--accent-gold);
+      background: #0d0d11;
+      border: 1px dashed rgba(250, 204, 21, 0.45);
+      padding: 7px 12px;
+      border-radius: 10px;
+      user-select: none;
+    }
+
+    .captcha-refresh {
+      background: var(--bg-card);
+      color: var(--text-primary);
+      border: 1px solid var(--border-subtle);
+      border-radius: 9px;
+      padding: 7px 11px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .consent-group {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-bottom: 14px;
+    }
+
+    .consent-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      font-size: 12px;
+      color: var(--text-secondary);
+      line-height: 1.45;
+      cursor: pointer;
+    }
+
+    .consent-item input[type="checkbox"] {
+      margin-top: 2px;
+      accent-color: #ffffff;
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+    }
+
+    .doc-link {
+      color: #ffffff;
+      text-decoration: underline;
+      background: none;
+      border: none;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .legal-links-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-subtle);
     }
 
     .btn-primary {
@@ -227,6 +313,13 @@
       object-fit: cover;
       z-index: 1;
       filter: grayscale(100%) contrast(1.12) brightness(0.85);
+      transition: opacity 0.65s ease, transform 1.2s ease;
+      opacity: 1;
+    }
+
+    .hero-bg-img.is-fading {
+      opacity: 0;
+      transform: scale(1.03);
     }
 
     .hero-scrim {
@@ -694,6 +787,16 @@
       margin-bottom: 12px;
     }
 
+    .legal-copy {
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    .legal-copy p {
+      margin-bottom: 10px;
+    }
+
     .badge {
       display: inline-block;
       padding: 3px 8px;
@@ -774,11 +877,49 @@
           <input id="authPassword" class="input" type="password" required placeholder="••••••••" minlength="8" maxlength="128" />
         </div>
 
+        <!-- Number Captcha Gate -->
+        <div class="captcha-box">
+          <div class="captcha-top">
+            <span style="font-size:12px;color:var(--text-secondary);font-weight:600;">Captcha Unlock</span>
+            <div style="display:flex;align-items:center;gap:8px;">
+              <span id="authCaptchaCode" class="captcha-code">000000</span>
+              <button type="button" class="captcha-refresh" onclick="refreshAuthCaptcha()">Refresh</button>
+            </div>
+          </div>
+          <input id="authCaptchaInput" class="input" type="text" inputmode="numeric" pattern="[0-9]*" placeholder="Enter captcha numbers to unlock" maxlength="8" required />
+        </div>
+
+        <!-- Mandatory Consent Checkboxes (Both Login & Sign Up) -->
+        <div class="consent-group">
+          <label class="consent-item">
+            <input id="chkPolicyTerms" type="checkbox" required />
+            <span>
+              I agree to the
+              <button type="button" class="doc-link" onclick="openLegalModal('privacy')">Privacy Policy</button>
+              and
+              <button type="button" class="doc-link" onclick="openLegalModal('terms')">Terms &amp; Conditions</button>.
+            </span>
+          </label>
+          <label class="consent-item">
+            <input id="chkSecurityAbout" type="checkbox" required />
+            <span>
+              I acknowledge Privacy &amp; Security controls and have read
+              <button type="button" class="doc-link" onclick="openLegalModal('about')">About Us</button>.
+            </span>
+          </label>
+        </div>
+
         <button id="authSubmitBtn" type="submit" class="btn-primary">Sign In</button>
+
+        <div class="legal-links-row">
+          <button type="button" class="doc-link" onclick="openLegalModal('privacy')">Privacy Policy</button>
+          <button type="button" class="doc-link" onclick="openLegalModal('terms')">Terms &amp; Conditions</button>
+          <button type="button" class="doc-link" onclick="openLegalModal('about')">About Us</button>
+        </div>
       </form>
 
       <div class="card" style="font-size:12px;color:var(--text-secondary);line-height:1.5;">
-        <strong style="color:#fff;">Security Active:</strong> PBKDF2-SHA256 hashing, brute-force lockout protection, session token validation, and Supabase REST sync.
+        <strong style="color:#fff;">Security Active:</strong> PBKDF2-SHA256 hashing, number captcha gate, brute-force lockout protection, session token validation, and Supabase REST sync.
       </div>
     </div>
 
@@ -801,6 +942,7 @@
           </svg>
 
           <img
+            id="heroBannerImg"
             class="hero-bg-img"
             src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=900&q=80"
             alt="VELOCE monochrome hero"
@@ -903,7 +1045,7 @@
               <polygon points="12 2 20 7 4 7"/>
             </svg>
             <div>
-              <div style="font-size:15px;font-weight:700;">Bank account</div>
+              <div id="payoutMethodLabel" style="font-size:15px;font-weight:700;">Payout method</div>
               <div id="bankSummary" style="font-size:12px;color:var(--text-secondary);">Not added yet</div>
             </div>
           </div>
@@ -964,8 +1106,11 @@
         </div>
 
         <div class="action-stack">
-          <button class="action-btn-row" onclick="logoutUser()">Logout</button>
-          <button class="action-btn-row" onclick="openBankModal()">Bank account for payouts</button>
+          <button class="action-btn-row" onclick="openLogoutCaptchaModal()">Logout</button>
+          <button class="action-btn-row" onclick="openBankModal()">Payout methods (Bank / UPI / Cards)</button>
+          <button class="action-btn-row" onclick="openLegalModal('privacy')">Privacy Policy</button>
+          <button class="action-btn-row" onclick="openLegalModal('terms')">Terms &amp; Conditions</button>
+          <button class="action-btn-row" onclick="openLegalModal('about')">About Us</button>
           <button class="action-btn-row" onclick="openSupportModal()">Help &amp; support</button>
           <button id="openAdminBtn" class="action-btn-row hidden" onclick="navigateTab('admin')" style="border-color:rgba(250,204,21,0.35);color:#fde047;">
             Open Admin Panel
@@ -1505,27 +1650,31 @@
         let payoutEntry = null;
         let createdTx = null;
         const updated = updateUserRecord(userId, u => {
-          if (!u.bankAccount || !u.bankAccount.accountNo) {
-            throw new Error("Please add your bank account details first.");
+          const pm = u.bankAccount;
+          if (!pm || !pm.accountNo) {
+            throw new Error("Please add your payout method first.");
           }
           if (u.coins < coinsNeeded) {
             throw new Error("Insufficient coins for this withdrawal.");
           }
+          const methodLabel = pm.methodLabel || pm.method || "Bank Account";
           payoutEntry = {
             id: "po_" + randomHex(6),
             userId: u.id,
             userEmail: u.email,
             amountInr: amt,
             coinsUsed: coinsNeeded,
-            bankHolder: u.bankAccount.holder,
-            bankAccount: u.bankAccount.accountNo,
-            ifsc: u.bankAccount.ifsc,
+            method: pm.method || "bank",
+            methodLabel,
+            bankHolder: pm.holder,
+            bankAccount: pm.accountNo,
+            ifsc: pm.ifsc || methodLabel,
             status: "pending",
             createdAt: new Date().toISOString()
           };
           createdTx = {
             id: "tx_" + randomHex(6),
-            title: `Withdraw request (₹${amt.toFixed(2)})`,
+            title: `Withdraw via ${methodLabel} (₹${amt.toFixed(2)})`,
             deltaCoins: -coinsNeeded,
             dateLabel: new Date().toLocaleDateString("en-GB", { day: "numeric", month: "short" })
           };
@@ -1540,16 +1689,38 @@
         return updated;
       }
 
-      function setBankAccount(userId, { holder, accountNo, ifsc }) {
+      function setBankAccount(userId, { method, holder, accountNo, ifsc }) {
+        const methodMap = {
+          bank: "Bank Account",
+          upi: "UPI",
+          phonepe: "PhonePe",
+          paytm: "Paytm",
+          gpay: "Google Pay",
+          amazon_gift: "Amazon Gift Card",
+          flipkart_gift: "Flipkart Gift Card"
+        };
+        const mKey = methodMap[method] ? method : "bank";
+        const methodLabel = methodMap[mKey];
         const h = sanitizeText(holder, 80);
-        const acc = sanitizeText(accountNo, 30);
-        const code = sanitizeText(ifsc, 20).toUpperCase();
-        if (!h || acc.length < 6 || code.length < 4) {
-          throw new Error("Please provide valid bank holder name, account number, and IFSC.");
+        const acc = sanitizeText(accountNo, 60);
+        const code = sanitizeText(ifsc || methodLabel, 24).toUpperCase();
+
+        if (!h || acc.length < 4) {
+          throw new Error("Please provide valid recipient/holder name and account/UPI/email details.");
         }
+        if (mKey === "bank" && code.length < 4) {
+          throw new Error("Please provide a valid IFSC code for Bank Account.");
+        }
+
         const updated = updateUserRecord(userId, u => ({
           ...u,
-          bankAccount: { holder: h, accountNo: acc, ifsc: code }
+          bankAccount: {
+            method: mKey,
+            methodLabel,
+            holder: h,
+            accountNo: acc,
+            ifsc: code
+          }
         }));
         pushUserToSupabase(updated, null, null).catch(() => {});
         return updated;
@@ -1652,11 +1823,25 @@
     })();
 
     /* =========================================================================
-       FRONTEND VIEW LAYER
+       FRONTEND VIEW LAYER + CAPTCHA + LEGAL + SMOOTH PHOTO ROTATOR
        ========================================================================= */
     let currentUser = null;
     let currentTab = "home";
     let authMode = "login";
+    let currentAuthCaptcha = "";
+    let currentLogoutCaptcha = "";
+    let photoRotatorTimer = null;
+
+    const HERO_PHOTOS = [
+      "https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=900&q=80",
+      "https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=900&q=80",
+      "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=900&q=80",
+      "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=80",
+      "https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=900&q=80"
+    ];
+
+    const PHOTO_USAGE_KEY = "veloce_hero_photo_usage_v1";
+    const PHOTO_ROTATE_INTERVAL_MS = 20 * 60 * 1000; // 20 minutes (within 15-30 min)
 
     const EARN_CATEGORIES = [
       { key: "Videos", status: "None right now", reward: 20, svg: `<svg width="34" height="34" viewBox="0 0 36 36" fill="none"><rect x="4" y="8" width="28" height="20" rx="5" fill="#27272a" stroke="#a1a1aa" stroke-width="1.6"/><polygon points="15,13 23,18 15,23" fill="#facc15"/></svg>` },
@@ -1668,6 +1853,83 @@
       { key: "Offers", status: "None right now", reward: 35, svg: `<svg width="34" height="34" viewBox="0 0 36 36" fill="none"><rect x="7" y="8" width="22" height="20" rx="5" fill="#312e81" fill-opacity="0.55" stroke="#a5b4fc" stroke-width="1.6"/><circle cx="14" cy="15" r="2" fill="#ffffff"/><circle cx="22" cy="21" r="2" fill="#ffffff"/><line x1="22" y1="14" x2="14" y2="22" stroke="#ffffff" stroke-width="1.6"/></svg>` },
       { key: "Refer & earn", status: "50 coins", reward: 50, svg: `<svg width="34" height="34" viewBox="0 0 36 36" fill="none"><rect x="11" y="9" width="14" height="19" rx="5" fill="#422006" fill-opacity="0.65" stroke="#facc15" stroke-width="1.6"/><rect x="13" y="6" width="10" height="4" rx="1.5" fill="#facc15"/></svg>` }
     ];
+
+    function generateNumberCaptcha(length = 6) {
+      const arr = new Uint32Array(length);
+      crypto.getRandomValues(arr);
+      return Array.from(arr, n => String(n % 10)).join("");
+    }
+
+    function refreshAuthCaptcha() {
+      currentAuthCaptcha = generateNumberCaptcha(6);
+      const codeEl = document.getElementById("authCaptchaCode");
+      const inpEl = document.getElementById("authCaptchaInput");
+      if (codeEl) codeEl.textContent = currentAuthCaptcha;
+      if (inpEl) inpEl.value = "";
+    }
+
+    function refreshLogoutCaptcha() {
+      currentLogoutCaptcha = generateNumberCaptcha(6);
+      const codeEl = document.getElementById("logoutCaptchaCode");
+      const inpEl = document.getElementById("logoutCaptchaInput");
+      if (codeEl) codeEl.textContent = currentLogoutCaptcha;
+      if (inpEl) inpEl.value = "";
+    }
+
+    function getDailyPhotoUsage() {
+      const day = new Date().toISOString().slice(0, 10);
+      try {
+        const parsed = JSON.parse(localStorage.getItem(PHOTO_USAGE_KEY) || "{}");
+        if (parsed.day === day && parsed.counts && typeof parsed.counts === "object") {
+          return { day, counts: parsed.counts, lastUrl: parsed.lastUrl || "" };
+        }
+      } catch {}
+      return { day, counts: {}, lastUrl: "" };
+    }
+
+    function saveDailyPhotoUsage(usage) {
+      localStorage.setItem(PHOTO_USAGE_KEY, JSON.stringify(usage));
+    }
+
+    function rotateHeroPhotoSmooth(forceCount = true) {
+      const img = document.getElementById("heroBannerImg");
+      if (!img) return;
+
+      const usage = getDailyPhotoUsage();
+      const eligible = HERO_PHOTOS.filter(url => (usage.counts[url] || 0) < 3);
+
+      let chosen = "";
+      if (eligible.length > 0) {
+        const nonRepeat = eligible.filter(url => url !== usage.lastUrl);
+        const pool = nonRepeat.length > 0 ? nonRepeat : eligible;
+        chosen = pool[Math.floor(Math.random() * pool.length)];
+      } else {
+        // Daily cap (3 per photo) reached for all photos; keep rotating without incrementing past 3
+        const nonRepeat = HERO_PHOTOS.filter(url => url !== usage.lastUrl);
+        const pool = nonRepeat.length > 0 ? nonRepeat : HERO_PHOTOS;
+        chosen = pool[Math.floor(Math.random() * pool.length)];
+      }
+
+      if (forceCount && eligible.length > 0) {
+        usage.counts[chosen] = (usage.counts[chosen] || 0) + 1;
+      }
+      usage.lastUrl = chosen;
+      saveDailyPhotoUsage(usage);
+
+      img.style.display = "block";
+      img.classList.add("is-fading");
+      setTimeout(() => {
+        img.src = chosen;
+        img.onload = () => img.classList.remove("is-fading");
+        setTimeout(() => img.classList.remove("is-fading"), 450);
+      }, 320);
+    }
+
+    function startHeroPhotoRotator() {
+      if (photoRotatorTimer) clearInterval(photoRotatorTimer);
+      rotateHeroPhotoSmooth(true);
+      photoRotatorTimer = setInterval(() => rotateHeroPhotoSmooth(true), PHOTO_ROTATE_INTERVAL_MS);
+    }
 
     function escapeHtml(str) {
       return String(str ?? "")
@@ -1695,12 +1957,50 @@
       document.getElementById("modalBackdrop").classList.remove("open");
     }
 
+    function openLegalModal(docKey) {
+      const docs = {
+        privacy: {
+          title: "Privacy Policy",
+          body: `
+            <p><strong>VELOCE</strong> respects your privacy and protects your account information using client-side PBKDF2-SHA256 password hashing, brute-force lockout controls, and encrypted transport over HTTPS.</p>
+            <p>We store your profile details, wallet balances, coin ledger entries, and payout preferences solely to operate your account and synchronize records with Supabase.</p>
+            <p>We never sell personal data to third-party brokers. You may request account deletion at any time from your Profile tab.</p>
+          `
+        },
+        terms: {
+          title: "Terms & Conditions",
+          body: `
+            <p>By accessing <strong>VELOCE</strong>, you agree to complete number captcha verification, maintain accurate payout details, and avoid automated or abusive activity.</p>
+            <p>Coins have promotional/reward accounting value at 10 coins = ₹1.00. Minimum withdrawal is ₹100.00, subject to verification and admin approval.</p>
+            <p>Rejected withdrawals automatically refund the corresponding coin balance to your wallet ledger.</p>
+          `
+        },
+        about: {
+          title: "About Us",
+          body: `
+            <p><strong>VELOCE</strong> is a lightweight Progressive Web Application built for smart reward tracking, transparent coin ledgers, and flexible payout workflows.</p>
+            <p>Supported payout destinations include Bank Account, UPI, PhonePe, Paytm, Google Pay, Amazon Gift Card, and Flipkart Gift Card.</p>
+            <p>Support &amp; Admin Contact: <strong>${escapeHtml(VeloceBackendBridge.ADMIN_EMAIL)}</strong>.</p>
+          `
+        }
+      };
+      const doc = docs[docKey] || docs.about;
+      openModal(`
+        <div class="modal-head">
+          <h3>${doc.title}</h3>
+          <button class="link-muted" onclick="closeModal()">Close</button>
+        </div>
+        <div class="legal-copy">${doc.body}</div>
+      `);
+    }
+
     function switchAuthMode(mode) {
       authMode = mode;
       document.getElementById("tabLogin").classList.toggle("active", mode === "login");
       document.getElementById("tabSignup").classList.toggle("active", mode === "signup");
       document.getElementById("signupExtra").classList.toggle("hidden", mode !== "signup");
       document.getElementById("authSubmitBtn").textContent = mode === "login" ? "Sign In" : "Create Account";
+      refreshAuthCaptcha();
     }
 
     async function handleAuthSubmit(e) {
@@ -1709,6 +2009,19 @@
       const password = document.getElementById("authPassword").value;
       const name = document.getElementById("authName").value;
       const phone = document.getElementById("authPhone").value;
+      const captchaInput = document.getElementById("authCaptchaInput").value.trim();
+      const chk1 = document.getElementById("chkPolicyTerms").checked;
+      const chk2 = document.getElementById("chkSecurityAbout").checked;
+
+      if (!chk1 || !chk2) {
+        showToast("Please tick both required consent checkboxes.");
+        return;
+      }
+      if (captchaInput !== currentAuthCaptcha) {
+        showToast("Incorrect captcha numbers. Please try again.");
+        refreshAuthCaptcha();
+        return;
+      }
 
       try {
         if (authMode === "signup") {
@@ -1720,8 +2033,41 @@
         }
         renderAuthenticatedApp();
       } catch (err) {
+        refreshAuthCaptcha();
         showToast(err.message || "Authentication failed");
       }
+    }
+
+    function openLogoutCaptchaModal() {
+      refreshLogoutCaptcha();
+      openModal(`
+        <div class="modal-head">
+          <h3>Confirm Logout</h3>
+          <button class="link-muted" onclick="closeModal()">Cancel</button>
+        </div>
+        <div class="captcha-box">
+          <div class="captcha-top">
+            <span style="font-size:12px;color:var(--text-secondary);font-weight:600;">Captcha Check</span>
+            <div style="display:flex;align-items:center;gap:8px;">
+              <span id="logoutCaptchaCode" class="captcha-code">${currentLogoutCaptcha}</span>
+              <button type="button" class="captcha-refresh" onclick="refreshLogoutCaptcha()">Refresh</button>
+            </div>
+          </div>
+          <input id="logoutCaptchaInput" class="input" type="text" inputmode="numeric" pattern="[0-9]*" placeholder="Enter numbers to logout" maxlength="8" />
+        </div>
+        <button class="btn-danger-outline" onclick="confirmLogoutWithCaptcha()">Verify &amp; Logout</button>
+      `);
+    }
+
+    function confirmLogoutWithCaptcha() {
+      const val = (document.getElementById("logoutCaptchaInput")?.value || "").trim();
+      if (val !== currentLogoutCaptcha) {
+        showToast("Captcha mismatch. Try again.");
+        refreshLogoutCaptcha();
+        return;
+      }
+      closeModal();
+      logoutUser();
     }
 
     function logoutUser() {
@@ -1729,6 +2075,7 @@
       currentUser = null;
       document.getElementById("mainAppView").classList.add("hidden");
       document.getElementById("authView").classList.remove("hidden");
+      refreshAuthCaptcha();
       showToast("Logged out");
     }
 
@@ -1743,6 +2090,7 @@
         const navBtn = document.getElementById("nav-" + t);
         if (navBtn) navBtn.classList.toggle("active", t === tabName);
       });
+      if (tabName === "home") rotateHeroPhotoSmooth(false);
       if (tabName === "admin") renderAdminPanel();
     }
 
@@ -1756,6 +2104,7 @@
 
       document.getElementById("authView").classList.add("hidden");
       document.getElementById("mainAppView").classList.remove("hidden");
+      startHeroPhotoRotator();
 
       const isAdmin = currentUser.role === "admin";
       document.getElementById("nav-admin").classList.toggle("hidden", !isAdmin);
@@ -1780,12 +2129,16 @@
       document.getElementById("walletCoinsSub").textContent =
         `${currentUser.coins} coins · minimum ₹${VeloceBackendBridge.MIN_WITHDRAW_INR}`;
 
+      const methodLabelEl = document.getElementById("payoutMethodLabel");
       const bankEl = document.getElementById("bankSummary");
       if (currentUser.bankAccount) {
-        const masked = "••••" + currentUser.bankAccount.accountNo.slice(-4);
-        bankEl.textContent = `${currentUser.bankAccount.holder} (${masked})`;
+        const pm = currentUser.bankAccount;
+        const masked = "••••" + String(pm.accountNo).slice(-4);
+        methodLabelEl.textContent = pm.methodLabel || "Bank account";
+        bankEl.textContent = `${pm.holder} (${masked})`;
       } else {
-        bankEl.textContent = "Not added yet";
+        methodLabelEl.textContent = "Payout method";
+        bankEl.textContent = "Bank, UPI, PhonePe, Paytm, GPay, Gift Cards";
       }
 
       const actEl = document.getElementById("activityList");
@@ -1860,13 +2213,21 @@
     }
 
     function openWithdrawModal() {
+      const pm = currentUser.bankAccount;
+      const pmSummary = pm
+        ? `${escapeHtml(pm.methodLabel || "Bank Account")} · ${escapeHtml(pm.holder)} (••••${escapeHtml(String(pm.accountNo).slice(-4))})`
+        : "No payout method saved yet";
+
       openModal(`
         <div class="modal-head">
           <h3>Withdraw Funds</h3>
           <button class="link-muted" onclick="closeModal()">Close</button>
         </div>
-        <p style="font-size:12px;color:var(--text-secondary);margin-bottom:12px;">
+        <p style="font-size:12px;color:var(--text-secondary);margin-bottom:8px;">
           Available: <strong>${formatInr(currentUser.coins)}</strong> (${currentUser.coins} coins). Minimum ₹${VeloceBackendBridge.MIN_WITHDRAW_INR}.
+        </p>
+        <p style="font-size:12px;color:var(--text-secondary);margin-bottom:12px;">
+          Method: <strong>${pmSummary}</strong>
         </p>
         <div class="field">
           <label>Amount (INR)</label>
@@ -1888,39 +2249,75 @@
       }
     }
 
+    function updateBankModalFields() {
+      const method = document.getElementById("payoutMethodSelect")?.value || "bank";
+      const accLabel = document.getElementById("payoutAccLabel");
+      const accInput = document.getElementById("bankAccInput");
+      const ifscField = document.getElementById("ifscFieldWrap");
+
+      if (!accLabel || !accInput || !ifscField) return;
+      if (method === "bank") {
+        accLabel.textContent = "Account Number";
+        accInput.placeholder = "Bank account number";
+        ifscField.classList.remove("hidden");
+      } else if (method === "upi" || method === "phonepe" || method === "paytm" || method === "gpay") {
+        accLabel.textContent = "UPI ID / Registered Mobile";
+        accInput.placeholder = "name@upi or +919876543210";
+        ifscField.classList.add("hidden");
+      } else {
+        accLabel.textContent = "Delivery Email / Recipient ID";
+        accInput.placeholder = "you@example.com";
+        ifscField.classList.add("hidden");
+      }
+    }
+
     function openBankModal() {
-      const b = currentUser.bankAccount || { holder: "", accountNo: "", ifsc: "" };
+      const b = currentUser.bankAccount || { method: "bank", holder: "", accountNo: "", ifsc: "" };
       openModal(`
         <div class="modal-head">
-          <h3>Bank Account</h3>
+          <h3>Payout Method</h3>
           <button class="link-muted" onclick="closeModal()">Close</button>
         </div>
         <div class="field">
-          <label>Account Holder Name</label>
+          <label>Select Payout Option</label>
+          <select id="payoutMethodSelect" class="select" onchange="updateBankModalFields()">
+            <option value="bank" ${b.method === "bank" ? "selected" : ""}>Bank Account</option>
+            <option value="upi" ${b.method === "upi" ? "selected" : ""}>UPI</option>
+            <option value="phonepe" ${b.method === "phonepe" ? "selected" : ""}>PhonePe</option>
+            <option value="paytm" ${b.method === "paytm" ? "selected" : ""}>Paytm</option>
+            <option value="gpay" ${b.method === "gpay" ? "selected" : ""}>Google Pay</option>
+            <option value="amazon_gift" ${b.method === "amazon_gift" ? "selected" : ""}>Amazon Gift Card</option>
+            <option value="flipkart_gift" ${b.method === "flipkart_gift" ? "selected" : ""}>Flipkart Gift Card</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Recipient / Account Holder Name</label>
           <input id="bankHolderInput" class="input" type="text" value="${escapeHtml(b.holder)}" placeholder="Full name" />
         </div>
         <div class="field">
-          <label>Account Number</label>
-          <input id="bankAccInput" class="input" type="text" value="${escapeHtml(b.accountNo)}" placeholder="Account number" />
+          <label id="payoutAccLabel">Account Number</label>
+          <input id="bankAccInput" class="input" type="text" value="${escapeHtml(b.accountNo)}" placeholder="Account number / UPI ID / email" />
         </div>
-        <div class="field">
+        <div id="ifscFieldWrap" class="field">
           <label>IFSC Code</label>
           <input id="bankIfscInput" class="input" type="text" value="${escapeHtml(b.ifsc)}" placeholder="IFSC" />
         </div>
         <button class="btn-primary" onclick="saveBankDetails()">Save Payout Method</button>
       `);
+      updateBankModalFields();
     }
 
     function saveBankDetails() {
       try {
         currentUser = VeloceBackendBridge.setBankAccount(currentUser.id, {
+          method: document.getElementById("payoutMethodSelect").value,
           holder: document.getElementById("bankHolderInput").value,
           accountNo: document.getElementById("bankAccInput").value,
-          ifsc: document.getElementById("bankIfscInput").value
+          ifsc: document.getElementById("bankIfscInput")?.value || ""
         });
         closeModal();
         renderAuthenticatedApp();
-        showToast("Bank account saved");
+        showToast("Payout method saved");
       } catch (e) {
         showToast(e.message);
       }
@@ -2037,7 +2434,7 @@
               <span class="badge ${p.status === "pending" ? "badge-pend" : "badge-ok"}">${escapeHtml(p.status)}</span>
             </div>
             <div style="font-size:12px;color:var(--text-secondary);margin-top:2px;">
-              ${escapeHtml(p.userEmail)} · ${escapeHtml(p.bankAccount)} (${escapeHtml(p.ifsc)})
+              ${escapeHtml(p.userEmail)} · ${escapeHtml(p.methodLabel || "Bank")} · ${escapeHtml(p.bankAccount)} (${escapeHtml(p.ifsc)})
             </div>
             ${p.status === "pending" ? `
               <div class="mini-row">
@@ -2107,6 +2504,7 @@
     }
 
     (function init() {
+      refreshAuthCaptcha();
       const existing = VeloceBackendBridge.getVerifiedSession();
       if (existing) {
         currentUser = existing;
