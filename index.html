@@ -9,8 +9,8 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="VELOCE" />
   <link rel="manifest" href="./manifest.json" />
-  <link rel="icon" type="image/png" href="./image.png" />
-  <link rel="apple-touch-icon" href="./image.png" />
+  <link rel="icon" type="image/jpeg" href="./124184.jpg" />
+  <link rel="apple-touch-icon" href="./124184.jpg" />
   <style>
     :root {
       --bg-main: #09090b;
@@ -840,12 +840,7 @@
     <!-- AUTH VIEW -->
     <div id="authView" class="auth-wrap">
       <div class="brand-mark">
-        <svg width="48" height="48" viewBox="0 0 192 192" aria-hidden="true">
-          <rect width="192" height="192" rx="44" fill="#141418" stroke="rgba(255,255,255,0.16)" stroke-width="4"/>
-          <path d="M48 66 L88 132 L134 58" fill="none" stroke="#ffffff" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
-          <circle cx="148" cy="48" r="17" fill="#facc15"/>
-          <path d="M141 48 L146 53 L155 43" fill="none" stroke="#09090b" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
+        <img src="./124184.jpg" alt="VELOCE" width="48" height="48" style="border-radius:12px;object-fit:cover;" />
         <div>
           <div class="brand-title">VELOCE</div>
           <div class="brand-sub">Hardened Auth &amp; Supabase Ledger Bridge</div>
@@ -960,12 +955,7 @@
             <div class="top-bar">
               <div>
                 <div class="top-logo-row">
-                  <svg width="28" height="28" viewBox="0 0 192 192" aria-hidden="true">
-                    <rect width="192" height="192" rx="44" fill="#ffffff"/>
-                    <path d="M46 66 L86 132 L132 58" fill="none" stroke="#09090b" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
-                    <circle cx="148" cy="48" r="18" fill="#facc15"/>
-                    <path d="M141 48 L146 53 L155 43" fill="none" stroke="#09090b" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
-                  </svg>
+                  <img src="./124184.jpg" alt="VELOCE" width="28" height="28" style="border-radius:8px;object-fit:cover;" />
                   <span class="top-logo-text">VELOCE</span>
                 </div>
                 <div class="tagline">Smart Rewards &amp; Instant Wallet Bridge</div>
@@ -1848,7 +1838,7 @@
     ];
 
     const PHOTO_USAGE_KEY = "veloce_hero_photo_usage_v1";
-    const PHOTO_ROTATE_INTERVAL_MS = 20 * 60 * 1000; // 20 minutes (within 15-30 min)
+    const PHOTO_ROTATE_INTERVAL_MS = 20 * 60 * 1000;
 
     const EARN_CATEGORIES = [
       { key: "Videos", status: "None right now", reward: 20, svg: `<svg width="34" height="34" viewBox="0 0 36 36" fill="none"><rect x="4" y="8" width="28" height="20" rx="5" fill="#27272a" stroke="#a1a1aa" stroke-width="1.6"/><polygon points="15,13 23,18 15,23" fill="#facc15"/></svg>` },
@@ -1911,7 +1901,6 @@
         const pool = nonRepeat.length > 0 ? nonRepeat : eligible;
         chosen = pool[Math.floor(Math.random() * pool.length)];
       } else {
-        // Daily cap (3 per photo) reached for all photos; keep rotating without incrementing past 3
         const nonRepeat = HERO_PHOTOS.filter(url => url !== usage.lastUrl);
         const pool = nonRepeat.length > 0 ? nonRepeat : HERO_PHOTOS;
         chosen = pool[Math.floor(Math.random() * pool.length)];
