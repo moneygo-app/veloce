@@ -1,25 +1,22 @@
 {
   "name": "VELOCE",
   "short_name": "VELOCE",
-  "description": "VELOCE Rewards, Wallet & Backend Bridge Web App",
-  "start_url": "./index.html",
+  "id": "./",
+  "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "orientation": "portrait",
   "background_color": "#09090b",
   "theme_color": "#09090b",
   "icons": [
     {
-      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='44' fill='%23111216'/%3E%3Cpath d='M48 66 L88 132 L134 58' fill='none' stroke='%23ffffff' stroke-width='16' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='148' cy='48' r='16' fill='%23facc15'/%3E%3Cpath d='M141 48 L146 53 L155 43' fill='none' stroke='%2309090b' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E",
+      "src": "./image.png",
       "sizes": "192x192",
-      "type": "image/svg+xml",
-      "purpose": "any maskable"
+      "type": "image/png"
     },
     {
-      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%23111216'/%3E%3Cpath d='M128 176 L235 352 L357 155' fill='none' stroke='%23ffffff' stroke-width='42' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='395' cy='128' r='42' fill='%23facc15'/%3E%3Cpath d='M376 128 L389 141 L414 114' fill='none' stroke='%2309090b' stroke-width='12' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E",
+      "src": "./image.png",
       "sizes": "512x512",
-      "type": "image/svg+xml",
-      "purpose": "any maskable"
+      "type": "image/png"
     }
   ]
 }
