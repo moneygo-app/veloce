@@ -731,11 +731,14 @@
       const category = document.getElementById("campCategorySelect").value, title = (document.getElementById("campTitleInput").value || "").trim(), description = (document.getElementById("campDescInput").value || "").trim();
       const options = (document.getElementById("campOptionsInput").value || "").split(",").map(s => s.trim()).filter(Boolean);
       const reward_coins = Math.max(1, parseInt(document.getElementById("campRewardInput").value, 10) || 10);
+      const rawUrl = (document.getElementById("campUrlInput")?.value || "").trim();
+      const target_url = /^https?:\/\//i.test(rawUrl) ? rawUrl : "";
       if (!title || !description) return showToast("Title and description required");
       const updated = readCampaigns().map(c => c.category === category ? { ...c, is_active: false } : c);
-      updated.unshift({ id: "camp_" + Date.now(), category, title, description, options, reward_coins, is_active: true });
+      updated.unshift({ id: "camp_" + Date.now(), category, title, description, options, reward_coins, target_url, is_active: true });
       writeCampaigns(updated);
       document.getElementById("campTitleInput").value = ""; document.getElementById("campDescInput").value = ""; document.getElementById("campOptionsInput").value = "";
+      if (document.getElementById("campUrlInput")) document.getElementById("campUrlInput").value = "";
       renderAdminCampaignsList(); renderAuthenticatedApp(); showToast(`${category} published live!`);
     }
 
@@ -748,7 +751,7 @@
 
     function renderAdminCampaignsList() {
       const el = document.getElementById("adminCampaignsList"); if (!el) return; const list = readCampaigns();
-      el.innerHTML = list.length ? list.map(c => `<div style="padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.06);display:flex;justify-content:space-between;align-items:center;gap:8px;"><div><strong>${escapeHtml(c.category)}</strong>: ${escapeHtml(c.title)} <span style="color:var(--text-secondary);">(${c.is_active?"LIVE":"OFF"} · +${c.reward_coins})</span></div><button class="captcha-refresh" onclick="toggleCampaignActive('${escapeHtml(c.id)}',${!c.is_active})">${c.is_active?"Stop":"Activate"}</button></div>`).join("") : `<div style="color:var(--text-secondary);">No campaigns yet.</div>`;
+      el.innerHTML = list.length ? list.map(c => `<div style="padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.06);display:flex;justify-content:space-between;align-items:center;gap:8px;"><div><strong>${escapeHtml(c.category)}</strong>: ${escapeHtml(c.title)} <span style="color:var(--text-secondary);">(${c.is_active?"LIVE":"OFF"} · +${c.reward_coins}${c.target_url?" · LINK":""})</span></div><button class="captcha-refresh" onclick="toggleCampaignActive('${escapeHtml(c.id)}',${!c.is_active})">${c.is_active?"Stop":"Activate"}</button></div>`).join("") : `<div style="color:var(--text-secondary);">No campaigns yet.</div>`;
     }
 
     function generateNumberCaptcha(len = 6) { const a = new Uint32Array(len); crypto.getRandomValues(a); return Array.from(a, n => String(n % 10)).join(""); }
@@ -868,6 +871,47 @@
     window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); deferredInstallPrompt=e; document.getElementById("installAppBtn")?.classList.remove("hidden"); });
     async function installVeloceApp() { if(deferredInstallPrompt){ deferredInstallPrompt.prompt(); await deferredInstallPrompt.userChoice; } }
     if("serviceWorker" in navigator) window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(()=>{}));
+
+    (function veloceAdLinkLocalPatch() {
+      try {
+        const rewardInput = document.getElementById("campRewardInput");
+        if (rewardInput && !document.getElementById("campUrlInput")) {
+          const field = document.createElement("div");
+          field.className = "field";
+          field.innerHTML = '<label>Ad / Target URL (Optional, https://...)</label><input id="campUrlInput" class="input" type="url" placeholder="https://example.com" />';
+          rewardInput.parentElement.insertAdjacentElement("afterend", field);
+        }
+
+        const modBody = document.getElementById("moduleBody");
+        if (modBody) {
+          const obs = new MutationObserver(() => {
+            const title = document.getElementById("moduleTitle")?.textContent?.trim();
+            if (!title || title === "Refer & earn") return;
+            const campaigns = readCampaigns();
+            const active = campaigns.find(c => c && c.category === title && c.is_active === true);
+            const form = modBody.querySelector("form");
+            if (active && active.target_url && /^https?:\/\//i.test(active.target_url) && form && !document.getElementById("veloceOpenAdBtn")) {
+              const linkBtn = document.createElement("a");
+              linkBtn.id = "veloceOpenAdBtn";
+              linkBtn.className = "btn-secondary";
+              linkBtn.style.display = "block";
+              linkBtn.style.textAlign = "center";
+              linkBtn.style.textDecoration = "none";
+              linkBtn.style.marginBottom = "10px";
+              linkBtn.href = active.target_url;
+              linkBtn.target = "_blank";
+              linkBtn.rel = "noopener noreferrer";
+              linkBtn.textContent = "Open Ad Link";
+              form.prepend(linkBtn);
+            }
+          });
+          obs.observe(modBody, { childList: true, subtree: true });
+        }
+      } catch (e) {
+        console.warn("VELOCE ad link patch skipped:", e);
+      }
+    })();
+
     (function init(){
       refreshAuthCaptcha();
       const params = new URLSearchParams(location.search);
