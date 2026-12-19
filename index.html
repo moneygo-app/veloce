@@ -34,12 +34,7 @@
       --radius-pill: 999px;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      -webkit-tap-highlight-color: transparent;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
@@ -63,48 +58,16 @@
       padding-bottom: 84px;
     }
 
-    .auth-wrap {
-      padding: 28px 20px 40px;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      gap: 18px;
-    }
-
+    .auth-wrap { padding: 28px 20px 40px; min-height: 100vh; display: flex; flex-direction: column; justify-content: center; gap: 18px; }
     .brand-mark { display: flex; align-items: center; gap: 12px; }
     .brand-title { font-size: 28px; font-weight: 800; letter-spacing: 0.06em; }
     .brand-sub { font-size: 12px; color: var(--text-secondary); margin-top: 2px; }
 
-    .auth-tabs {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      background: var(--bg-card);
-      padding: 4px;
-      border-radius: var(--radius-md);
-      border: 1px solid var(--border-subtle);
-    }
-
-    .auth-tab {
-      border: none;
-      background: transparent;
-      color: var(--text-secondary);
-      padding: 10px;
-      border-radius: 10px;
-      font-weight: 600;
-      font-size: 14px;
-      cursor: pointer;
-    }
-
+    .auth-tabs { display: grid; grid-template-columns: 1fr 1fr; background: var(--bg-card); padding: 4px; border-radius: var(--radius-md); border: 1px solid var(--border-subtle); }
+    .auth-tab { border: none; background: transparent; color: var(--text-secondary); padding: 10px; border-radius: 10px; font-weight: 600; font-size: 14px; cursor: pointer; }
     .auth-tab.active { background: var(--accent-white); color: var(--accent-dark); }
 
-    .card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-lg);
-      padding: 16px;
-    }
-
+    .card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); padding: 16px; }
     .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
     .field label { font-size: 12px; color: var(--text-secondary); font-weight: 500; }
 
@@ -118,203 +81,54 @@
       font-size: 14px;
       outline: none;
     }
-
     .input:focus, .select:focus { border-color: var(--border-strong); }
 
-    .captcha-box {
-      background: var(--bg-elevated);
-      border: 1px solid var(--border-subtle);
-      border-radius: 12px;
-      padding: 12px;
-      margin-bottom: 12px;
-    }
-
-    .captcha-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 8px;
-    }
-
+    .captcha-box { background: var(--bg-elevated); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 12px; margin-bottom: 12px; }
+    .captcha-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
     .captcha-code {
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 18px;
-      font-weight: 800;
-      letter-spacing: 0.28em;
-      color: var(--accent-gold);
-      background: #0d0d11;
-      border: 1px dashed rgba(250, 204, 21, 0.45);
-      padding: 7px 12px;
-      border-radius: 10px;
-      user-select: none;
+      font-size: 18px; font-weight: 800; letter-spacing: 0.28em; color: var(--accent-gold);
+      background: #0d0d11; border: 1px dashed rgba(250, 204, 21, 0.45); padding: 7px 12px; border-radius: 10px; user-select: none;
     }
-
-    .captcha-refresh {
-      background: var(--bg-card);
-      color: var(--text-primary);
-      border: 1px solid var(--border-subtle);
-      border-radius: 9px;
-      padding: 7px 11px;
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-    }
+    .captcha-refresh { background: var(--bg-card); color: var(--text-primary); border: 1px solid var(--border-subtle); border-radius: 9px; padding: 7px 11px; font-size: 12px; font-weight: 600; cursor: pointer; }
 
     .consent-group { display: flex; flex-direction: column; gap: 9px; margin-bottom: 14px; }
-    .consent-item {
-      display: flex;
-      align-items: flex-start;
-      gap: 9px;
-      font-size: 12px;
-      color: var(--text-secondary);
-      line-height: 1.45;
-      cursor: pointer;
-    }
+    .consent-item { display: flex; align-items: flex-start; gap: 9px; font-size: 12px; color: var(--text-secondary); line-height: 1.45; cursor: pointer; }
     .consent-item input[type="checkbox"] { margin-top: 2px; accent-color: #ffffff; width: 15px; height: 15px; flex-shrink: 0; }
+    .doc-link { color: #ffffff; text-decoration: underline; background: none; border: none; font-size: 12px; font-weight: 600; cursor: pointer; padding: 0; }
+    .legal-links-row { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border-subtle); }
 
-    .doc-link {
-      color: #ffffff;
-      text-decoration: underline;
-      background: none;
-      border: none;
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-      padding: 0;
-    }
-
-    .legal-links-row {
-      display: flex;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-top: 10px;
-      padding-top: 10px;
-      border-top: 1px solid var(--border-subtle);
-    }
-
-    .btn-primary {
-      width: 100%;
-      background: var(--accent-white);
-      color: var(--accent-dark);
-      border: none;
-      border-radius: var(--radius-pill);
-      padding: 12px 20px;
-      font-weight: 700;
-      font-size: 14px;
-      cursor: pointer;
-    }
-
-    .btn-pill-light {
-      background: var(--accent-white);
-      color: var(--accent-dark);
-      border: none;
-      border-radius: var(--radius-pill);
-      padding: 12px 24px;
-      font-weight: 700;
-      font-size: 14px;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .btn-secondary {
-      width: 100%;
-      background: var(--bg-elevated);
-      color: var(--text-primary);
-      border: 1px solid var(--border-subtle);
-      border-radius: 12px;
-      padding: 11px 14px;
-      font-weight: 600;
-      font-size: 13px;
-      cursor: pointer;
-    }
-
-    .btn-danger-outline {
-      width: 100%;
-      background: rgba(239, 68, 68, 0.08);
-      color: #f87171;
-      border: 1px solid rgba(239, 68, 68, 0.25);
-      border-radius: 12px;
-      padding: 12px 14px;
-      font-weight: 600;
-      font-size: 14px;
-      cursor: pointer;
-    }
+    .btn-primary { width: 100%; background: var(--accent-white); color: var(--accent-dark); border: none; border-radius: var(--radius-pill); padding: 12px 20px; font-weight: 700; font-size: 14px; cursor: pointer; }
+    .btn-pill-light { background: var(--accent-white); color: var(--accent-dark); border: none; border-radius: var(--radius-pill); padding: 12px 24px; font-weight: 700; font-size: 14px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
+    .btn-secondary { width: 100%; background: var(--bg-elevated); color: var(--text-primary); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 11px 14px; font-weight: 600; font-size: 13px; cursor: pointer; }
+    .btn-danger-outline { width: 100%; background: rgba(239, 68, 68, 0.08); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.25); border-radius: 12px; padding: 12px 14px; font-weight: 600; font-size: 14px; cursor: pointer; }
 
     .hero-banner {
-      position: relative;
-      min-height: 360px;
-      padding: 18px 18px 24px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      overflow: hidden;
-      border-bottom-left-radius: var(--radius-xl);
-      border-bottom-right-radius: var(--radius-xl);
-      background: #111115;
+      position: relative; min-height: 360px; padding: 18px 18px 24px;
+      display: flex; flex-direction: column; justify-content: space-between; overflow: hidden;
+      border-bottom-left-radius: var(--radius-xl); border-bottom-right-radius: var(--radius-xl); background: #111115;
     }
-
     .hero-bg-fallback { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; }
-    .hero-bg-img {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      z-index: 1;
-      filter: grayscale(100%) contrast(1.12) brightness(0.85);
-      transition: opacity 0.65s ease, transform 1.2s ease;
-      opacity: 1;
-    }
+    .hero-bg-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1; filter: grayscale(100%) contrast(1.12) brightness(0.85); transition: opacity 0.65s ease, transform 1.2s ease; opacity: 1; }
     .hero-bg-img.is-fading { opacity: 0; transform: scale(1.03); }
-    .hero-scrim {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(180deg, rgba(9, 9, 11, 0.68) 0%, rgba(9, 9, 11, 0.36) 45%, rgba(9, 9, 11, 0.94) 100%);
-      z-index: 2;
-    }
+    .hero-scrim { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(9, 9, 11, 0.68) 0%, rgba(9, 9, 11, 0.36) 45%, rgba(9, 9, 11, 0.94) 100%); z-index: 2; }
     .hero-content { position: relative; z-index: 3; display: flex; flex-direction: column; justify-content: space-between; flex: 1; gap: 24px; }
 
-    .top-bar { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
-    .top-bar-left { display: flex; align-items: flex-start; gap: 10px; }
-    .top-logo-row { display: flex; align-items: center; gap: 8px; }
+    .top-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .top-brand-only { display: flex; align-items: center; gap: 10px; }
     .top-logo-text { font-size: 24px; font-weight: 800; letter-spacing: 0.04em; }
-    .tagline { font-size: 12px; color: rgba(255, 255, 255, 0.85); margin-top: 2px; }
 
     .icon-btn {
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.14);
-      backdrop-filter: blur(8px);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      color: #fff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      position: relative;
-      flex-shrink: 0;
+      width: 40px; height: 40px; border-radius: 50%;
+      background: rgba(255, 255, 255, 0.14); backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.16); color: #fff;
+      display: flex; align-items: center; justify-content: center; cursor: pointer; position: relative; flex-shrink: 0;
     }
 
     .notif-badge {
-      position: absolute;
-      top: -3px;
-      right: -3px;
-      min-width: 17px;
-      height: 17px;
-      border-radius: 999px;
-      background: var(--accent-gold);
-      color: var(--accent-dark);
-      font-size: 10px;
-      font-weight: 800;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 0 4px;
+      position: absolute; top: -3px; right: -3px; min-width: 17px; height: 17px;
+      border-radius: 999px; background: var(--accent-gold); color: var(--accent-dark);
+      font-size: 10px; font-weight: 800; display: flex; align-items: center; justify-content: center; padding: 0 4px;
     }
 
     .balance-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 12px; }
@@ -327,28 +141,9 @@
     .section-title { font-size: 18px; font-weight: 700; }
     .link-muted { font-size: 13px; color: var(--text-secondary); background: none; border: none; cursor: pointer; }
 
-    .empty-box {
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-lg);
-      padding: 20px 16px;
-      text-align: center;
-      color: var(--text-secondary);
-      font-size: 13px;
-      margin-bottom: 12px;
-    }
+    .empty-box { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); padding: 20px 16px; text-align: center; color: var(--text-secondary); font-size: 13px; margin-bottom: 12px; }
 
-    .refer-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-lg);
-      padding: 14px 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      cursor: pointer;
-    }
+    .refer-card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); padding: 14px 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; cursor: pointer; }
     .refer-left { display: flex; align-items: center; gap: 12px; }
     .refer-icon-box { width: 44px; height: 44px; border-radius: 12px; background: var(--bg-elevated); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
     .refer-title { font-size: 15px; font-weight: 700; }
@@ -361,67 +156,20 @@
 
     .earn-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
     .earn-tile {
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-lg);
-      padding: 18px 12px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      gap: 8px;
-      cursor: pointer;
-      transition: background 0.15s ease, border-color 0.15s ease;
+      background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg);
+      padding: 18px 12px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px; cursor: pointer;
     }
     .earn-tile:hover { background: var(--bg-card-hover); border-color: var(--border-strong); }
     .earn-tile-title { font-size: 15px; font-weight: 700; }
     .earn-tile-status { font-size: 12px; color: var(--text-secondary); }
 
-    /* Dedicated Sub-Interface Header */
-    .sub-topbar {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      padding: 16px 16px 12px;
-      border-bottom: 1px solid var(--border-subtle);
-      background: var(--bg-main);
-      position: sticky;
-      top: 0;
-      z-index: 20;
-    }
-    .back-btn {
-      background: var(--bg-elevated);
-      border: 1px solid var(--border-subtle);
-      color: #fff;
-      border-radius: 999px;
-      padding: 8px 12px;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-    }
+    .sub-topbar { display: flex; align-items: center; gap: 12px; padding: 16px 16px 12px; border-bottom: 1px solid var(--border-subtle); background: var(--bg-main); position: sticky; top: 0; z-index: 20; }
+    .back-btn { background: var(--bg-elevated); border: 1px solid var(--border-subtle); color: #fff; border-radius: 999px; padding: 8px 12px; font-size: 13px; font-weight: 700; cursor: pointer; }
     .sub-title { font-size: 18px; font-weight: 800; }
 
-    .poll-option-card {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      background: var(--bg-elevated);
-      border: 1px solid var(--border-subtle);
-      border-radius: 14px;
-      padding: 14px;
-      margin-bottom: 10px;
-      cursor: pointer;
-    }
+    .poll-option-card { display: flex; align-items: center; gap: 10px; background: var(--bg-elevated); border: 1px solid var(--border-subtle); border-radius: 14px; padding: 14px; margin-bottom: 10px; cursor: pointer; }
     .poll-option-card.selected { border-color: #ffffff; background: #262630; }
-
-    .state-hero-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-xl);
-      padding: 28px 20px;
-      text-align: center;
-      margin-top: 12px;
-    }
+    .state-hero-card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-xl); padding: 28px 20px; text-align: center; margin-top: 12px; }
 
     .wallet-card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); padding: 20px 18px; margin-bottom: 20px; }
     .wallet-kicker { font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-secondary); font-weight: 600; }
@@ -445,70 +193,20 @@
     .inline-action { background: none; border: none; color: var(--text-primary); font-weight: 700; font-size: 13px; cursor: pointer; }
 
     .action-stack { display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px; }
-    .action-btn-row {
-      width: 100%;
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-md);
-      padding: 14px 16px;
-      color: var(--text-primary);
-      font-size: 14px;
-      font-weight: 600;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      cursor: pointer;
-    }
+    .action-btn-row { width: 100%; background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 14px 16px; color: var(--text-primary); font-size: 14px; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 10px; cursor: pointer; }
 
     .bottom-nav {
-      position: fixed;
-      bottom: 0;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 100%;
-      max-width: 440px;
-      background: rgba(14, 14, 18, 0.96);
-      backdrop-filter: blur(12px);
-      border-top: 1px solid var(--border-subtle);
-      display: flex;
-      justify-content: space-around;
-      padding: 8px 4px 10px;
-      z-index: 30;
+      position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: 440px;
+      background: rgba(14, 14, 18, 0.96); backdrop-filter: blur(12px); border-top: 1px solid var(--border-subtle);
+      display: flex; justify-content: space-around; padding: 8px 4px 10px; z-index: 30;
     }
-
-    .nav-btn {
-      background: none;
-      border: none;
-      color: var(--text-secondary);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 4px;
-      font-size: 11px;
-      font-weight: 500;
-      cursor: pointer;
-      padding: 4px 8px;
-    }
+    .nav-btn { background: none; border: none; color: var(--text-secondary); display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 11px; font-weight: 500; cursor: pointer; padding: 4px 8px; }
     .nav-btn.active { color: var(--text-primary); font-weight: 700; }
 
     .toast {
-      position: fixed;
-      top: 16px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: #18181f;
-      color: #fff;
-      border: 1px solid var(--border-strong);
-      padding: 10px 16px;
-      border-radius: var(--radius-pill);
-      font-size: 13px;
-      font-weight: 600;
-      z-index: 60;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.5);
-      display: none;
-      max-width: 90%;
-      text-align: center;
+      position: fixed; top: 16px; left: 50%; transform: translateX(-50%); background: #18181f; color: #fff;
+      border: 1px solid var(--border-strong); padding: 10px 16px; border-radius: var(--radius-pill);
+      font-size: 13px; font-weight: 600; z-index: 60; box-shadow: 0 10px 25px rgba(0,0,0,0.5); display: none; max-width: 90%; text-align: center;
     }
 
     .modal-backdrop { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.72); display: none; align-items: center; justify-content: center; padding: 18px; z-index: 50; }
@@ -540,9 +238,7 @@
         </div>
       </div>
 
-      <button id="installAppBtn" type="button" class="btn-secondary hidden" onclick="installVeloceApp()">
-        Install VELOCE App
-      </button>
+      <button id="installAppBtn" type="button" class="btn-secondary hidden" onclick="installVeloceApp()">Install VELOCE App</button>
 
       <div class="auth-tabs">
         <button id="tabLogin" class="auth-tab active" onclick="switchAuthMode('login')">Login</button>
@@ -551,25 +247,11 @@
 
       <form id="authForm" class="card" onsubmit="handleAuthSubmit(event)">
         <div id="signupExtra" class="hidden">
-          <div class="field">
-            <label>Full Name</label>
-            <input id="authName" class="input" type="text" placeholder="Your name" maxlength="60" />
-          </div>
-          <div class="field">
-            <label>Phone (+91...)</label>
-            <input id="authPhone" class="input" type="tel" placeholder="+919876543210" maxlength="20" />
-          </div>
+          <div class="field"><label>Full Name</label><input id="authName" class="input" type="text" placeholder="Your name" maxlength="60" /></div>
+          <div class="field"><label>Phone (+91...)</label><input id="authPhone" class="input" type="tel" placeholder="+919876543210" maxlength="20" /></div>
         </div>
-
-        <div class="field">
-          <label>Email</label>
-          <input id="authEmail" class="input" type="email" required placeholder="you@example.com" maxlength="100" />
-        </div>
-
-        <div class="field">
-          <label>Password (min 8 chars, letter + number)</label>
-          <input id="authPassword" class="input" type="password" required placeholder="••••••••" minlength="8" maxlength="128" />
-        </div>
+        <div class="field"><label>Email</label><input id="authEmail" class="input" type="email" required placeholder="you@example.com" maxlength="100" /></div>
+        <div class="field"><label>Password (min 8 chars, letter + number)</label><input id="authPassword" class="input" type="password" required placeholder="••••••••" minlength="8" maxlength="128" /></div>
 
         <div class="captcha-box">
           <div class="captcha-top">
@@ -583,36 +265,17 @@
         </div>
 
         <div class="consent-group">
-          <label class="consent-item">
-            <input id="chkPolicyTerms" type="checkbox" required />
-            <span>
-              I agree to the
-              <button type="button" class="doc-link" onclick="openLegalModal('privacy')">Privacy Policy</button>
-              and
-              <button type="button" class="doc-link" onclick="openLegalModal('terms')">Terms &amp; Conditions</button>.
-            </span>
-          </label>
-          <label class="consent-item">
-            <input id="chkSecurityAbout" type="checkbox" required />
-            <span>
-              I acknowledge Privacy &amp; Security controls and have read
-              <button type="button" class="doc-link" onclick="openLegalModal('about')">About Us</button>.
-            </span>
-          </label>
+          <label class="consent-item"><input id="chkPolicyTerms" type="checkbox" required /><span>I agree to the <button type="button" class="doc-link" onclick="openLegalModal('privacy')">Privacy Policy</button> and <button type="button" class="doc-link" onclick="openLegalModal('terms')">Terms &amp; Conditions</button>.</span></label>
+          <label class="consent-item"><input id="chkSecurityAbout" type="checkbox" required /><span>I acknowledge Privacy &amp; Security controls and have read <button type="button" class="doc-link" onclick="openLegalModal('about')">About Us</button>.</span></label>
         </div>
 
         <button id="authSubmitBtn" type="submit" class="btn-primary">Sign In</button>
-
         <div class="legal-links-row">
           <button type="button" class="doc-link" onclick="openLegalModal('privacy')">Privacy Policy</button>
           <button type="button" class="doc-link" onclick="openLegalModal('terms')">Terms &amp; Conditions</button>
           <button type="button" class="doc-link" onclick="openLegalModal('about')">About Us</button>
         </div>
       </form>
-
-      <div class="card" style="font-size:12px;color:var(--text-secondary);line-height:1.5;">
-        <strong style="color:#fff;">Security Active:</strong> PBKDF2-SHA256 hashing, number captcha gate, brute-force lockout protection, session token validation, and Supabase REST sync.
-      </div>
     </div>
 
     <!-- MAIN APP VIEW -->
@@ -621,45 +284,25 @@
       <section id="tab-home">
         <div class="hero-banner">
           <svg class="hero-bg-fallback" viewBox="0 0 600 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-            <defs>
-              <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#27272a"/>
-                <stop offset="55%" stop-color="#18181b"/>
-                <stop offset="100%" stop-color="#09090b"/>
-              </linearGradient>
-            </defs>
+            <defs><linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#27272a"/><stop offset="55%" stop-color="#18181b"/><stop offset="100%" stop-color="#09090b"/></linearGradient></defs>
             <rect width="600" height="520" fill="url(#skyGrad)"/>
-            <circle cx="440" cy="130" r="95" fill="#ffffff" fill-opacity="0.05"/>
-            <path d="M0 370 Q180 280 340 330 T600 250 L600 520 L0 520 Z" fill="#111115"/>
           </svg>
-
-          <img
-            id="heroBannerImg"
-            class="hero-bg-img"
-            src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=900&q=80"
-            alt="VELOCE monochrome hero"
-            onerror="this.style.display='none'"
-          />
+          <img id="heroBannerImg" class="hero-bg-img" src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=900&q=80" alt="VELOCE hero" onerror="this.style.display='none'" />
           <div class="hero-scrim"></div>
 
           <div class="hero-content">
             <div class="top-bar">
-              <div class="top-bar-left">
-                <button class="icon-btn" onclick="openNotifications()" title="Notifications">
-                  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
-                    <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
-                  </svg>
-                  <span id="notifBadge" class="notif-badge hidden">0</span>
-                </button>
-                <div>
-                  <div class="top-logo-row">
-                    <img src="image.png" alt="VELOCE" width="28" height="28" style="border-radius:8px;object-fit:cover;" />
-                    <span class="top-logo-text">VELOCE</span>
-                  </div>
-                  <div class="tagline">Smart Rewards &amp; Instant Wallet Bridge</div>
-                </div>
+              <div class="top-brand-only">
+                <img src="image.png" alt="VELOCE" width="30" height="30" style="border-radius:8px;object-fit:cover;" />
+                <span class="top-logo-text">VELOCE</span>
               </div>
+              <button class="icon-btn" onclick="openNotifications()" title="Notifications">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+                  <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+                </svg>
+                <span id="notifBadge" class="notif-badge hidden">0</span>
+              </button>
             </div>
 
             <div class="balance-row">
@@ -678,25 +321,15 @@
             <div class="section-title">Ways to earn</div>
             <button class="link-muted" onclick="navigateTab('earn')">See all</button>
           </div>
-
-          <div id="homeTasksBox" class="empty-box">
-            No active tasks right now. Check Earn tab or Admin tasks.
-          </div>
-
+          <div id="homeTasksBox" class="empty-box">No active tasks right now. Check Earn tab or Admin campaigns.</div>
           <div class="refer-card" onclick="openCategoryInterface('Refer & earn')">
             <div class="refer-left">
               <div class="refer-icon-box">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <polyline points="20 12 20 22 4 22 4 12"/>
-                  <rect x="2" y="7" width="20" height="5"/>
-                  <line x1="12" y1="22" x2="12" y2="7"/>
-                  <path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/>
-                  <path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/>
-                </svg>
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/></svg>
               </div>
               <div>
                 <div class="refer-title">Refer VELOCE</div>
-                <div class="refer-desc">You both get 50 coins</div>
+                <div class="refer-desc">Admin live referrals only</div>
               </div>
             </div>
             <div class="refer-amt">₹5.00</div>
@@ -711,7 +344,7 @@
         <div id="earnGrid" class="earn-grid"></div>
       </section>
 
-      <!-- DEDICATED SUB-INTERFACE VIEW (Poll, Videos/Ads, Banner, Survey, Review, Download, Offers, Refer) -->
+      <!-- DEDICATED MODULE INTERFACE -->
       <section id="tab-module" class="hidden">
         <div class="sub-topbar">
           <button type="button" class="back-btn" onclick="navigateTab('earn')">← Back</button>
@@ -723,37 +356,19 @@
       <!-- WALLET TAB -->
       <section id="tab-wallet" class="page-pad hidden">
         <div class="page-title">Wallet</div>
-
         <div class="wallet-card">
           <div class="wallet-kicker">AVAILABLE TO WITHDRAW</div>
           <div id="walletInr" class="wallet-inr">₹0.00</div>
           <div id="walletCoinsSub" class="wallet-meta">0 coins · minimum ₹100</div>
           <button class="btn-primary" onclick="openWithdrawModal()">Withdraw</button>
         </div>
-
         <div class="section-title" style="margin-bottom:10px;">Payout method</div>
         <div class="method-row">
-          <div style="display:flex;align-items:center;gap:12px;">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <line x1="3" y1="22" x2="21" y2="22"/>
-              <line x1="6" y1="18" x2="6" y2="11"/>
-              <line x1="10" y1="18" x2="10" y2="11"/>
-              <line x1="14" y1="18" x2="14" y2="11"/>
-              <line x1="18" y1="18" x2="18" y2="11"/>
-              <polygon points="12 2 20 7 4 7"/>
-            </svg>
-            <div>
-              <div id="payoutMethodLabel" style="font-size:15px;font-weight:700;">Payout method</div>
-              <div id="bankSummary" style="font-size:12px;color:var(--text-secondary);">Not added yet</div>
-            </div>
-          </div>
+          <div><div id="payoutMethodLabel" style="font-size:15px;font-weight:700;">Payout method</div><div id="bankSummary" style="font-size:12px;color:var(--text-secondary);">Not added yet</div></div>
           <button class="add-link" onclick="openBankModal()">Add</button>
         </div>
-
         <div class="section-title" style="margin-bottom:6px;">Activity</div>
-        <div class="card">
-          <div id="activityList"></div>
-        </div>
+        <div class="card"><div id="activityList"></div></div>
       </section>
 
       <!-- PROFILE TAB -->
@@ -762,19 +377,14 @@
           <div class="page-title" style="margin-bottom:0;">Profile</div>
           <span id="roleBadge" class="badge badge-ok">MEMBER</span>
         </div>
-
         <div class="profile-info-card">
           <div class="info-row"><div><div class="info-label">Login status</div><div class="info-val">Logged in</div></div></div>
           <div class="info-row"><div><div class="info-label">Profile</div><div id="profName" class="info-val">Complete</div></div></div>
           <div class="info-row"><div><div class="info-label">Email</div><div id="profEmail" class="info-val">-</div></div></div>
           <div class="info-row"><div><div class="info-label">Phone</div><div id="profPhone" class="info-val">-</div></div></div>
-          <div class="info-row">
-            <div><div class="info-label">Location</div><div id="profLocation" class="info-val">Not set</div></div>
-            <button class="inline-action" onclick="openLocationModal()">Change</button>
-          </div>
+          <div class="info-row"><div><div class="info-label">Location</div><div id="profLocation" class="info-val">Not set</div></div><button class="inline-action" onclick="openLocationModal()">Change</button></div>
           <div class="info-row"><div><div class="info-label">Public ID</div><div id="profPublicId" class="info-val">-</div></div></div>
         </div>
-
         <div class="action-stack">
           <button class="action-btn-row" onclick="openLogoutCaptchaModal()">Logout</button>
           <button class="action-btn-row" onclick="openBankModal()">Payout methods (Bank / UPI / Cards)</button>
@@ -782,38 +392,41 @@
           <button class="action-btn-row" onclick="openLegalModal('terms')">Terms &amp; Conditions</button>
           <button class="action-btn-row" onclick="openLegalModal('about')">About Us</button>
           <button class="action-btn-row" onclick="openSupportModal()">Help &amp; support</button>
-          <button id="openAdminBtn" class="action-btn-row hidden" onclick="navigateTab('admin')" style="border-color:rgba(250,204,21,0.35);color:#fde047;">
-            Open Admin Panel
-          </button>
+          <button id="openAdminBtn" class="action-btn-row hidden" onclick="navigateTab('admin')" style="border-color:rgba(250,204,21,0.35);color:#fde047;">Open Admin Panel</button>
         </div>
-
         <button class="btn-danger-outline" onclick="deleteAccount()">Delete account</button>
       </section>
 
-      <!-- DEDICATED ADMIN PANEL TAB -->
+      <!-- ADMIN PANEL TAB -->
       <section id="tab-admin" class="page-pad hidden">
         <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px;">
           <div class="page-title" style="margin-bottom:0;">Admin Panel</div>
           <span class="badge badge-admin">ADMIN ONLY</span>
         </div>
-        <div class="page-sub">Manage polls, users, coins, payouts &amp; Supabase bridge</div>
+        <div class="page-sub">Publish &amp; control all earn campaigns, polls, users &amp; payouts</div>
 
+        <!-- UNIVERSAL ADMIN CAMPAIGN MANAGER -->
         <div class="card" style="margin-bottom:14px;">
-          <div style="font-size:14px;font-weight:700;margin-bottom:10px;">Live Poll Manager (+10 Coins)</div>
+          <div style="font-size:14px;font-weight:700;margin-bottom:10px;">Campaign Manager (All Earn Modules)</div>
           <div class="field">
-            <label>Poll Title</label>
-            <input id="pollTitleInput" class="input" type="text" placeholder="e.g. Community Pick" maxlength="80" />
+            <label>Category</label>
+            <select id="campCategorySelect" class="select">
+              <option value="Poll">Poll (+10 coins)</option>
+              <option value="Videos">Videos (+20 coins)</option>
+              <option value="Banner">Banner (+15 coins)</option>
+              <option value="Survey">Survey (+25 coins)</option>
+              <option value="Review">Review (+20 coins)</option>
+              <option value="Download">Download (+30 coins)</option>
+              <option value="Offers">Offers (+35 coins)</option>
+              <option value="Refer & earn">Refer &amp; earn (+50 coins)</option>
+            </select>
           </div>
-          <div class="field">
-            <label>Question</label>
-            <input id="pollQuestionInput" class="input" type="text" placeholder="Enter poll question" maxlength="200" />
-          </div>
-          <div class="field">
-            <label>Options (comma separated)</label>
-            <input id="pollOptionsInput" class="input" type="text" placeholder="Option 1, Option 2, Option 3" />
-          </div>
-          <button class="btn-primary" onclick="adminPublishPoll()">Publish Live Poll</button>
-          <div id="adminPollsList" style="margin-top:12px;font-size:12px;"></div>
+          <div class="field"><label>Title</label><input id="campTitleInput" class="input" type="text" placeholder="Campaign title" maxlength="80" /></div>
+          <div class="field"><label>Question / Description</label><input id="campDescInput" class="input" type="text" placeholder="Instructions or question" maxlength="200" /></div>
+          <div class="field"><label>Poll Options (comma separated, for Poll)</label><input id="campOptionsInput" class="input" type="text" placeholder="Option A, Option B" /></div>
+          <div class="field"><label>Reward Coins</label><input id="campRewardInput" class="input" type="number" value="10" min="1" /></div>
+          <button class="btn-primary" onclick="adminPublishCampaign()">Publish Live Campaign</button>
+          <div id="adminCampaignsList" style="margin-top:12px;font-size:12px;"></div>
         </div>
 
         <div class="card" style="margin-bottom:14px;">
@@ -821,8 +434,8 @@
             <span style="font-size:14px;font-weight:700;">Backend Bridge Config</span>
             <span id="bridgeSyncStatus" class="badge badge-pend">LOCAL + READY</span>
           </div>
-          <div class="field"><label>Bridge Endpoint / Supabase URL</label><input id="bridgeUrlInput" class="input" type="text" placeholder="https://your-project.supabase.co" /></div>
-          <div class="field"><label>Bridge Public Key</label><input id="bridgeKeyInput" class="input" type="password" placeholder="sb_publishable_..." /></div>
+          <div class="field"><label>Bridge Endpoint / Supabase URL</label><input id="bridgeUrlInput" class="input" type="text" /></div>
+          <div class="field"><label>Bridge Public Key</label><input id="bridgeKeyInput" class="input" type="password" /></div>
           <button class="btn-primary" onclick="saveBridgeConfig()">Save Bridge Config</button>
           <div class="mini-row">
             <button class="btn-secondary" onclick="syncNowToSupabase()">Sync to Supabase Now</button>
@@ -833,7 +446,7 @@
         <div class="card" style="margin-bottom:14px;">
           <div style="font-size:14px;font-weight:700;margin-bottom:10px;">Adjust User Coins</div>
           <div class="field"><label>Select User</label><select id="adminUserSelect" class="select"></select></div>
-          <div class="field"><label>Coins Delta (+ to add, - to deduct)</label><input id="adminCoinDelta" class="input" type="number" value="100" /></div>
+          <div class="field"><label>Coins Delta</label><input id="adminCoinDelta" class="input" type="number" value="100" /></div>
           <div class="field"><label>Reason</label><input id="adminCoinReason" class="input" type="text" value="Admin reward adjustment" /></div>
           <button class="btn-primary" onclick="adminAdjustCoins()">Apply Coins</button>
         </div>
@@ -851,26 +464,11 @@
 
       <!-- BOTTOM NAV -->
       <nav class="bottom-nav">
-        <button id="nav-home" class="nav-btn active" onclick="navigateTab('home')">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
-          <span>Home</span>
-        </button>
-        <button id="nav-earn" class="nav-btn" onclick="navigateTab('earn')">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg>
-          <span>Earn</span>
-        </button>
-        <button id="nav-wallet" class="nav-btn" onclick="navigateTab('wallet')">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
-          <span>Wallet</span>
-        </button>
-        <button id="nav-profile" class="nav-btn" onclick="navigateTab('profile')">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="9" cy="10" r="1"/><circle cx="15" cy="10" r="1"/><path d="M8 15s1.5 2 4 2 4-2 4-2"/></svg>
-          <span>Profile</span>
-        </button>
-        <button id="nav-admin" class="nav-btn hidden" onclick="navigateTab('admin')">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-          <span>Admin</span>
-        </button>
+        <button id="nav-home" class="nav-btn active" onclick="navigateTab('home')"><span>Home</span></button>
+        <button id="nav-earn" class="nav-btn" onclick="navigateTab('earn')"><span>Earn</span></button>
+        <button id="nav-wallet" class="nav-btn" onclick="navigateTab('wallet')"><span>Wallet</span></button>
+        <button id="nav-profile" class="nav-btn" onclick="navigateTab('profile')"><span>Profile</span></button>
+        <button id="nav-admin" class="nav-btn hidden" onclick="navigateTab('admin')"><span>Admin</span></button>
       </nav>
     </div>
   </div>
@@ -881,406 +479,202 @@
   </div>
 
   <script>
-    /* =========================================================================
-       BACKEND BRIDGE LAYER (PBKDF2 Security + Local Ledger + Supabase REST)
-       ========================================================================= */
     const VeloceBackendBridge = (() => {
       const ADMIN_EMAIL = "adheeb064@gmail.com";
       const DEFAULT_BRIDGE_URL = "https://cjhpveyectfenlmutooy.supabase.co";
-      const COINS_PER_INR = 10;
-      const MIN_WITHDRAW_INR = 100;
-      const MAX_FAILED_ATTEMPTS = 5;
-      const LOCKOUT_MS = 5 * 60 * 1000;
-      const SESSION_TTL_MS = 24 * 60 * 60 * 1000;
+      const COINS_PER_INR = 10, MIN_WITHDRAW_INR = 100, MAX_FAILED_ATTEMPTS = 5, LOCKOUT_MS = 5 * 60 * 1000, SESSION_TTL_MS = 24 * 60 * 60 * 1000;
+      const KEYS = { users: "veloce_bridge_users_v1", session: "veloce_bridge_session_v1", lockouts: "veloce_bridge_lockouts_v1", bridgeCfg: "veloce_bridge_config_v1" };
 
-      const KEYS = {
-        users: "veloce_bridge_users_v1",
-        session: "veloce_bridge_session_v1",
-        lockouts: "veloce_bridge_lockouts_v1",
-        bridgeCfg: "veloce_bridge_config_v1"
-      };
-
-      function readJson(key, fallback) {
-        try { const raw = localStorage.getItem(key); return raw ? JSON.parse(raw) : fallback; } catch { return fallback; }
-      }
-      function writeJson(key, value) { localStorage.setItem(key, JSON.stringify(value)); }
-      function sanitizeText(str, maxLen = 120) {
-        return String(str ?? "").replace(/[\u0000-\u001F\u007F]/g, "").trim().slice(0, maxLen);
-      }
-      function normalizeEmail(email) { return sanitizeText(email, 100).toLowerCase(); }
-      function isValidEmail(email) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email); }
-      function isStrongPassword(pw) { return typeof pw === "string" && pw.length >= 8 && /[A-Za-z]/.test(pw) && /\d/.test(pw); }
-      function randomHex(bytes = 16) {
-        const arr = new Uint8Array(bytes);
-        crypto.getRandomValues(arr);
-        return Array.from(arr, b => b.toString(16).padStart(2, "0")).join("");
-      }
+      function readJson(k, f) { try { const r = localStorage.getItem(k); return r ? JSON.parse(r) : f; } catch { return f; } }
+      function writeJson(k, v) { localStorage.setItem(k, JSON.stringify(v)); }
+      function sanitizeText(s, m = 120) { return String(s ?? "").replace(/[\u0000-\u001F\u007F]/g, "").trim().slice(0, m); }
+      function normalizeEmail(e) { return sanitizeText(e, 100).toLowerCase(); }
+      function isValidEmail(e) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e); }
+      function isStrongPassword(p) { return typeof p === "string" && p.length >= 8 && /[A-Za-z]/.test(p) && /\d/.test(p); }
+      function randomHex(b = 16) { const a = new Uint8Array(b); crypto.getRandomValues(a); return Array.from(a, x => x.toString(16).padStart(2, "0")).join(""); }
 
       async function hashPassword(password, saltHex) {
         const enc = new TextEncoder();
-        const keyMaterial = await crypto.subtle.importKey("raw", enc.encode(password), { name: "PBKDF2" }, false, ["deriveBits"]);
-        const derivedBits = await crypto.subtle.deriveBits(
-          { name: "PBKDF2", salt: enc.encode(saltHex), iterations: 120000, hash: "SHA-256" },
-          keyMaterial, 256
-        );
-        return Array.from(new Uint8Array(derivedBits), b => b.toString(16).padStart(2, "0")).join("");
+        const km = await crypto.subtle.importKey("raw", enc.encode(password), { name: "PBKDF2" }, false, ["deriveBits"]);
+        const bits = await crypto.subtle.deriveBits({ name: "PBKDF2", salt: enc.encode(saltHex), iterations: 120000, hash: "SHA-256" }, km, 256);
+        return Array.from(new Uint8Array(bits), x => x.toString(16).padStart(2, "0")).join("");
       }
 
-      function getBridgeConfig() {
-        const saved = readJson(KEYS.bridgeCfg, null);
-        return { url: (saved?.url || DEFAULT_BRIDGE_URL).replace(/\/+$/, ""), apiKey: saved?.apiKey || "" };
-      }
-      function hasSupabaseReady() {
-        const cfg = getBridgeConfig();
-        return Boolean(cfg.url && cfg.url.startsWith("https://") && cfg.apiKey && cfg.apiKey.length > 10);
-      }
+      function getBridgeConfig() { const s = readJson(KEYS.bridgeCfg, null); return { url: (s?.url || DEFAULT_BRIDGE_URL).replace(/\/+$/, ""), apiKey: s?.apiKey || "" }; }
+      function hasSupabaseReady() { const c = getBridgeConfig(); return Boolean(c.url && c.url.startsWith("https://") && c.apiKey && c.apiKey.length > 10); }
 
       async function sbRequest(path, method = "GET", body = null) {
-        const cfg = getBridgeConfig();
-        if (!cfg.url || !cfg.apiKey) return { ok: false, skipped: true };
-        const res = await fetch(`${cfg.url}/rest/v1/${path}`, {
+        const c = getBridgeConfig();
+        if (!c.url || !c.apiKey) return { ok: false, skipped: true };
+        const res = await fetch(`${c.url}/rest/v1/${path}`, {
           method,
-          headers: {
-            "apikey": cfg.apiKey,
-            "Authorization": `Bearer ${cfg.apiKey}`,
-            "Content-Type": "application/json",
-            "Prefer": "resolution=merge-duplicates,return=representation"
-          },
+          headers: { "apikey": c.apiKey, "Authorization": `Bearer ${c.apiKey}`, "Content-Type": "application/json", "Prefer": "resolution=merge-duplicates,return=representation" },
           body: body ? JSON.stringify(body) : undefined
         });
         const text = await res.text();
-        let data = null;
-        try { data = text ? JSON.parse(text) : null; } catch { data = text; }
+        let data = null; try { data = text ? JSON.parse(text) : null; } catch { data = text; }
         return { ok: res.ok, status: res.status, data };
       }
 
       async function pushUserToSupabase(user, latestTx = null, latestPayout = null) {
         if (!hasSupabaseReady() || !user) return { ok: false, skipped: true };
         try {
-          await sbRequest("wallets?on_conflict=user_id", "POST", [{
-            user_id: user.id, email: user.email, name: user.name, phone: user.phone,
-            location: user.location, public_id: user.publicId, coins: user.coins,
-            claimed_ref: Boolean(user.claimedRef), bank_account: user.bankAccount, updated_at: new Date().toISOString()
-          }]);
-          if (latestTx) {
-            await sbRequest("coin_ledger?on_conflict=id", "POST", [{
-              id: latestTx.id, user_id: user.id, title: latestTx.title, delta_coins: latestTx.deltaCoins, date_label: latestTx.dateLabel
-            }]);
-          }
-          if (latestPayout) {
-            await sbRequest("payout_requests?on_conflict=id", "POST", [{
-              id: latestPayout.id, user_id: user.id, user_email: user.email, amount_inr: latestPayout.amountInr,
-              coins_used: latestPayout.coinsUsed, bank_holder: latestPayout.bankHolder, bank_account: latestPayout.bankAccount,
-              ifsc: latestPayout.ifsc, status: latestPayout.status
-            }]);
-          }
+          await sbRequest("wallets?on_conflict=user_id", "POST", [{ user_id: user.id, email: user.email, name: user.name, phone: user.phone, location: user.location, public_id: user.publicId, coins: user.coins, claimed_ref: Boolean(user.claimedRef), bank_account: user.bankAccount, updated_at: new Date().toISOString() }]);
+          if (latestTx) await sbRequest("coin_ledger?on_conflict=id", "POST", [{ id: latestTx.id, user_id: user.id, title: latestTx.title, delta_coins: latestTx.deltaCoins, date_label: latestTx.dateLabel }]);
+          if (latestPayout) await sbRequest("payout_requests?on_conflict=id", "POST", [{ id: latestPayout.id, user_id: user.id, user_email: user.email, amount_inr: latestPayout.amountInr, coins_used: latestPayout.coinsUsed, bank_holder: latestPayout.bankHolder, bank_account: latestPayout.bankAccount, ifsc: latestPayout.ifsc, status: latestPayout.status }]);
           return { ok: true };
         } catch (err) { return { ok: false, error: err.message }; }
       }
 
       async function syncAllLocalUsersToSupabase() {
-        if (!hasSupabaseReady()) throw new Error("Enter Bridge Public Key first and click Save Bridge Config.");
+        if (!hasSupabaseReady()) throw new Error("Enter Bridge Public Key first.");
         const users = readJson(KEYS.users, []);
-        for (const u of users) {
-          const res = await pushUserToSupabase(u, (u.activity || [])[0] || null, (u.payouts || [])[0] || null);
-          if (!res.ok && !res.skipped) throw new Error(res.error || `Supabase HTTP ${res.status}. Check SQL tables.`);
-        }
+        for (const u of users) { const r = await pushUserToSupabase(u, (u.activity || [])[0] || null, (u.payouts || [])[0] || null); if (!r.ok && !r.skipped) throw new Error(r.error || `HTTP ${r.status}`); }
         return users.length;
       }
 
       async function pullWalletsFromSupabase() {
-        if (!hasSupabaseReady()) throw new Error("Enter Bridge Public Key first and click Save Bridge Config.");
+        if (!hasSupabaseReady()) throw new Error("Enter Bridge Public Key first.");
         const res = await sbRequest("wallets?select=*");
-        if (!res.ok) throw new Error(`Could not read wallets table (HTTP ${res.status}).`);
-        const remoteRows = Array.isArray(res.data) ? res.data : [];
-        const localUsers = readJson(KEYS.users, []);
-        const byId = new Map(localUsers.map(u => [u.id, u]));
-        for (const r of remoteRows) {
-          const existing = byId.get(r.user_id);
-          if (existing) {
-            byId.set(r.user_id, {
-              ...existing,
-              name: r.name || existing.name, phone: r.phone || existing.phone, location: r.location || existing.location,
-              coins: typeof r.coins === "number" ? r.coins : existing.coins,
-              claimedRef: typeof r.claimed_ref === "boolean" ? r.claimed_ref : existing.claimedRef,
-              bankAccount: r.bank_account || existing.bankAccount
-            });
-          }
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const remote = Array.isArray(res.data) ? res.data : [];
+        const local = readJson(KEYS.users, []);
+        const map = new Map(local.map(u => [u.id, u]));
+        for (const r of remote) {
+          const ex = map.get(r.user_id);
+          if (ex) map.set(r.user_id, { ...ex, name: r.name || ex.name, phone: r.phone || ex.phone, location: r.location || ex.location, coins: typeof r.coins === "number" ? r.coins : ex.coins, bankAccount: r.bank_account || ex.bankAccount });
         }
-        writeJson(KEYS.users, Array.from(byId.values()));
-        return remoteRows.length;
+        writeJson(KEYS.users, Array.from(map.values()));
+        return remote.length;
       }
 
-      function checkLockout(email) {
-        const lockouts = readJson(KEYS.lockouts, {});
-        const entry = lockouts[email];
-        if (!entry) return { locked: false, remainingSec: 0 };
-        if (entry.lockedUntil && Date.now() < entry.lockedUntil) return { locked: true, remainingSec: Math.ceil((entry.lockedUntil - Date.now()) / 1000) };
-        if (entry.lockedUntil && Date.now() >= entry.lockedUntil) { delete lockouts[email]; writeJson(KEYS.lockouts, lockouts); }
-        return { locked: false, remainingSec: 0 };
-      }
-
-      function recordFailedLogin(email) {
-        const lockouts = readJson(KEYS.lockouts, {});
-        const cur = lockouts[email] || { count: 0, lockedUntil: 0 };
-        cur.count += 1;
-        if (cur.count >= MAX_FAILED_ATTEMPTS) { cur.lockedUntil = Date.now() + LOCKOUT_MS; cur.count = 0; }
-        lockouts[email] = cur;
-        writeJson(KEYS.lockouts, lockouts);
-      }
-
-      function clearFailedLogin(email) {
-        const lockouts = readJson(KEYS.lockouts, {});
-        if (lockouts[email]) { delete lockouts[email]; writeJson(KEYS.lockouts, lockouts); }
-      }
-
-      function createSessionToken(userId, email) {
-        const payload = { userId, email, role: email === ADMIN_EMAIL ? "admin" : "member", issuedAt: Date.now(), expiresAt: Date.now() + SESSION_TTL_MS, nonce: randomHex(12) };
-        writeJson(KEYS.session, { token: btoa(unescape(encodeURIComponent(JSON.stringify(payload)))), payload });
-        return payload;
-      }
-
-      function getVerifiedSession() {
-        const sess = readJson(KEYS.session, null);
-        if (!sess || !sess.payload) return null;
-        if (Date.now() > sess.payload.expiresAt) { localStorage.removeItem(KEYS.session); return null; }
-        const users = readJson(KEYS.users, []);
-        return users.find(u => u.id === sess.payload.userId && u.email === sess.payload.email) || null;
-      }
-
-      function assertAdmin(actor) {
-        if (!actor || normalizeEmail(actor.email) !== ADMIN_EMAIL) throw new Error("Unauthorized: Admin privileges required.");
-      }
+      function checkLockout(email) { const l = readJson(KEYS.lockouts, {}); const e = l[email]; if (!e) return { locked: false }; if (e.lockedUntil && Date.now() < e.lockedUntil) return { locked: true, remainingSec: Math.ceil((e.lockedUntil - Date.now()) / 1000) }; return { locked: false }; }
+      function recordFailedLogin(email) { const l = readJson(KEYS.lockouts, {}); const c = l[email] || { count: 0, lockedUntil: 0 }; c.count += 1; if (c.count >= MAX_FAILED_ATTEMPTS) { c.lockedUntil = Date.now() + LOCKOUT_MS; c.count = 0; } l[email] = c; writeJson(KEYS.lockouts, l); }
+      function clearFailedLogin(email) { const l = readJson(KEYS.lockouts, {}); delete l[email]; writeJson(KEYS.lockouts, l); }
+      function createSessionToken(userId, email) { const payload = { userId, email, role: email === ADMIN_EMAIL ? "admin" : "member", issuedAt: Date.now(), expiresAt: Date.now() + SESSION_TTL_MS, nonce: randomHex(12) }; writeJson(KEYS.session, { token: btoa(unescape(encodeURIComponent(JSON.stringify(payload)))), payload }); }
+      function getVerifiedSession() { const s = readJson(KEYS.session, null); if (!s || !s.payload || Date.now() > s.payload.expiresAt) return null; return readJson(KEYS.users, []).find(u => u.id === s.payload.userId && u.email === s.payload.email) || null; }
+      function assertAdmin(actor) { if (!actor || normalizeEmail(actor.email) !== ADMIN_EMAIL) throw new Error("Unauthorized: Admin only."); }
 
       async function signUp({ name, phone, email, password }) {
-        const cleanEmail = normalizeEmail(email);
-        const cleanName = sanitizeText(name || cleanEmail.split("@")[0], 60);
-        const cleanPhone = sanitizeText(phone, 20);
-        if (!isValidEmail(cleanEmail)) throw new Error("Please enter a valid email address.");
-        if (!isStrongPassword(password)) throw new Error("Password must be at least 8 characters and include a letter and a number.");
+        const cleanEmail = normalizeEmail(email), cleanName = sanitizeText(name || cleanEmail.split("@")[0], 60), cleanPhone = sanitizeText(phone, 20);
+        if (!isValidEmail(cleanEmail)) throw new Error("Invalid email.");
+        if (!isStrongPassword(password)) throw new Error("Password must be 8+ chars with letter & number.");
         const users = readJson(KEYS.users, []);
-        if (users.some(u => u.email === cleanEmail)) throw new Error("An account with this email already exists.");
-        const salt = randomHex(16);
-        const passwordHash = await hashPassword(password, salt);
-        const handlePrefix = (cleanPhone.replace(/[^\d]/g, "") || cleanEmail.split("@")[0]).slice(0, 18);
+        if (users.some(u => u.email === cleanEmail)) throw new Error("Email already exists.");
+        const salt = randomHex(16), passwordHash = await hashPassword(password, salt);
         const initTx = { id: "tx_" + randomHex(6), title: "Account created", deltaCoins: 0, dateLabel: new Date().toLocaleDateString("en-GB", { day: "numeric", month: "short" }) };
-        const newUser = {
-          id: "usr_" + randomHex(8), name: cleanName, email: cleanEmail, phone: cleanPhone || "Not provided",
-          location: "Not set", publicId: `${handlePrefix}@veloce`, role: cleanEmail === ADMIN_EMAIL ? "admin" : "member",
-          salt, passwordHash, coins: 0, bankAccount: null, activity: [initTx], payouts: [], claimedRef: false, createdAt: new Date().toISOString()
-        };
-        users.push(newUser);
-        writeJson(KEYS.users, users);
-        createSessionToken(newUser.id, newUser.email);
-        pushUserToSupabase(newUser, initTx, null).catch(() => {});
-        return newUser;
+        const newUser = { id: "usr_" + randomHex(8), name: cleanName, email: cleanEmail, phone: cleanPhone || "Not provided", location: "Not set", publicId: `${(cleanPhone.replace(/[^\d]/g, "") || cleanEmail.split("@")[0]).slice(0, 18)}@veloce`, role: cleanEmail === ADMIN_EMAIL ? "admin" : "member", salt, passwordHash, coins: 0, bankAccount: null, activity: [initTx], payouts: [], claimedRef: false, createdAt: new Date().toISOString() };
+        users.push(newUser); writeJson(KEYS.users, users); createSessionToken(newUser.id, newUser.email); pushUserToSupabase(newUser, initTx, null).catch(() => {}); return newUser;
       }
 
       async function login({ email, password }) {
         const cleanEmail = normalizeEmail(email);
-        if (!isValidEmail(cleanEmail) || !password) throw new Error("Invalid email or password.");
-        const lock = checkLockout(cleanEmail);
-        if (lock.locked) throw new Error(`Too many failed attempts. Try again in ${lock.remainingSec}s.`);
+        const lock = checkLockout(cleanEmail); if (lock.locked) throw new Error(`Locked for ${lock.remainingSec}s.`);
         const users = readJson(KEYS.users, []);
         const user = users.find(u => u.email === cleanEmail);
-        if (!user) { recordFailedLogin(cleanEmail); throw new Error("Invalid email or password."); }
-        const candidateHash = await hashPassword(password, user.salt);
-        if (candidateHash !== user.passwordHash) { recordFailedLogin(cleanEmail); throw new Error("Invalid email or password."); }
-        clearFailedLogin(cleanEmail);
-        user.role = user.email === ADMIN_EMAIL ? "admin" : "member";
-        writeJson(KEYS.users, users);
-        createSessionToken(user.id, user.email);
-        pushUserToSupabase(user, null, null).catch(() => {});
-        return user;
+        if (!user || (await hashPassword(password, user.salt)) !== user.passwordHash) { recordFailedLogin(cleanEmail); throw new Error("Invalid email or password."); }
+        clearFailedLogin(cleanEmail); user.role = user.email === ADMIN_EMAIL ? "admin" : "member"; writeJson(KEYS.users, users); createSessionToken(user.id, user.email); return user;
       }
 
       function logout() { localStorage.removeItem(KEYS.session); }
-
-      function updateUserRecord(userId, mutator) {
-        const users = readJson(KEYS.users, []);
-        const idx = users.findIndex(u => u.id === userId);
-        if (idx === -1) throw new Error("User not found.");
-        users[idx] = mutator(users[idx]);
-        writeJson(KEYS.users, users);
-        return users[idx];
-      }
-
+      function updateUserRecord(userId, mutator) { const users = readJson(KEYS.users, []); const i = users.findIndex(u => u.id === userId); if (i === -1) throw new Error("User not found."); users[i] = mutator(users[i]); writeJson(KEYS.users, users); return users[i]; }
       function mutateCoins(userId, deltaCoins, title) {
-        const delta = Number(deltaCoins);
-        if (!Number.isInteger(delta) || delta === 0) throw new Error("Coin change must be a non-zero integer.");
-        let createdTx = null;
-        const updated = updateUserRecord(userId, u => {
-          const nextCoins = u.coins + delta;
-          if (nextCoins < 0) throw new Error("Insufficient coin balance.");
-          createdTx = { id: "tx_" + randomHex(6), title: sanitizeText(title, 80), deltaCoins: delta, dateLabel: new Date().toLocaleDateString("en-GB", { day: "numeric", month: "short" }) };
-          return { ...u, coins: nextCoins, activity: [createdTx, ...(u.activity || [])].slice(0, 50) };
+        const delta = Number(deltaCoins); if (!Number.isInteger(delta) || delta === 0) throw new Error("Invalid coins.");
+        let tx = null;
+        const u = updateUserRecord(userId, usr => {
+          if (usr.coins + delta < 0) throw new Error("Insufficient coins.");
+          tx = { id: "tx_" + randomHex(6), title: sanitizeText(title, 80), deltaCoins: delta, dateLabel: new Date().toLocaleDateString("en-GB", { day: "numeric", month: "short" }) };
+          return { ...usr, coins: usr.coins + delta, activity: [tx, ...(usr.activity || [])].slice(0, 50) };
         });
-        pushUserToSupabase(updated, createdTx, null).catch(() => {});
-        return updated;
-      }
-
-      function claimReferralOnce(userId) {
-        let createdTx = null;
-        const updated = updateUserRecord(userId, u => {
-          if (u.claimedRef) throw new Error("Referral bonus already claimed on this account");
-          createdTx = { id: "tx_" + randomHex(6), title: "Refer VELOCE bonus", deltaCoins: 50, dateLabel: new Date().toLocaleDateString("en-GB", { day: "numeric", month: "short" }) };
-          return { ...u, claimedRef: true, coins: u.coins + 50, activity: [createdTx, ...(u.activity || [])].slice(0, 50) };
-        });
-        pushUserToSupabase(updated, createdTx, null).catch(() => {});
-        return updated;
+        pushUserToSupabase(u, tx, null).catch(() => {});
+        return u;
       }
 
       function requestWithdraw(userId, amountInr) {
-        const amt = Number(amountInr);
-        if (!Number.isFinite(amt) || amt < MIN_WITHDRAW_INR) throw new Error(`Minimum withdrawal is ₹${MIN_WITHDRAW_INR}.`);
+        const amt = Number(amountInr); if (!Number.isFinite(amt) || amt < MIN_WITHDRAW_INR) throw new Error(`Minimum ₹${MIN_WITHDRAW_INR}.`);
         const coinsNeeded = Math.round(amt * COINS_PER_INR);
-        let payoutEntry = null, createdTx = null;
-        const updated = updateUserRecord(userId, u => {
-          const pm = u.bankAccount;
-          if (!pm || !pm.accountNo) throw new Error("Please add your payout method first.");
-          if (u.coins < coinsNeeded) throw new Error("Insufficient coins for this withdrawal.");
-          const methodLabel = pm.methodLabel || pm.method || "Bank Account";
-          payoutEntry = {
-            id: "po_" + randomHex(6), userId: u.id, userEmail: u.email, amountInr: amt, coinsUsed: coinsNeeded,
-            method: pm.method || "bank", methodLabel, bankHolder: pm.holder, bankAccount: pm.accountNo, ifsc: pm.ifsc || methodLabel,
-            status: "pending", createdAt: new Date().toISOString()
-          };
-          createdTx = { id: "tx_" + randomHex(6), title: `Withdraw via ${methodLabel} (₹${amt.toFixed(2)})`, deltaCoins: -coinsNeeded, dateLabel: new Date().toLocaleDateString("en-GB", { day: "numeric", month: "short" }) };
-          return { ...u, coins: u.coins - coinsNeeded, payouts: [payoutEntry, ...(u.payouts || [])], activity: [createdTx, ...(u.activity || [])].slice(0, 50) };
+        let po = null, tx = null;
+        const u = updateUserRecord(userId, usr => {
+          const pm = usr.bankAccount; if (!pm || !pm.accountNo) throw new Error("Add payout method first.");
+          if (usr.coins < coinsNeeded) throw new Error("Insufficient coins.");
+          po = { id: "po_" + randomHex(6), userId: usr.id, userEmail: usr.email, amountInr: amt, coinsUsed: coinsNeeded, method: pm.method, methodLabel: pm.methodLabel, bankHolder: pm.holder, bankAccount: pm.accountNo, ifsc: pm.ifsc, status: "pending", createdAt: new Date().toISOString() };
+          tx = { id: "tx_" + randomHex(6), title: `Withdraw via ${pm.methodLabel} (₹${amt.toFixed(2)})`, deltaCoins: -coinsNeeded, dateLabel: new Date().toLocaleDateString("en-GB", { day: "numeric", month: "short" }) };
+          return { ...usr, coins: usr.coins - coinsNeeded, payouts: [po, ...(usr.payouts || [])], activity: [tx, ...(usr.activity || [])].slice(0, 50) };
         });
-        pushUserToSupabase(updated, createdTx, payoutEntry).catch(() => {});
-        return updated;
+        pushUserToSupabase(u, tx, po).catch(() => {});
+        return u;
       }
 
       function setBankAccount(userId, { method, holder, accountNo, ifsc }) {
-        const methodMap = { bank: "Bank Account", upi: "UPI", phonepe: "PhonePe", paytm: "Paytm", gpay: "Google Pay", amazon_gift: "Amazon Gift Card", flipkart_gift: "Flipkart Gift Card" };
-        const mKey = methodMap[method] ? method : "bank";
-        const methodLabel = methodMap[mKey];
-        const h = sanitizeText(holder, 80), acc = sanitizeText(accountNo, 60), code = sanitizeText(ifsc || methodLabel, 24).toUpperCase();
-        if (!h || acc.length < 4) throw new Error("Please provide valid recipient/holder name and account/UPI/email details.");
-        if (mKey === "bank" && code.length < 4) throw new Error("Please provide a valid IFSC code for Bank Account.");
-        const updated = updateUserRecord(userId, u => ({ ...u, bankAccount: { method: mKey, methodLabel, holder: h, accountNo: acc, ifsc: code } }));
-        pushUserToSupabase(updated, null, null).catch(() => {});
-        return updated;
+        const map = { bank: "Bank Account", upi: "UPI", phonepe: "PhonePe", paytm: "Paytm", gpay: "Google Pay", amazon_gift: "Amazon Gift Card", flipkart_gift: "Flipkart Gift Card" };
+        const mKey = map[method] ? method : "bank", h = sanitizeText(holder, 80), acc = sanitizeText(accountNo, 60), code = sanitizeText(ifsc || map[mKey], 24).toUpperCase();
+        if (!h || acc.length < 4) throw new Error("Invalid payout details.");
+        const u = updateUserRecord(userId, usr => ({ ...usr, bankAccount: { method: mKey, methodLabel: map[mKey], holder: h, accountNo: acc, ifsc: code } }));
+        pushUserToSupabase(u).catch(() => {});
+        return u;
       }
 
-      function setLocation(userId, location) {
-        const loc = sanitizeText(location, 60);
-        if (!loc) throw new Error("Location cannot be empty.");
-        const updated = updateUserRecord(userId, u => ({ ...u, location: loc }));
-        pushUserToSupabase(updated, null, null).catch(() => {});
-        return updated;
-      }
-
-      function deleteUserAccount(userId) {
-        const users = readJson(KEYS.users, []).filter(u => u.id !== userId);
-        writeJson(KEYS.users, users);
-        localStorage.removeItem(KEYS.session);
-        if (hasSupabaseReady()) sbRequest(`wallets?user_id=eq.${encodeURIComponent(userId)}`, "DELETE").catch(() => {});
-      }
-
+      function setLocation(userId, loc) { const l = sanitizeText(loc, 60); if (!l) throw new Error("Empty location."); return updateUserRecord(userId, usr => ({ ...usr, location: l })); }
+      function deleteUserAccount(userId) { writeJson(KEYS.users, readJson(KEYS.users, []).filter(u => u.id !== userId)); localStorage.removeItem(KEYS.session); }
       function adminGetAllUsers(actor) { assertAdmin(actor); return readJson(KEYS.users, []); }
-      function adminAdjustUserCoins(actor, targetUserId, deltaCoins, reason) { assertAdmin(actor); return mutateCoins(targetUserId, deltaCoins, reason || "Admin adjustment"); }
-
-      function adminDecidePayout(actor, targetUserId, payoutId, decision) {
+      function adminAdjustUserCoins(actor, id, delta, reason) { assertAdmin(actor); return mutateCoins(id, delta, reason); }
+      function adminDecidePayout(actor, uid, pid, decision) {
         assertAdmin(actor);
-        if (!["approved", "rejected"].includes(decision)) throw new Error("Invalid decision.");
-        let decidedPayout = null, refundTx = null;
-        const updated = updateUserRecord(targetUserId, u => {
-          let refundCoins = 0;
-          const payouts = (u.payouts || []).map(p => {
-            if (p.id === payoutId && p.status === "pending") {
-              if (decision === "rejected") refundCoins = p.coinsUsed;
-              decidedPayout = { ...p, status: decision };
-              return decidedPayout;
-            }
-            return p;
-          });
-          let activity = u.activity || [];
-          if (refundCoins > 0) {
-            refundTx = { id: "tx_" + randomHex(6), title: "Withdrawal rejected (coins refunded)", deltaCoins: refundCoins, dateLabel: new Date().toLocaleDateString("en-GB", { day: "numeric", month: "short" }) };
-            activity = [refundTx, ...activity];
-          }
-          return { ...u, coins: u.coins + refundCoins, payouts, activity: activity.slice(0, 50) };
+        return updateUserRecord(uid, usr => {
+          let refund = 0;
+          const payouts = (usr.payouts || []).map(p => p.id === pid && p.status === "pending" ? (refund = decision === "rejected" ? p.coinsUsed : 0, { ...p, status: decision }) : p);
+          return { ...usr, coins: usr.coins + refund, payouts };
         });
-        pushUserToSupabase(updated, refundTx, decidedPayout).catch(() => {});
-        return updated;
       }
+      function saveBridgeConfig(actor, url, apiKey) { assertAdmin(actor); const cfg = { url: sanitizeText(url, 200).replace(/\/+$/, "") || DEFAULT_BRIDGE_URL, apiKey: sanitizeText(apiKey, 250) }; writeJson(KEYS.bridgeCfg, cfg); return cfg; }
 
-      function saveBridgeConfig(actor, url, apiKey) {
-        assertAdmin(actor);
-        const cfg = { url: sanitizeText(url, 200).replace(/\/+$/, "") || DEFAULT_BRIDGE_URL, apiKey: sanitizeText(apiKey, 250), updatedAt: new Date().toISOString() };
-        writeJson(KEYS.bridgeCfg, cfg);
-        return cfg;
-      }
-
-      return {
-        ADMIN_EMAIL, COINS_PER_INR, MIN_WITHDRAW_INR, signUp, login, logout, getVerifiedSession,
-        mutateCoins, claimReferralOnce, requestWithdraw, setBankAccount, setLocation, deleteUserAccount,
-        adminGetAllUsers, adminAdjustUserCoins, adminDecidePayout, saveBridgeConfig, getBridgeConfig,
-        hasSupabaseReady, syncAllLocalUsersToSupabase, pullWalletsFromSupabase, sbRequest
-      };
+      return { ADMIN_EMAIL, COINS_PER_INR, MIN_WITHDRAW_INR, signUp, login, logout, getVerifiedSession, mutateCoins, requestWithdraw, setBankAccount, setLocation, deleteUserAccount, adminGetAllUsers, adminAdjustUserCoins, adminDecidePayout, saveBridgeConfig, getBridgeConfig, hasSupabaseReady, syncAllLocalUsersToSupabase, pullWalletsFromSupabase, sbRequest };
     })();
 
-    /* =========================================================================
-       FRONTEND VIEW LAYER + DEDICATED INTERFACES + POLLS + NOTIFICATIONS
-       ========================================================================= */
-    let currentUser = null, currentTab = "home", authMode = "login";
-    let currentAuthCaptcha = "", currentLogoutCaptcha = "", photoRotatorTimer = null, deferredInstallPrompt = null;
-    let activeModuleKey = "Poll";
+    let currentUser = null, currentTab = "home", authMode = "login", currentAuthCaptcha = "", currentLogoutCaptcha = "", photoRotatorTimer = null, deferredInstallPrompt = null;
 
-    const VELOCE_POLLS_KEY = "veloce_live_polls_v1";
-    const VELOCE_VOTES_KEY = "veloce_poll_votes_v1";
+    const VELOCE_CAMPAIGNS_KEY = "veloce_admin_campaigns_v1";
+    const VELOCE_CLAIMS_KEY = "veloce_campaign_claims_v1";
     const PHOTO_USAGE_KEY = "veloce_hero_photo_usage_v1";
     const PHOTO_ROTATE_INTERVAL_MS = 20 * 60 * 1000;
-
     const HERO_PHOTOS = [
       "https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=900&q=80",
       "https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=900&q=80",
-      "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=900&q=80",
-      "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=80",
-      "https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=900&q=80"
+      "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=900&q=80"
     ];
 
     const EARN_CATEGORIES = [
-      { key: "Videos", status: "None right now", reward: 20, svg: `<svg width="34" height="34" viewBox="0 0 36 36" fill="none"><rect x="4" y="8" width="28" height="20" rx="5" fill="#27272a" stroke="#a1a1aa" stroke-width="1.6"/><polygon points="15,13 23,18 15,23" fill="#facc15"/></svg>` },
-      { key: "Banner", status: "None right now", reward: 15, svg: `<svg width="34" height="34" viewBox="0 0 36 36" fill="none"><rect x="5" y="9" width="26" height="18" rx="4" fill="#27272a" stroke="#a1a1aa" stroke-width="1.6"/><line x1="10" y1="15" x2="26" y2="15" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/><line x1="10" y1="21" x2="20" y2="21" stroke="#a1a1aa" stroke-width="2" stroke-linecap="round"/></svg>` },
-      { key: "Poll", status: "Admin live only", reward: 10, svg: `<svg width="34" height="34" viewBox="0 0 36 36" fill="none"><rect x="6" y="6" width="24" height="24" rx="5" fill="#27272a" stroke="#a1a1aa" stroke-width="1.6"/><rect x="11" y="18" width="3" height="7" fill="#60a5fa"/><rect x="16.5" y="13" width="3" height="12" fill="#4ade80"/><rect x="22" y="16" width="3" height="9" fill="#facc15"/></svg>` },
-      { key: "Survey", status: "None right now", reward: 25, svg: `<svg width="34" height="34" viewBox="0 0 36 36" fill="none"><rect x="8" y="5" width="20" height="26" rx="4" fill="#27272a" stroke="#a1a1aa" stroke-width="1.6"/><path d="M12 13h12M12 18h12M12 23h7" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/></svg>` },
-      { key: "Review", status: "None right now", reward: 20, svg: `<svg width="34" height="34" viewBox="0 0 36 36" fill="none"><polygon points="18,6 21.5,13.5 29.5,14.5 23.7,20 25.2,28 18,24 10.8,28 12.3,20 6.5,14.5 14.5,13.5" fill="#facc15" fill-opacity="0.22" stroke="#facc15" stroke-width="1.6"/></svg>` },
-      { key: "Download", status: "None right now", reward: 30, svg: `<svg width="34" height="34" viewBox="0 0 36 36" fill="none"><circle cx="18" cy="18" r="12" fill="#14532d" fill-opacity="0.45" stroke="#4ade80" stroke-width="1.6"/><path d="M18 11v11m0 0l-4-4m4 4l4-4" stroke="#4ade80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>` },
-      { key: "Offers", status: "None right now", reward: 35, svg: `<svg width="34" height="34" viewBox="0 0 36 36" fill="none"><rect x="7" y="8" width="22" height="20" rx="5" fill="#312e81" fill-opacity="0.55" stroke="#a5b4fc" stroke-width="1.6"/><circle cx="14" cy="15" r="2" fill="#ffffff"/><circle cx="22" cy="21" r="2" fill="#ffffff"/><line x1="22" y1="14" x2="14" y2="22" stroke="#ffffff" stroke-width="1.6"/></svg>` },
-      { key: "Refer & earn", status: "50 coins", reward: 50, svg: `<svg width="34" height="34" viewBox="0 0 36 36" fill="none"><rect x="11" y="9" width="14" height="19" rx="5" fill="#422006" fill-opacity="0.65" stroke="#facc15" stroke-width="1.6"/><rect x="13" y="6" width="10" height="4" rx="1.5" fill="#facc15"/></svg>` }
+      { key: "Videos", defaultReward: 20, svg: `<svg width="34" height="34" viewBox="0 0 36 36" fill="none"><rect x="4" y="8" width="28" height="20" rx="5" fill="#27272a" stroke="#a1a1aa" stroke-width="1.6"/><polygon points="15,13 23,18 15,23" fill="#facc15"/></svg>` },
+      { key: "Banner", defaultReward: 15, svg: `<svg width="34" height="34" viewBox="0 0 36 36" fill="none"><rect x="5" y="9" width="26" height="18" rx="4" fill="#27272a" stroke="#a1a1aa" stroke-width="1.6"/><line x1="10" y1="15" x2="26" y2="15" stroke="#ffffff" stroke-width="2"/></svg>` },
+      { key: "Poll", defaultReward: 10, svg: `<svg width="34" height="34" viewBox="0 0 36 36" fill="none"><rect x="6" y="6" width="24" height="24" rx="5" fill="#27272a" stroke="#a1a1aa" stroke-width="1.6"/><rect x="11" y="18" width="3" height="7" fill="#60a5fa"/><rect x="16.5" y="13" width="3" height="12" fill="#4ade80"/><rect x="22" y="16" width="3" height="9" fill="#facc15"/></svg>` },
+      { key: "Survey", defaultReward: 25, svg: `<svg width="34" height="34" viewBox="0 0 36 36" fill="none"><rect x="8" y="5" width="20" height="26" rx="4" fill="#27272a" stroke="#a1a1aa" stroke-width="1.6"/><path d="M12 13h12M12 18h12" stroke="#ffffff" stroke-width="1.8"/></svg>` },
+      { key: "Review", defaultReward: 20, svg: `<svg width="34" height="34" viewBox="0 0 36 36" fill="none"><polygon points="18,6 21.5,13.5 29.5,14.5 23.7,20 25.2,28 18,24 10.8,28 12.3,20 6.5,14.5 14.5,13.5" fill="#facc15" fill-opacity="0.22" stroke="#facc15" stroke-width="1.6"/></svg>` },
+      { key: "Download", defaultReward: 30, svg: `<svg width="34" height="34" viewBox="0 0 36 36" fill="none"><circle cx="18" cy="18" r="12" fill="#14532d" fill-opacity="0.45" stroke="#4ade80" stroke-width="1.6"/><path d="M18 11v11m0 0l-4-4m4 4l4-4" stroke="#4ade80" stroke-width="2"/></svg>` },
+      { key: "Offers", defaultReward: 35, svg: `<svg width="34" height="34" viewBox="0 0 36 36" fill="none"><rect x="7" y="8" width="22" height="20" rx="5" fill="#312e81" fill-opacity="0.55" stroke="#a5b4fc" stroke-width="1.6"/></svg>` },
+      { key: "Refer & earn", defaultReward: 50, svg: `<svg width="34" height="34" viewBox="0 0 36 36" fill="none"><rect x="11" y="9" width="14" height="19" rx="5" fill="#422006" fill-opacity="0.65" stroke="#facc15" stroke-width="1.6"/></svg>` }
     ];
 
-    function readPolls() { try { return JSON.parse(localStorage.getItem(VELOCE_POLLS_KEY) || "[]"); } catch { return []; } }
-    function writePolls(list) { localStorage.setItem(VELOCE_POLLS_KEY, JSON.stringify(list)); }
-    function readVotes() { try { return JSON.parse(localStorage.getItem(VELOCE_VOTES_KEY) || "[]"); } catch { return []; } }
-    function writeVotes(list) { localStorage.setItem(VELOCE_VOTES_KEY, JSON.stringify(list)); }
-    function getActiveLivePoll() { return readPolls().find(p => p && p.is_active === true) || null; }
-    function hasCompletedPoll(pollId, userId) { return readVotes().some(v => v.poll_id === pollId && v.user_id === userId); }
+    function readCampaigns() { try { return JSON.parse(localStorage.getItem(VELOCE_CAMPAIGNS_KEY) || "[]"); } catch { return []; } }
+    function writeCampaigns(list) { localStorage.setItem(VELOCE_CAMPAIGNS_KEY, JSON.stringify(list)); }
+    function readClaims() { try { return JSON.parse(localStorage.getItem(VELOCE_CLAIMS_KEY) || "[]"); } catch { return []; } }
+    function writeClaims(list) { localStorage.setItem(VELOCE_CLAIMS_KEY, JSON.stringify(list)); }
+
+    function getActiveCampaignForCategory(category) {
+      return readCampaigns().find(c => c && c.category === category && c.is_active === true) || null;
+    }
+
+    function hasClaimedCampaign(campaignId, userId) {
+      return readClaims().some(cl => cl.campaign_id === campaignId && cl.user_id === userId);
+    }
 
     function getLiveNotifications(user) {
-      const items = [];
-      const activePoll = getActiveLivePoll();
-      if (activePoll) {
-        const done = user ? hasCompletedPoll(activePoll.id, user.id) : false;
-        items.push({
-          type: "Poll",
-          title: activePoll.title,
-          detail: done ? "Already completed" : `+${activePoll.reward_coins || 10} coins available`,
-          action: "closeModal();openCategoryInterface('Poll');"
-        });
-      }
-      if (user && !user.claimedRef) {
-        items.push({
-          type: "Referral",
-          title: "Refer VELOCE",
-          detail: "50 coins bonus available",
-          action: "closeModal();openCategoryInterface('Refer & earn');"
-        });
-      }
-      return items;
+      if (!user) return [];
+      const active = readCampaigns().filter(c => c.is_active === true && !hasClaimedCampaign(c.id, user.id));
+      return active.map(c => ({
+        category: c.category,
+        title: c.title,
+        detail: `+${c.reward_coins} coins live`
+      }));
     }
 
     function updateNotificationBadge() {
@@ -1291,398 +685,218 @@
       else badge.classList.add("hidden");
     }
 
-    function openCategoryInterface(key) {
-      activeModuleKey = key;
-      document.getElementById("moduleTitle").textContent = key;
-      const body = document.getElementById("moduleBody");
-
-      if (key === "Poll") {
-        const poll = getActiveLivePoll();
-        if (!poll) {
-          body.innerHTML = `
-            <div class="state-hero-card">
-              <div style="font-size:18px;font-weight:800;margin-bottom:6px;">No polls right now</div>
-              <div style="font-size:13px;color:var(--text-secondary);">Admin has not published an active poll yet.</div>
-            </div>
-          `;
-        } else if (currentUser && hasCompletedPoll(poll.id, currentUser.id)) {
-          body.innerHTML = `
-            <div class="state-hero-card">
-              <div style="font-size:20px;font-weight:800;margin-bottom:6px;">Already completed</div>
-              <div style="font-size:13px;color:var(--text-secondary);">Earned ${poll.reward_coins || 10} coins for "${escapeHtml(poll.title)}".</div>
-            </div>
-          `;
-        } else {
-          const opts = (poll.options || []).map((o, i) => `
-            <label class="poll-option-card ${i === 0 ? "selected" : ""}" onclick="highlightPollOption(this)">
-              <input type="radio" name="veloceModulePollOpt" value="${escapeHtml(o)}" ${i === 0 ? "checked" : ""} />
-              <span style="font-size:14px;font-weight:600;">${escapeHtml(o)}</span>
-            </label>
-          `).join("");
-          body.innerHTML = `
-            <div class="card">
-              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-                <span class="badge badge-admin">LIVE POLL</span>
-                <span style="font-size:13px;font-weight:700;color:#4ade80;">+${poll.reward_coins || 10} coins</span>
-              </div>
-              <div style="font-size:18px;font-weight:800;margin-bottom:6px;">${escapeHtml(poll.title)}</div>
-              <div style="font-size:14px;color:var(--text-secondary);margin-bottom:14px;">${escapeHtml(poll.question)}</div>
-              <form onsubmit="submitModulePoll(event, '${escapeHtml(poll.id)}')">
-                ${opts}
-                <button type="submit" class="btn-primary">Submit Poll</button>
-              </form>
-            </div>
-          `;
-        }
-      } else if (key === "Refer & earn") {
-        const refCode = currentUser?.publicId || "VELOCE";
-        const claimed = Boolean(currentUser?.claimedRef);
-        body.innerHTML = `
-          <div class="card" style="margin-bottom:12px;">
-            <div style="font-size:18px;font-weight:800;margin-bottom:4px;">Refer VELOCE</div>
-            <div style="font-size:13px;color:var(--text-secondary);margin-bottom:14px;">Share your referral ID with friends. Reward: 50 coins (₹5.00).</div>
-            <div class="field">
-              <label>Your Referral ID</label>
-              <input class="input" type="text" readonly value="${escapeHtml(refCode)}" />
-            </div>
-            <button class="btn-secondary" onclick="copyText('${escapeHtml(refCode)}')">Copy Referral ID</button>
+    function openNotifications() {
+      const items = getLiveNotifications(currentUser);
+      if (!items.length) return openModal(`<div class="modal-head"><h3>Notifications</h3><button class="link-muted" onclick="closeModal()">Close</button></div><div style="text-align:center;padding:24px 8px;color:var(--text-secondary);font-size:13px;">No notifications right now</div>`);
+      openModal(`
+        <div class="modal-head"><h3>Notifications</h3><button class="link-muted" onclick="closeModal()">Close</button></div>
+        ${items.map(it => `
+          <div onclick="closeModal();openCategoryInterface('${escapeHtml(it.category)}');" style="background:var(--bg-elevated);border:1px solid var(--border-subtle);border-radius:12px;padding:12px;margin-bottom:8px;cursor:pointer;">
+            <div style="font-size:11px;color:var(--accent-gold);font-weight:700;">${escapeHtml(it.category)}</div>
+            <div style="font-size:14px;font-weight:700;margin-top:2px;">${escapeHtml(it.title)}</div>
+            <div style="font-size:12px;color:var(--text-secondary);margin-top:2px;">${escapeHtml(it.detail)}</div>
           </div>
-          <button class="${claimed ? "btn-secondary" : "btn-primary"}" ${claimed ? "disabled" : ""} onclick="claimReferralReward();openCategoryInterface('Refer & earn');">
-            ${claimed ? "Referral Bonus Already Claimed" : "Claim 50 Coins Referral Bonus"}
-          </button>
+        `).join("")}
+      `);
+    }
+
+    function openCategoryInterface(category) {
+      document.getElementById("moduleTitle").textContent = category;
+      const body = document.getElementById("moduleBody");
+      const camp = getActiveCampaignForCategory(category);
+
+      if (!camp) {
+        body.innerHTML = `<div class="state-hero-card"><div style="font-size:18px;font-weight:800;margin-bottom:6px;">Not available right now</div><div style="font-size:13px;color:var(--text-secondary);">Admin has not published an active ${escapeHtml(category)} campaign.</div></div>`;
+        return navigateTab("module");
+      }
+
+      if (currentUser && hasClaimedCampaign(camp.id, currentUser.id)) {
+        body.innerHTML = `<div class="state-hero-card"><div style="font-size:18px;font-weight:800;margin-bottom:6px;">Already completed</div><div style="font-size:13px;color:var(--text-secondary);">Not available right now. Wait for admin to publish a new one.</div></div>`;
+        return navigateTab("module");
+      }
+
+      if (category === "Poll" && Array.isArray(camp.options) && camp.options.length >= 2) {
+        body.innerHTML = `
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;margin-bottom:8px;"><span class="badge badge-admin">LIVE POLL</span><span style="color:#4ade80;font-weight:700;">+${camp.reward_coins} coins</span></div>
+            <div style="font-size:18px;font-weight:800;margin-bottom:6px;">${escapeHtml(camp.title)}</div>
+            <div style="font-size:13px;color:var(--text-secondary);margin-bottom:12px;">${escapeHtml(camp.description)}</div>
+            <form onsubmit="submitCampaignClaim(event, '${escapeHtml(camp.id)}', true)">
+              ${camp.options.map((o, i) => `<label class="poll-option-card ${i===0?"selected":""}" onclick="document.querySelectorAll('.poll-option-card').forEach(x=>x.classList.remove('selected'));this.classList.add('selected');"><input type="radio" name="campPollOpt" value="${escapeHtml(o)}" ${i===0?"checked":""}/><span>${escapeHtml(o)}</span></label>`).join("")}
+              <button type="submit" class="btn-primary">Submit Poll</button>
+            </form>
+          </div>
         `;
       } else {
-        const messages = {
-          "Videos": "No video ads available right now. Check back when a campaign goes live.",
-          "Banner": "No banner campaigns available right now.",
-          "Survey": "No surveys available right now.",
-          "Review": "No review tasks available right now.",
-          "Download": "No app download offers available right now.",
-          "Offers": "No partner offers available right now."
-        };
         body.innerHTML = `
-          <div class="state-hero-card">
-            <div style="font-size:18px;font-weight:800;margin-bottom:6px;">No campaigns available</div>
-            <div style="font-size:13px;color:var(--text-secondary);">${escapeHtml(messages[key] || "No active tasks right now.")}</div>
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;margin-bottom:8px;"><span class="badge badge-ok">LIVE</span><span style="color:#4ade80;font-weight:700;">+${camp.reward_coins} coins</span></div>
+            <div style="font-size:18px;font-weight:800;margin-bottom:6px;">${escapeHtml(camp.title)}</div>
+            <div style="font-size:13px;color:var(--text-secondary);margin-bottom:14px;">${escapeHtml(camp.description)}</div>
+            <form onsubmit="submitCampaignClaim(event, '${escapeHtml(camp.id)}', false)">
+              <button type="submit" class="btn-primary">Complete &amp; Claim +${camp.reward_coins} Coins</button>
+            </form>
           </div>
         `;
       }
-
       navigateTab("module");
     }
 
-    function highlightPollOption(el) {
-      document.querySelectorAll(".poll-option-card").forEach(c => c.classList.remove("selected"));
-      el.classList.add("selected");
-    }
-
-    function submitModulePoll(e, pollId) {
+    function submitCampaignClaim(e, campaignId, isPoll) {
       e.preventDefault();
       if (!currentUser) return;
-      const poll = readPolls().find(p => p.id === pollId && p.is_active);
-      if (!poll) return showToast("No polls right now");
-      if (hasCompletedPoll(pollId, currentUser.id)) return showToast("Already completed");
-      const checked = document.querySelector('input[name="veloceModulePollOpt"]:checked');
-      if (!checked) return showToast("Select an option");
-      const voteRow = { id: "vote_" + Date.now(), poll_id: pollId, user_id: currentUser.id, selected_option: checked.value, at: new Date().toISOString() };
-      writeVotes([...readVotes(), voteRow]);
-      const reward = poll.reward_coins || 10;
-      currentUser = VeloceBackendBridge.mutateCoins(currentUser.id, reward, `Poll: ${poll.title}`);
-      if (VeloceBackendBridge.hasSupabaseReady()) VeloceBackendBridge.sbRequest("poll_votes?on_conflict=poll_id,user_id", "POST", [voteRow]).catch(() => {});
+      const camp = readCampaigns().find(c => c.id === campaignId && c.is_active === true);
+      if (!camp) return showToast("Not available right now");
+      if (hasClaimedCampaign(camp.id, currentUser.id)) return showToast("Already completed");
+      if (isPoll && !document.querySelector('input[name="campPollOpt"]:checked')) return showToast("Select an option");
+
+      writeClaims([...readClaims(), { campaign_id: camp.id, user_id: currentUser.id, at: new Date().toISOString() }]);
+      currentUser = VeloceBackendBridge.mutateCoins(currentUser.id, Number(camp.reward_coins || 10), `${camp.category}: ${camp.title}`);
       renderAuthenticatedApp();
-      openCategoryInterface("Poll");
-      showToast(`+${reward} coins credited!`);
+      openCategoryInterface(camp.category);
+      showToast(`+${camp.reward_coins} coins credited!`);
     }
 
-    function copyText(txt) {
-      navigator.clipboard?.writeText(txt).then(() => showToast("Copied!")).catch(() => showToast(txt));
-    }
-
-    function adminPublishPoll() {
+    function adminPublishCampaign() {
       if (!currentUser || currentUser.role !== "admin") return showToast("Admin only");
-      const title = (document.getElementById("pollTitleInput")?.value || "").trim();
-      const question = (document.getElementById("pollQuestionInput")?.value || "").trim();
-      const rawOpts = (document.getElementById("pollOptionsInput")?.value || "").split(",").map(s => s.trim()).filter(Boolean);
-      if (!title || !question || rawOpts.length < 2) return showToast("Title, question, and at least 2 options required");
-      const existing = readPolls().map(p => ({ ...p, is_active: false }));
-      const poll = { id: "poll_" + Date.now(), title, question, options: rawOpts, reward_coins: 10, is_active: true };
-      writePolls([poll, ...existing]);
-      document.getElementById("pollTitleInput").value = "";
-      document.getElementById("pollQuestionInput").value = "";
-      document.getElementById("pollOptionsInput").value = "";
-      renderAdminPollsList();
-      updateNotificationBadge();
-      if (VeloceBackendBridge.hasSupabaseReady()) {
-        VeloceBackendBridge.sbRequest("polls?is_active=eq.true", "PATCH", { is_active: false }).catch(() => {});
-        VeloceBackendBridge.sbRequest("polls?on_conflict=id", "POST", [poll]).catch(() => {});
-      }
-      showToast("Live poll published (+10 coins)");
+      const category = document.getElementById("campCategorySelect").value;
+      const title = (document.getElementById("campTitleInput").value || "").trim();
+      const description = (document.getElementById("campDescInput").value || "").trim();
+      const options = (document.getElementById("campOptionsInput").value || "").split(",").map(s => s.trim()).filter(Boolean);
+      const reward_coins = Math.max(1, parseInt(document.getElementById("campRewardInput").value, 10) || 10);
+      if (!title || !description) return showToast("Title and description required");
+
+      const updated = readCampaigns().map(c => c.category === category ? { ...c, is_active: false } : c);
+      updated.unshift({ id: "camp_" + Date.now(), category, title, description, options, reward_coins, is_active: true });
+      writeCampaigns(updated);
+      document.getElementById("campTitleInput").value = "";
+      document.getElementById("campDescInput").value = "";
+      document.getElementById("campOptionsInput").value = "";
+      renderAdminCampaignsList();
+      renderAuthenticatedApp();
+      showToast(`${category} published live!`);
     }
 
-    function togglePollActive(pollId, activate) {
+    function toggleCampaignActive(id, activate) {
       if (!currentUser || currentUser.role !== "admin") return;
-      const list = readPolls().map(p => activate ? { ...p, is_active: p.id === pollId } : (p.id === pollId ? { ...p, is_active: false } : p));
-      writePolls(list);
-      renderAdminPollsList();
-      updateNotificationBadge();
-      if (VeloceBackendBridge.hasSupabaseReady()) {
-        if (activate) VeloceBackendBridge.sbRequest("polls?is_active=eq.true", "PATCH", { is_active: false }).catch(() => {});
-        VeloceBackendBridge.sbRequest(`polls?id=eq.${encodeURIComponent(pollId)}`, "PATCH", { is_active: Boolean(activate) }).catch(() => {});
-      }
-      showToast(activate ? "Poll activated" : "Poll turned off");
+      const target = readCampaigns().find(c => c.id === id);
+      const list = readCampaigns().map(c => {
+        if (activate && target && c.category === target.category) return { ...c, is_active: c.id === id };
+        return c.id === id ? { ...c, is_active: Boolean(activate) } : c;
+      });
+      writeCampaigns(list);
+      renderAdminCampaignsList();
+      renderAuthenticatedApp();
+      showToast(activate ? "Campaign activated" : "Campaign stopped");
     }
 
-    function renderAdminPollsList() {
-      const el = document.getElementById("adminPollsList");
+    function renderAdminCampaignsList() {
+      const el = document.getElementById("adminCampaignsList");
       if (!el) return;
-      const list = readPolls();
-      if (!list.length) { el.innerHTML = `<div style="color:var(--text-secondary);">No polls created yet.</div>`; return; }
-      el.innerHTML = list.map(p => `
+      const list = readCampaigns();
+      el.innerHTML = list.length ? list.map(c => `
         <div style="padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.06);display:flex;justify-content:space-between;align-items:center;gap:8px;">
-          <div><strong>${escapeHtml(p.title)}</strong><div style="color:var(--text-secondary);">${p.is_active ? "LIVE" : "OFF"} · ${p.reward_coins || 10} coins</div></div>
-          <button class="captcha-refresh" onclick="togglePollActive('${escapeHtml(p.id)}', ${!p.is_active})">${p.is_active ? "Stop" : "Activate"}</button>
+          <div><strong>${escapeHtml(c.category)}</strong>: ${escapeHtml(c.title)} <span style="color:var(--text-secondary);">(${c.is_active ? "LIVE" : "OFF"} · +${c.reward_coins})</span></div>
+          <button class="captcha-refresh" onclick="toggleCampaignActive('${escapeHtml(c.id)}', ${!c.is_active})">${c.is_active ? "Stop" : "Activate"}</button>
         </div>
-      `).join("");
+      `).join("") : `<div style="color:var(--text-secondary);">No campaigns published yet.</div>`;
     }
 
-    function generateNumberCaptcha(length = 6) {
-      const arr = new Uint32Array(length);
-      crypto.getRandomValues(arr);
-      return Array.from(arr, n => String(n % 10)).join("");
-    }
+    function generateNumberCaptcha(len = 6) { const a = new Uint32Array(len); crypto.getRandomValues(a); return Array.from(a, n => String(n % 10)).join(""); }
     function refreshAuthCaptcha() { currentAuthCaptcha = generateNumberCaptcha(6); const c = document.getElementById("authCaptchaCode"), i = document.getElementById("authCaptchaInput"); if (c) c.textContent = currentAuthCaptcha; if (i) i.value = ""; }
     function refreshLogoutCaptcha() { currentLogoutCaptcha = generateNumberCaptcha(6); const c = document.getElementById("logoutCaptchaCode"), i = document.getElementById("logoutCaptchaInput"); if (c) c.textContent = currentLogoutCaptcha; if (i) i.value = ""; }
-
-    function getDailyPhotoUsage() {
-      const day = new Date().toISOString().slice(0, 10);
-      try { const p = JSON.parse(localStorage.getItem(PHOTO_USAGE_KEY) || "{}"); if (p.day === day && p.counts) return { day, counts: p.counts, lastUrl: p.lastUrl || "" }; } catch {}
-      return { day, counts: {}, lastUrl: "" };
-    }
-    function saveDailyPhotoUsage(u) { localStorage.setItem(PHOTO_USAGE_KEY, JSON.stringify(u)); }
-
+    function getDailyPhotoUsage() { const day = new Date().toISOString().slice(0, 10); try { const p = JSON.parse(localStorage.getItem(PHOTO_USAGE_KEY) || "{}"); if (p.day === day && p.counts) return p; } catch {} return { day, counts: {}, lastUrl: "" }; }
     function rotateHeroPhotoSmooth(forceCount = true) {
-      const img = document.getElementById("heroBannerImg");
-      if (!img) return;
+      const img = document.getElementById("heroBannerImg"); if (!img) return;
       const usage = getDailyPhotoUsage();
-      const eligible = HERO_PHOTOS.filter(url => (usage.counts[url] || 0) < 3);
-      const pool = eligible.length > 0 ? (eligible.filter(u => u !== usage.lastUrl).length ? eligible.filter(u => u !== usage.lastUrl) : eligible) : (HERO_PHOTOS.filter(u => u !== usage.lastUrl).length ? HERO_PHOTOS.filter(u => u !== usage.lastUrl) : HERO_PHOTOS);
-      const chosen = pool[Math.floor(Math.random() * pool.length)];
-      if (forceCount && eligible.length > 0) usage.counts[chosen] = (usage.counts[chosen] || 0) + 1;
-      usage.lastUrl = chosen;
-      saveDailyPhotoUsage(usage);
-      img.style.display = "block";
-      img.classList.add("is-fading");
-      setTimeout(() => { img.src = chosen; img.onload = () => img.classList.remove("is-fading"); setTimeout(() => img.classList.remove("is-fading"), 450); }, 320);
+      const chosen = HERO_PHOTOS[Math.floor(Math.random() * HERO_PHOTOS.length)];
+      if (forceCount) usage.counts[chosen] = (usage.counts[chosen] || 0) + 1;
+      usage.lastUrl = chosen; localStorage.setItem(PHOTO_USAGE_KEY, JSON.stringify(usage));
+      img.classList.add("is-fading"); setTimeout(() => { img.src = chosen; img.classList.remove("is-fading"); }, 300);
     }
-
-    function startHeroPhotoRotator() {
-      if (photoRotatorTimer) clearInterval(photoRotatorTimer);
-      rotateHeroPhotoSmooth(true);
-      photoRotatorTimer = setInterval(() => rotateHeroPhotoSmooth(true), PHOTO_ROTATE_INTERVAL_MS);
-    }
-
-    function escapeHtml(str) { return String(str ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;"); }
+    function startHeroPhotoRotator() { if (photoRotatorTimer) clearInterval(photoRotatorTimer); rotateHeroPhotoSmooth(true); photoRotatorTimer = setInterval(() => rotateHeroPhotoSmooth(true), PHOTO_ROTATE_INTERVAL_MS); }
+    function escapeHtml(s) { return String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;"); }
     function showToast(msg) { const el = document.getElementById("toast"); el.textContent = msg; el.style.display = "block"; clearTimeout(showToast._t); showToast._t = setTimeout(() => { el.style.display = "none"; }, 2800); }
     function openModal(html) { document.getElementById("modalBox").innerHTML = html; document.getElementById("modalBackdrop").classList.add("open"); }
     function closeModal() { document.getElementById("modalBackdrop").classList.remove("open"); }
-
     function openLegalModal(docKey) {
-      const docs = {
-        privacy: { title: "Privacy Policy", body: `<p><strong>VELOCE</strong> protects account data with PBKDF2-SHA256 hashing, brute-force lockout controls, and HTTPS.</p><p>Balances, ledger entries, and payout details are stored for account operation and Supabase sync.</p>` },
-        terms: { title: "Terms & Conditions", body: `<p>10 coins = ₹1.00. Minimum withdrawal is ₹100.00, subject to verification and admin approval.</p><p>Rejected withdrawals refund coins automatically.</p>` },
-        about: { title: "About Us", body: `<p><strong>VELOCE</strong> is a Progressive Web Application for reward tracking and payouts.</p><p>Support: <strong>${escapeHtml(VeloceBackendBridge.ADMIN_EMAIL)}</strong>.</p>` }
-      };
-      const doc = docs[docKey] || docs.about;
-      openModal(`<div class="modal-head"><h3>${doc.title}</h3><button class="link-muted" onclick="closeModal()">Close</button></div><div class="legal-copy">${doc.body}</div>`);
+      const docs = { privacy: { title: "Privacy Policy", body: "<p>VELOCE protects accounts with PBKDF2-SHA256.</p>" }, terms: { title: "Terms & Conditions", body: "<p>10 coins = ₹1.00. Min withdraw ₹100.</p>" }, about: { title: "About Us", body: `<p>Support: ${escapeHtml(VeloceBackendBridge.ADMIN_EMAIL)}</p>` } };
+      const d = docs[docKey] || docs.about; openModal(`<div class="modal-head"><h3>${d.title}</h3><button class="link-muted" onclick="closeModal()">Close</button></div><div class="legal-copy">${d.body}</div>`);
     }
-
-    function switchAuthMode(mode) {
-      authMode = mode;
-      document.getElementById("tabLogin").classList.toggle("active", mode === "login");
-      document.getElementById("tabSignup").classList.toggle("active", mode === "signup");
-      document.getElementById("signupExtra").classList.toggle("hidden", mode !== "signup");
-      document.getElementById("authSubmitBtn").textContent = mode === "login" ? "Sign In" : "Create Account";
-      refreshAuthCaptcha();
-    }
-
+    function switchAuthMode(mode) { authMode = mode; document.getElementById("tabLogin").classList.toggle("active", mode === "login"); document.getElementById("tabSignup").classList.toggle("active", mode === "signup"); document.getElementById("signupExtra").classList.toggle("hidden", mode !== "signup"); document.getElementById("authSubmitBtn").textContent = mode === "login" ? "Sign In" : "Create Account"; refreshAuthCaptcha(); }
     async function handleAuthSubmit(e) {
       e.preventDefault();
-      if (!document.getElementById("chkPolicyTerms").checked || !document.getElementById("chkSecurityAbout").checked) return showToast("Please tick both required consent checkboxes.");
-      if (document.getElementById("authCaptchaInput").value.trim() !== currentAuthCaptcha) { refreshAuthCaptcha(); return showToast("Incorrect captcha numbers."); }
+      if (document.getElementById("authCaptchaInput").value.trim() !== currentAuthCaptcha) { refreshAuthCaptcha(); return showToast("Incorrect captcha."); }
       try {
-        currentUser = authMode === "signup"
-          ? await VeloceBackendBridge.signUp({ name: document.getElementById("authName").value, phone: document.getElementById("authPhone").value, email: document.getElementById("authEmail").value, password: document.getElementById("authPassword").value })
-          : await VeloceBackendBridge.login({ email: document.getElementById("authEmail").value, password: document.getElementById("authPassword").value });
-        showToast(authMode === "signup" ? "VELOCE account created!" : "Signed in to VELOCE");
+        currentUser = authMode === "signup" ? await VeloceBackendBridge.signUp({ name: document.getElementById("authName").value, phone: document.getElementById("authPhone").value, email: document.getElementById("authEmail").value, password: document.getElementById("authPassword").value }) : await VeloceBackendBridge.login({ email: document.getElementById("authEmail").value, password: document.getElementById("authPassword").value });
         renderAuthenticatedApp();
-      } catch (err) { refreshAuthCaptcha(); showToast(err.message || "Authentication failed"); }
+      } catch (err) { refreshAuthCaptcha(); showToast(err.message); }
     }
-
-    function openLogoutCaptchaModal() {
-      refreshLogoutCaptcha();
-      openModal(`<div class="modal-head"><h3>Confirm Logout</h3><button class="link-muted" onclick="closeModal()">Cancel</button></div><div class="captcha-box"><div class="captcha-top"><span style="font-size:12px;color:var(--text-secondary);font-weight:600;">Captcha Check</span><div style="display:flex;align-items:center;gap:8px;"><span id="logoutCaptchaCode" class="captcha-code">${currentLogoutCaptcha}</span><button type="button" class="captcha-refresh" onclick="refreshLogoutCaptcha()">Refresh</button></div></div><input id="logoutCaptchaInput" class="input" type="text" inputmode="numeric" pattern="[0-9]*" placeholder="Enter numbers to logout" maxlength="8" /></div><button class="btn-danger-outline" onclick="confirmLogoutWithCaptcha()">Verify &amp; Logout</button>`);
-    }
-
-    function confirmLogoutWithCaptcha() {
-      if ((document.getElementById("logoutCaptchaInput")?.value || "").trim() !== currentLogoutCaptcha) { refreshLogoutCaptcha(); return showToast("Captcha mismatch."); }
-      closeModal(); logoutUser();
-    }
-
-    function logoutUser() {
-      VeloceBackendBridge.logout(); currentUser = null;
-      document.getElementById("mainAppView").classList.add("hidden");
-      document.getElementById("authView").classList.remove("hidden");
-      refreshAuthCaptcha(); showToast("Logged out");
-    }
-
+    function openLogoutCaptchaModal() { refreshLogoutCaptcha(); openModal(`<div class="modal-head"><h3>Confirm Logout</h3><button class="link-muted" onclick="closeModal()">Cancel</button></div><div class="captcha-box"><div class="captcha-top"><span>Captcha</span><span id="logoutCaptchaCode" class="captcha-code">${currentLogoutCaptcha}</span></div><input id="logoutCaptchaInput" class="input" type="text" inputmode="numeric" /></div><button class="btn-danger-outline" onclick="confirmLogoutWithCaptcha()">Logout</button>`); }
+    function confirmLogoutWithCaptcha() { if ((document.getElementById("logoutCaptchaInput")?.value || "").trim() !== currentLogoutCaptcha) return showToast("Mismatch"); closeModal(); VeloceBackendBridge.logout(); currentUser = null; document.getElementById("mainAppView").classList.add("hidden"); document.getElementById("authView").classList.remove("hidden"); refreshAuthCaptcha(); }
     function navigateTab(tabName) {
-      if (tabName === "admin" && currentUser?.role !== "admin") return showToast("Admin access only");
+      if (tabName === "admin" && currentUser?.role !== "admin") return showToast("Admin only");
       currentTab = tabName;
       ["home", "earn", "module", "wallet", "profile", "admin"].forEach(t => {
         document.getElementById("tab-" + t).classList.toggle("hidden", t !== tabName);
         const navBtn = document.getElementById("nav-" + t);
         if (navBtn) navBtn.classList.toggle("active", t === (tabName === "module" ? "earn" : tabName));
       });
-      if (tabName === "home") rotateHeroPhotoSmooth(false);
       if (tabName === "admin") renderAdminPanel();
     }
-
     function formatInr(coins) { return "₹" + (Number(coins || 0) / VeloceBackendBridge.COINS_PER_INR).toFixed(2); }
-
     function renderAuthenticatedApp() {
-      currentUser = VeloceBackendBridge.getVerifiedSession();
-      if (!currentUser) return;
-      document.getElementById("authView").classList.add("hidden");
-      document.getElementById("mainAppView").classList.remove("hidden");
-      startHeroPhotoRotator();
+      currentUser = VeloceBackendBridge.getVerifiedSession(); if (!currentUser) return;
+      document.getElementById("authView").classList.add("hidden"); document.getElementById("mainAppView").classList.remove("hidden"); startHeroPhotoRotator();
       const isAdmin = currentUser.role === "admin";
       document.getElementById("nav-admin").classList.toggle("hidden", !isAdmin);
       document.getElementById("openAdminBtn").classList.toggle("hidden", !isAdmin);
-      const roleBadge = document.getElementById("roleBadge");
-      roleBadge.textContent = isAdmin ? "ADMIN" : "MEMBER";
-      roleBadge.className = "badge " + (isAdmin ? "badge-admin" : "badge-ok");
+      document.getElementById("roleBadge").textContent = isAdmin ? "ADMIN" : "MEMBER";
       document.getElementById("homeCoins").textContent = `${currentUser.coins} coins`;
       document.getElementById("homeInr").textContent = `≈ ${formatInr(currentUser.coins)}`;
 
-      document.getElementById("earnGrid").innerHTML = EARN_CATEGORIES.map(cat => `
-        <div class="earn-tile" onclick="openCategoryInterface('${escapeHtml(cat.key)}')">
-          ${cat.svg}
-          <div class="earn-tile-title">${escapeHtml(cat.key)}</div>
-          <div class="earn-tile-status">${escapeHtml(cat.status)}</div>
-        </div>
-      `).join("");
+      document.getElementById("earnGrid").innerHTML = EARN_CATEGORIES.map(cat => {
+        const active = getActiveCampaignForCategory(cat.key);
+        const done = active ? hasClaimedCampaign(active.id, currentUser.id) : false;
+        const statusText = active && !done ? `+${active.reward_coins} coins live` : "Not available";
+        return `<div class="earn-tile" onclick="openCategoryInterface('${escapeHtml(cat.key)}')">${cat.svg}<div class="earn-tile-title">${escapeHtml(cat.key)}</div><div class="earn-tile-status">${escapeHtml(statusText)}</div></div>`;
+      }).join("");
 
       document.getElementById("walletInr").textContent = formatInr(currentUser.coins);
       document.getElementById("walletCoinsSub").textContent = `${currentUser.coins} coins · minimum ₹${VeloceBackendBridge.MIN_WITHDRAW_INR}`;
-      const methodLabelEl = document.getElementById("payoutMethodLabel"), bankEl = document.getElementById("bankSummary");
-      if (currentUser.bankAccount) {
-        const pm = currentUser.bankAccount;
-        methodLabelEl.textContent = pm.methodLabel || "Bank account";
-        bankEl.textContent = `${pm.holder} (••••${String(pm.accountNo).slice(-4)})`;
-      } else { methodLabelEl.textContent = "Payout method"; bankEl.textContent = "Bank, UPI, PhonePe, Paytm, GPay, Gift Cards"; }
-
-      const list = currentUser.activity || [];
-      document.getElementById("activityList").innerHTML = list.length ? list.map(item => {
-        const isPlus = item.deltaCoins >= 0;
-        return `<div class="activity-item"><div><div class="activity-title">${escapeHtml(item.title)}</div><div class="activity-date">${escapeHtml(item.dateLabel)}</div></div><div class="${isPlus ? "activity-plus" : "activity-minus"}">${isPlus ? "+" : "-"}₹${(Math.abs(item.deltaCoins) / VeloceBackendBridge.COINS_PER_INR).toFixed(2)}</div></div>`;
-      }).join("") : `<div style="font-size:13px;color:var(--text-secondary);">No activity yet.</div>`;
-
-      document.getElementById("profName").textContent = currentUser.name || "Complete";
-      document.getElementById("profEmail").textContent = currentUser.email;
-      document.getElementById("profPhone").textContent = currentUser.phone;
-      document.getElementById("profLocation").textContent = currentUser.location || "Not set";
-      document.getElementById("profPublicId").textContent = currentUser.publicId;
+      if (currentUser.bankAccount) document.getElementById("bankSummary").textContent = `${currentUser.bankAccount.holder} (••••${String(currentUser.bankAccount.accountNo).slice(-4)})`;
+      document.getElementById("activityList").innerHTML = (currentUser.activity || []).map(item => `<div class="activity-item"><div><div class="activity-title">${escapeHtml(item.title)}</div><div class="activity-date">${escapeHtml(item.dateLabel)}</div></div><div class="${item.deltaCoins>=0?"activity-plus":"activity-minus"}">${item.deltaCoins>=0?"+":"-"}₹${(Math.abs(item.deltaCoins)/10).toFixed(2)}</div></div>`).join("") || `<div style="font-size:13px;color:var(--text-secondary);">No activity yet.</div>`;
+      document.getElementById("profName").textContent = currentUser.name; document.getElementById("profEmail").textContent = currentUser.email; document.getElementById("profPhone").textContent = currentUser.phone; document.getElementById("profLocation").textContent = currentUser.location; document.getElementById("profPublicId").textContent = currentUser.publicId;
       updateNotificationBadge();
       if (currentTab === "admin" && isAdmin) renderAdminPanel();
     }
-
-    function claimReferralReward() {
-      try { currentUser = VeloceBackendBridge.claimReferralOnce(currentUser.id); renderAuthenticatedApp(); showToast("+50 coins referral bonus credited!"); } catch (e) { showToast(e.message); }
-    }
-
-    function openWithdrawModal() {
-      const pm = currentUser.bankAccount;
-      const pmSummary = pm ? `${escapeHtml(pm.methodLabel || "Bank Account")} · ${escapeHtml(pm.holder)} (••••${escapeHtml(String(pm.accountNo).slice(-4))})` : "No payout method saved yet";
-      openModal(`<div class="modal-head"><h3>Withdraw Funds</h3><button class="link-muted" onclick="closeModal()">Close</button></div><p style="font-size:12px;color:var(--text-secondary);margin-bottom:8px;">Available: <strong>${formatInr(currentUser.coins)}</strong> (${currentUser.coins} coins). Minimum ₹${VeloceBackendBridge.MIN_WITHDRAW_INR}.</p><p style="font-size:12px;color:var(--text-secondary);margin-bottom:12px;">Method: <strong>${pmSummary}</strong></p><div class="field"><label>Amount (INR)</label><input id="withdrawAmtInput" class="input" type="number" min="100" step="1" value="100" /></div><button class="btn-primary" onclick="submitWithdraw()">Submit Withdrawal Request</button>`);
-    }
-
-    function submitWithdraw() {
-      try { currentUser = VeloceBackendBridge.requestWithdraw(currentUser.id, document.getElementById("withdrawAmtInput").value); closeModal(); renderAuthenticatedApp(); showToast("Withdrawal request submitted"); } catch (e) { showToast(e.message); }
-    }
-
-    function updateBankModalFields() {
-      const method = document.getElementById("payoutMethodSelect")?.value || "bank";
-      const accLabel = document.getElementById("payoutAccLabel"), accInput = document.getElementById("bankAccInput"), ifscField = document.getElementById("ifscFieldWrap");
-      if (!accLabel || !accInput || !ifscField) return;
-      if (method === "bank") { accLabel.textContent = "Account Number"; accInput.placeholder = "Bank account number"; ifscField.classList.remove("hidden"); }
-      else if (["upi", "phonepe", "paytm", "gpay"].includes(method)) { accLabel.textContent = "UPI ID / Registered Mobile"; accInput.placeholder = "name@upi or +919876543210"; ifscField.classList.add("hidden"); }
-      else { accLabel.textContent = "Delivery Email / Recipient ID"; accInput.placeholder = "you@example.com"; ifscField.classList.add("hidden"); }
-    }
-
-    function openBankModal() {
-      const b = currentUser.bankAccount || { method: "bank", holder: "", accountNo: "", ifsc: "" };
-      openModal(`<div class="modal-head"><h3>Payout Method</h3><button class="link-muted" onclick="closeModal()">Close</button></div><div class="field"><label>Select Payout Option</label><select id="payoutMethodSelect" class="select" onchange="updateBankModalFields()"><option value="bank" ${b.method==="bank"?"selected":""}>Bank Account</option><option value="upi" ${b.method==="upi"?"selected":""}>UPI</option><option value="phonepe" ${b.method==="phonepe"?"selected":""}>PhonePe</option><option value="paytm" ${b.method==="paytm"?"selected":""}>Paytm</option><option value="gpay" ${b.method==="gpay"?"selected":""}>Google Pay</option><option value="amazon_gift" ${b.method==="amazon_gift"?"selected":""}>Amazon Gift Card</option><option value="flipkart_gift" ${b.method==="flipkart_gift"?"selected":""}>Flipkart Gift Card</option></select></div><div class="field"><label>Recipient / Account Holder Name</label><input id="bankHolderInput" class="input" type="text" value="${escapeHtml(b.holder)}" /></div><div class="field"><label id="payoutAccLabel">Account Number</label><input id="bankAccInput" class="input" type="text" value="${escapeHtml(b.accountNo)}" /></div><div id="ifscFieldWrap" class="field"><label>IFSC Code</label><input id="bankIfscInput" class="input" type="text" value="${escapeHtml(b.ifsc)}" /></div><button class="btn-primary" onclick="saveBankDetails()">Save Payout Method</button>`);
-      updateBankModalFields();
-    }
-
-    function saveBankDetails() {
-      try { currentUser = VeloceBackendBridge.setBankAccount(currentUser.id, { method: document.getElementById("payoutMethodSelect").value, holder: document.getElementById("bankHolderInput").value, accountNo: document.getElementById("bankAccInput").value, ifsc: document.getElementById("bankIfscInput")?.value || "" }); closeModal(); renderAuthenticatedApp(); showToast("Payout method saved"); } catch (e) { showToast(e.message); }
-    }
-
-    function openLocationModal() { openModal(`<div class="modal-head"><h3>Update Location</h3><button class="link-muted" onclick="closeModal()">Close</button></div><div class="field"><label>City / Place</label><input id="locInput" class="input" type="text" value="${escapeHtml(currentUser.location==="Not set"?"":currentUser.location)}" /></div><button class="btn-primary" onclick="saveLocation()">Save Location</button>`); }
-    function saveLocation() { try { currentUser = VeloceBackendBridge.setLocation(currentUser.id, document.getElementById("locInput").value); closeModal(); renderAuthenticatedApp(); showToast("Location updated"); } catch (e) { showToast(e.message); } }
-
-    function openNotifications() {
-      const items = getLiveNotifications(currentUser);
-      if (!items.length) return openModal(`<div class="modal-head"><h3>Notifications</h3><button class="link-muted" onclick="closeModal()">Close</button></div><div style="text-align:center;padding:24px 8px;color:var(--text-secondary);font-size:13px;">No notifications right now</div>`);
-      openModal(`<div class="modal-head"><h3>Notifications</h3><button class="link-muted" onclick="closeModal()">Close</button></div>${items.map(it => `<div onclick="${it.action}" style="background:var(--bg-elevated);border:1px solid var(--border-subtle);border-radius:12px;padding:12px;margin-bottom:8px;cursor:pointer;"><div style="font-size:11px;color:var(--accent-gold);font-weight:700;">${escapeHtml(it.type)}</div><div style="font-size:14px;font-weight:700;margin-top:2px;">${escapeHtml(it.title)}</div><div style="font-size:12px;color:var(--text-secondary);margin-top:2px;">${escapeHtml(it.detail)}</div></div>`).join("")}`);
-    }
-
-    function openSupportModal() { openModal(`<div class="modal-head"><h3>Help &amp; Support</h3><button class="link-muted" onclick="closeModal()">Close</button></div><p style="font-size:13px;color:var(--text-secondary);">Admin contact: <strong>${escapeHtml(VeloceBackendBridge.ADMIN_EMAIL)}</strong></p>`); }
-    function deleteAccount() { openModal(`<div class="modal-head"><h3>Delete Account?</h3><button class="link-muted" onclick="closeModal()">Cancel</button></div><p style="font-size:13px;color:var(--text-secondary);margin-bottom:14px;">This will permanently remove your VELOCE account and balance.</p><button class="btn-danger-outline" onclick="confirmDeleteAccount()">Confirm Delete</button>`); }
-    function confirmDeleteAccount() { VeloceBackendBridge.deleteUserAccount(currentUser.id); closeModal(); logoutUser(); }
-
+    function openWithdrawModal() { openModal(`<div class="modal-head"><h3>Withdraw</h3><button class="link-muted" onclick="closeModal()">Close</button></div><div class="field"><label>Amount (INR)</label><input id="withdrawAmtInput" class="input" type="number" min="100" value="100" /></div><button class="btn-primary" onclick="submitWithdraw()">Submit</button>`); }
+    function submitWithdraw() { try { currentUser = VeloceBackendBridge.requestWithdraw(currentUser.id, document.getElementById("withdrawAmtInput").value); closeModal(); renderAuthenticatedApp(); showToast("Submitted"); } catch (e) { showToast(e.message); } }
+    function openBankModal() { const b = currentUser.bankAccount || { method: "bank", holder: "", accountNo: "", ifsc: "" }; openModal(`<div class="modal-head"><h3>Payout Method</h3><button class="link-muted" onclick="closeModal()">Close</button></div><div class="field"><label>Method</label><select id="payoutMethodSelect" class="select"><option value="bank">Bank Account</option><option value="upi">UPI</option><option value="phonepe">PhonePe</option><option value="paytm">Paytm</option><option value="gpay">Google Pay</option></select></div><div class="field"><label>Name</label><input id="bankHolderInput" class="input" value="${escapeHtml(b.holder)}" /></div><div class="field"><label>Account / UPI</label><input id="bankAccInput" class="input" value="${escapeHtml(b.accountNo)}" /></div><div class="field"><label>IFSC</label><input id="bankIfscInput" class="input" value="${escapeHtml(b.ifsc)}" /></div><button class="btn-primary" onclick="saveBankDetails()">Save</button>`); }
+    function saveBankDetails() { try { currentUser = VeloceBackendBridge.setBankAccount(currentUser.id, { method: document.getElementById("payoutMethodSelect").value, holder: document.getElementById("bankHolderInput").value, accountNo: document.getElementById("bankAccInput").value, ifsc: document.getElementById("bankIfscInput").value }); closeModal(); renderAuthenticatedApp(); showToast("Saved"); } catch (e) { showToast(e.message); } }
+    function openLocationModal() { openModal(`<div class="modal-head"><h3>Location</h3><button class="link-muted" onclick="closeModal()">Close</button></div><div class="field"><input id="locInput" class="input" value="${escapeHtml(currentUser.location)}" /></div><button class="btn-primary" onclick="saveLocation()">Save</button>`); }
+    function saveLocation() { try { currentUser = VeloceBackendBridge.setLocation(currentUser.id, document.getElementById("locInput").value); closeModal(); renderAuthenticatedApp(); } catch (e) { showToast(e.message); } }
+    function openSupportModal() { openModal(`<div class="modal-head"><h3>Support</h3><button class="link-muted" onclick="closeModal()">Close</button></div><p>${escapeHtml(VeloceBackendBridge.ADMIN_EMAIL)}</p>`); }
+    function deleteAccount() { VeloceBackendBridge.deleteUserAccount(currentUser.id); location.reload(); }
     function renderAdminPanel() {
       if (!currentUser || currentUser.role !== "admin") return;
-      renderAdminPollsList();
-      const cfg = VeloceBackendBridge.getBridgeConfig();
-      document.getElementById("bridgeUrlInput").value = cfg.url || "";
-      document.getElementById("bridgeKeyInput").value = cfg.apiKey || "";
-      const sb = document.getElementById("bridgeSyncStatus");
-      sb.textContent = VeloceBackendBridge.hasSupabaseReady() ? "SUPABASE READY" : "KEY NEEDED";
-      sb.className = "badge " + (VeloceBackendBridge.hasSupabaseReady() ? "badge-ok" : "badge-pend");
+      renderAdminCampaignsList();
+      const cfg = VeloceBackendBridge.getBridgeConfig(); document.getElementById("bridgeUrlInput").value = cfg.url; document.getElementById("bridgeKeyInput").value = cfg.apiKey;
       const users = VeloceBackendBridge.adminGetAllUsers(currentUser);
-      document.getElementById("adminUserSelect").innerHTML = users.map(u => `<option value="${escapeHtml(u.id)}">${escapeHtml(u.email)} (${u.coins} coins)</option>`).join("");
-      document.getElementById("adminUsersList").innerHTML = users.map(u => `<div style="padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.06);"><strong>${escapeHtml(u.email)}</strong> · <span style="color:#facc15;">${u.coins} coins</span></div>`).join("");
-      const allPayouts = [];
-      users.forEach(u => (u.payouts || []).forEach(p => allPayouts.push({ ...p, userId: u.id, userEmail: u.email })));
-      document.getElementById("adminPayoutsList").innerHTML = allPayouts.length ? allPayouts.map(p => `
-        <div style="padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.06);">
-          <div style="display:flex;justify-content:space-between;align-items:center;"><strong>₹${Number(p.amountInr).toFixed(2)}</strong><span class="badge ${p.status==="pending"?"badge-pend":"badge-ok"}">${escapeHtml(p.status)}</span></div>
-          <div style="font-size:12px;color:var(--text-secondary);margin-top:2px;">${escapeHtml(p.userEmail)} · ${escapeHtml(p.methodLabel||"Bank")} · ${escapeHtml(p.bankAccount)} (${escapeHtml(p.ifsc)})</div>
-          ${p.status==="pending"?`<div class="mini-row"><button class="btn-secondary" onclick="decidePayout('${escapeHtml(p.userId)}','${escapeHtml(p.id)}','approved')">Approve</button><button class="btn-secondary" onclick="decidePayout('${escapeHtml(p.userId)}','${escapeHtml(p.id)}','rejected')">Reject</button></div>`:""}
-        </div>
-      `).join("") : `<div style="font-size:13px;color:var(--text-secondary);">No payout requests yet.</div>`;
+      document.getElementById("adminUserSelect").innerHTML = users.map(u => `<option value="${escapeHtml(u.id)}">${escapeHtml(u.email)} (${u.coins})</option>`).join("");
+      document.getElementById("adminUsersList").innerHTML = users.map(u => `<div style="padding:6px 0;">${escapeHtml(u.email)} · ${u.coins} coins</div>`).join("");
+      const payouts = []; users.forEach(u => (u.payouts || []).forEach(p => payouts.push({ ...p, userId: u.id, userEmail: u.email })));
+      document.getElementById("adminPayoutsList").innerHTML = payouts.length ? payouts.map(p => `<div style="padding:8px 0;">₹${p.amountInr} · ${escapeHtml(p.status)} ${p.status==="pending"?`<button class="captcha-refresh" onclick="decidePayout('${p.userId}','${p.id}','approved')">Approve</button><button class="captcha-refresh" onclick="decidePayout('${p.userId}','${p.id}','rejected')">Reject</button>`:""}</div>`).join("") : "No payout requests yet.";
     }
-
-    function saveBridgeConfig() { try { VeloceBackendBridge.saveBridgeConfig(currentUser, document.getElementById("bridgeUrlInput").value, document.getElementById("bridgeKeyInput").value); renderAdminPanel(); showToast("Backend bridge configuration saved"); } catch (e) { showToast(e.message); } }
-    async function syncNowToSupabase() { try { const c = await VeloceBackendBridge.syncAllLocalUsersToSupabase(); showToast(`Synced ${c} user(s) to Supabase`); } catch (e) { showToast(e.message); } }
-    async function pullFromSupabase() { try { const c = await VeloceBackendBridge.pullWalletsFromSupabase(); renderAuthenticatedApp(); showToast(`Pulled ${c} wallet(s) from Supabase`); } catch (e) { showToast(e.message); } }
-    function adminAdjustCoins() { try { VeloceBackendBridge.adminAdjustUserCoins(currentUser, document.getElementById("adminUserSelect").value, parseInt(document.getElementById("adminCoinDelta").value, 10), document.getElementById("adminCoinReason").value); renderAuthenticatedApp(); showToast("User coins updated"); } catch (e) { showToast(e.message); } }
-    function decidePayout(userId, payoutId, decision) { try { VeloceBackendBridge.adminDecidePayout(currentUser, userId, payoutId, decision); renderAuthenticatedApp(); showToast(`Payout ${decision}`); } catch (e) { showToast(e.message); } }
-
-    window.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); deferredInstallPrompt = e; document.getElementById("installAppBtn")?.classList.remove("hidden"); });
-    async function installVeloceApp() {
-      if (deferredInstallPrompt) { deferredInstallPrompt.prompt(); const { outcome } = await deferredInstallPrompt.userChoice; deferredInstallPrompt = null; if (outcome === "accepted") { document.getElementById("installAppBtn")?.classList.add("hidden"); showToast("VELOCE installed!"); } }
-      else showToast("Chrome menu (⋮) → Install app / Add to Home screen");
-    }
+    function saveBridgeConfig() { try { VeloceBackendBridge.saveBridgeConfig(currentUser, document.getElementById("bridgeUrlInput").value, document.getElementById("bridgeKeyInput").value); renderAdminPanel(); showToast("Saved"); } catch (e) { showToast(e.message); } }
+    async function syncNowToSupabase() { try { const c = await VeloceBackendBridge.syncAllLocalUsersToSupabase(); showToast(`Synced ${c}`); } catch (e) { showToast(e.message); } }
+    async function pullFromSupabase() { try { const c = await VeloceBackendBridge.pullWalletsFromSupabase(); renderAuthenticatedApp(); showToast(`Pulled ${c}`); } catch (e) { showToast(e.message); } }
+    function adminAdjustCoins() { try { VeloceBackendBridge.adminAdjustUserCoins(currentUser, document.getElementById("adminUserSelect").value, parseInt(document.getElementById("adminCoinDelta").value, 10), document.getElementById("adminCoinReason").value); renderAuthenticatedApp(); showToast("Updated"); } catch (e) { showToast(e.message); } }
+    function decidePayout(uid, pid, dec) { VeloceBackendBridge.adminDecidePayout(currentUser, uid, pid, dec); renderAuthenticatedApp(); }
+    window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); deferredInstallPrompt = e; document.getElementById("installAppBtn")?.classList.remove("hidden"); });
+    async function installVeloceApp() { if (deferredInstallPrompt) { deferredInstallPrompt.prompt(); await deferredInstallPrompt.userChoice; } }
     if ("serviceWorker" in navigator) window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
-
-    (function init() {
-      refreshAuthCaptcha();
-      const existing = VeloceBackendBridge.getVerifiedSession();
-      if (existing) { currentUser = existing; renderAuthenticatedApp(); }
-    })();
+    (function init() { refreshAuthCaptcha(); const ex = VeloceBackendBridge.getVerifiedSession(); if (ex) { currentUser = ex; renderAuthenticatedApp(); } })();
   </script>
 </body>
 </html>
