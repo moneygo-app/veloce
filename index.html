@@ -9,6 +9,8 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="VELOCE" />
   <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" href="./image.png" />
+  <link rel="apple-touch-icon" href="./image.png" />
   <style>
     :root {
       --bg-main: #09090b;
@@ -849,6 +851,10 @@
           <div class="brand-sub">Hardened Auth &amp; Supabase Ledger Bridge</div>
         </div>
       </div>
+
+      <button id="installAppBtn" type="button" class="btn-secondary hidden" onclick="installVeloceApp()">
+        Install VELOCE App
+      </button>
 
       <div class="auth-tabs">
         <button id="tabLogin" class="auth-tab active" onclick="switchAuthMode('login')">Login</button>
@@ -1831,6 +1837,7 @@
     let currentAuthCaptcha = "";
     let currentLogoutCaptcha = "";
     let photoRotatorTimer = null;
+    let deferredInstallPrompt = null;
 
     const HERO_PHOTOS = [
       "https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=900&q=80",
@@ -2501,6 +2508,34 @@
       } catch (e) {
         showToast(e.message);
       }
+    }
+
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      const btn = document.getElementById("installAppBtn");
+      if (btn) btn.classList.remove("hidden");
+    });
+
+    async function installVeloceApp() {
+      if (deferredInstallPrompt) {
+        deferredInstallPrompt.prompt();
+        const { outcome } = await deferredInstallPrompt.userChoice;
+        deferredInstallPrompt = null;
+        if (outcome === "accepted") {
+          const btn = document.getElementById("installAppBtn");
+          if (btn) btn.classList.add("hidden");
+          showToast("VELOCE installed!");
+        }
+      } else {
+        showToast("Chrome menu (⋮) → Install app / Add to Home screen");
+      }
+    }
+
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
     }
 
     (function init() {
