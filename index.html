@@ -353,6 +353,12 @@
       gap: 12px;
     }
 
+    .top-bar-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
     .top-logo-row {
       display: flex;
       align-items: center;
@@ -385,6 +391,23 @@
       cursor: pointer;
       position: relative;
       flex-shrink: 0;
+    }
+
+    .notif-badge {
+      position: absolute;
+      top: -3px;
+      right: -3px;
+      min-width: 17px;
+      height: 17px;
+      border-radius: 999px;
+      background: var(--accent-gold);
+      color: var(--accent-dark);
+      font-size: 10px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 4px;
     }
 
     .balance-row {
@@ -878,7 +901,6 @@
           <input id="authPassword" class="input" type="password" required placeholder="••••••••" minlength="8" maxlength="128" />
         </div>
 
-        <!-- Number Captcha Gate -->
         <div class="captcha-box">
           <div class="captcha-top">
             <span style="font-size:12px;color:var(--text-secondary);font-weight:600;">Captcha Unlock</span>
@@ -890,7 +912,6 @@
           <input id="authCaptchaInput" class="input" type="text" inputmode="numeric" pattern="[0-9]*" placeholder="Enter captcha numbers to unlock" maxlength="8" required />
         </div>
 
-        <!-- Mandatory Consent Checkboxes (Both Login & Sign Up) -->
         <div class="consent-group">
           <label class="consent-item">
             <input id="chkPolicyTerms" type="checkbox" required />
@@ -953,20 +974,22 @@
 
           <div class="hero-content">
             <div class="top-bar">
-              <div>
-                <div class="top-logo-row">
-                  <img src="image.png" alt="VELOCE" width="28" height="28" style="border-radius:8px;object-fit:cover;" />
-                  <span class="top-logo-text">VELOCE</span>
+              <div class="top-bar-left">
+                <button class="icon-btn" onclick="openNotifications()" title="Notifications">
+                  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+                    <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+                  </svg>
+                  <span id="notifBadge" class="notif-badge hidden">0</span>
+                </button>
+                <div>
+                  <div class="top-logo-row">
+                    <img src="image.png" alt="VELOCE" width="28" height="28" style="border-radius:8px;object-fit:cover;" />
+                    <span class="top-logo-text">VELOCE</span>
+                  </div>
+                  <div class="tagline">Smart Rewards &amp; Instant Wallet Bridge</div>
                 </div>
-                <div class="tagline">Smart Rewards &amp; Instant Wallet Bridge</div>
               </div>
-
-              <button class="icon-btn" onclick="openNotifications()" title="Notifications">
-                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
-                  <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
-                </svg>
-              </button>
             </div>
 
             <div class="balance-row">
@@ -1122,7 +1145,26 @@
           <div class="page-title" style="margin-bottom:0;">Admin Panel</div>
           <span class="badge badge-admin">ADMIN ONLY</span>
         </div>
-        <div class="page-sub">Manage users, coins, payouts &amp; Supabase bridge</div>
+        <div class="page-sub">Manage polls, users, coins, payouts &amp; Supabase bridge</div>
+
+        <!-- ADMIN LIVE POLL PUBLISHER -->
+        <div class="card" style="margin-bottom:14px;">
+          <div style="font-size:14px;font-weight:700;margin-bottom:10px;">Live Poll Manager (+10 Coins)</div>
+          <div class="field">
+            <label>Poll Title</label>
+            <input id="pollTitleInput" class="input" type="text" placeholder="e.g. Community Pick" maxlength="80" />
+          </div>
+          <div class="field">
+            <label>Question</label>
+            <input id="pollQuestionInput" class="input" type="text" placeholder="Enter poll question" maxlength="200" />
+          </div>
+          <div class="field">
+            <label>Options (comma separated)</label>
+            <input id="pollOptionsInput" class="input" type="text" placeholder="Yes, No, Maybe" />
+          </div>
+          <button class="btn-primary" onclick="adminPublishPoll()">Publish Live Poll</button>
+          <div id="adminPollsList" style="margin-top:12px;font-size:12px;"></div>
+        </div>
 
         <div class="card" style="margin-bottom:14px;">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
@@ -1814,12 +1856,13 @@
         getBridgeConfig,
         hasSupabaseReady,
         syncAllLocalUsersToSupabase,
-        pullWalletsFromSupabase
+        pullWalletsFromSupabase,
+        sbRequest
       };
     })();
 
     /* =========================================================================
-       FRONTEND VIEW LAYER + CAPTCHA + LEGAL + SMOOTH PHOTO ROTATOR
+       FRONTEND VIEW LAYER + POLLS + NOTIFICATIONS + CAPTCHA + LEGAL
        ========================================================================= */
     let currentUser = null;
     let currentTab = "home";
@@ -1828,6 +1871,9 @@
     let currentLogoutCaptcha = "";
     let photoRotatorTimer = null;
     let deferredInstallPrompt = null;
+
+    const VELOCE_POLLS_KEY = "veloce_live_polls_v1";
+    const VELOCE_VOTES_KEY = "veloce_poll_votes_v1";
 
     const HERO_PHOTOS = [
       "https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=900&q=80",
@@ -1843,13 +1889,221 @@
     const EARN_CATEGORIES = [
       { key: "Videos", status: "None right now", reward: 20, svg: `<svg width="34" height="34" viewBox="0 0 36 36" fill="none"><rect x="4" y="8" width="28" height="20" rx="5" fill="#27272a" stroke="#a1a1aa" stroke-width="1.6"/><polygon points="15,13 23,18 15,23" fill="#facc15"/></svg>` },
       { key: "Banner", status: "None right now", reward: 15, svg: `<svg width="34" height="34" viewBox="0 0 36 36" fill="none"><rect x="5" y="9" width="26" height="18" rx="4" fill="#27272a" stroke="#a1a1aa" stroke-width="1.6"/><line x1="10" y1="15" x2="26" y2="15" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/><line x1="10" y1="21" x2="20" y2="21" stroke="#a1a1aa" stroke-width="2" stroke-linecap="round"/></svg>` },
-      { key: "Poll", status: "None right now", reward: 10, svg: `<svg width="34" height="34" viewBox="0 0 36 36" fill="none"><rect x="6" y="6" width="24" height="24" rx="5" fill="#27272a" stroke="#a1a1aa" stroke-width="1.6"/><rect x="11" y="18" width="3" height="7" fill="#60a5fa"/><rect x="16.5" y="13" width="3" height="12" fill="#4ade80"/><rect x="22" y="16" width="3" height="9" fill="#facc15"/></svg>` },
+      { key: "Poll", status: "Admin live only", reward: 10, svg: `<svg width="34" height="34" viewBox="0 0 36 36" fill="none"><rect x="6" y="6" width="24" height="24" rx="5" fill="#27272a" stroke="#a1a1aa" stroke-width="1.6"/><rect x="11" y="18" width="3" height="7" fill="#60a5fa"/><rect x="16.5" y="13" width="3" height="12" fill="#4ade80"/><rect x="22" y="16" width="3" height="9" fill="#facc15"/></svg>` },
       { key: "Survey", status: "None right now", reward: 25, svg: `<svg width="34" height="34" viewBox="0 0 36 36" fill="none"><rect x="8" y="5" width="20" height="26" rx="4" fill="#27272a" stroke="#a1a1aa" stroke-width="1.6"/><path d="M12 13h12M12 18h12M12 23h7" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/></svg>` },
       { key: "Review", status: "None right now", reward: 20, svg: `<svg width="34" height="34" viewBox="0 0 36 36" fill="none"><polygon points="18,6 21.5,13.5 29.5,14.5 23.7,20 25.2,28 18,24 10.8,28 12.3,20 6.5,14.5 14.5,13.5" fill="#facc15" fill-opacity="0.22" stroke="#facc15" stroke-width="1.6"/></svg>` },
       { key: "Download", status: "None right now", reward: 30, svg: `<svg width="34" height="34" viewBox="0 0 36 36" fill="none"><circle cx="18" cy="18" r="12" fill="#14532d" fill-opacity="0.45" stroke="#4ade80" stroke-width="1.6"/><path d="M18 11v11m0 0l-4-4m4 4l4-4" stroke="#4ade80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>` },
       { key: "Offers", status: "None right now", reward: 35, svg: `<svg width="34" height="34" viewBox="0 0 36 36" fill="none"><rect x="7" y="8" width="22" height="20" rx="5" fill="#312e81" fill-opacity="0.55" stroke="#a5b4fc" stroke-width="1.6"/><circle cx="14" cy="15" r="2" fill="#ffffff"/><circle cx="22" cy="21" r="2" fill="#ffffff"/><line x1="22" y1="14" x2="14" y2="22" stroke="#ffffff" stroke-width="1.6"/></svg>` },
       { key: "Refer & earn", status: "50 coins", reward: 50, svg: `<svg width="34" height="34" viewBox="0 0 36 36" fill="none"><rect x="11" y="9" width="14" height="19" rx="5" fill="#422006" fill-opacity="0.65" stroke="#facc15" stroke-width="1.6"/><rect x="13" y="6" width="10" height="4" rx="1.5" fill="#facc15"/></svg>` }
     ];
+
+    function readPolls() {
+      try { return JSON.parse(localStorage.getItem(VELOCE_POLLS_KEY) || "[]"); } catch { return []; }
+    }
+    function writePolls(list) {
+      localStorage.setItem(VELOCE_POLLS_KEY, JSON.stringify(list));
+    }
+    function readVotes() {
+      try { return JSON.parse(localStorage.getItem(VELOCE_VOTES_KEY) || "[]"); } catch { return []; }
+    }
+    function writeVotes(list) {
+      localStorage.setItem(VELOCE_VOTES_KEY, JSON.stringify(list));
+    }
+    function getActiveLivePoll() {
+      return readPolls().find(p => p && p.is_active === true) || null;
+    }
+    function hasCompletedPoll(pollId, userId) {
+      return readVotes().some(v => v.poll_id === pollId && v.user_id === userId);
+    }
+
+    function getLiveNotifications(user) {
+      const items = [];
+      const activePoll = getActiveLivePoll();
+      if (activePoll) {
+        const done = user ? hasCompletedPoll(activePoll.id, user.id) : false;
+        items.push({
+          type: "Poll",
+          title: activePoll.title,
+          detail: done ? "Already completed" : `+${activePoll.reward_coins || 10} coins available`,
+          action: "closeModal();openPollModal();"
+        });
+      }
+      if (user && !user.claimedRef) {
+        items.push({
+          type: "Referral",
+          title: "Refer VELOCE",
+          detail: "50 coins bonus available",
+          action: "closeModal();claimReferralReward();"
+        });
+      }
+      return items;
+    }
+
+    function updateNotificationBadge() {
+      const badge = document.getElementById("notifBadge");
+      if (!badge) return;
+      const items = getLiveNotifications(currentUser);
+      if (items.length > 0) {
+        badge.textContent = String(items.length);
+        badge.classList.remove("hidden");
+      } else {
+        badge.classList.add("hidden");
+      }
+    }
+
+    function adminPublishPoll() {
+      if (!currentUser || currentUser.role !== "admin") return showToast("Admin only");
+      const title = (document.getElementById("pollTitleInput")?.value || "").trim();
+      const question = (document.getElementById("pollQuestionInput")?.value || "").trim();
+      const rawOpts = (document.getElementById("pollOptionsInput")?.value || "")
+        .split(",").map(s => s.trim()).filter(Boolean);
+
+      if (!title || !question || rawOpts.length < 2) {
+        return showToast("Title, question, and at least 2 options required");
+      }
+
+      const existing = readPolls().map(p => ({ ...p, is_active: false }));
+      const poll = {
+        id: "poll_" + Date.now(),
+        title,
+        question,
+        options: rawOpts,
+        reward_coins: 10,
+        is_active: true
+      };
+      writePolls([poll, ...existing]);
+      document.getElementById("pollTitleInput").value = "";
+      document.getElementById("pollQuestionInput").value = "";
+      document.getElementById("pollOptionsInput").value = "";
+      renderAdminPollsList();
+      updateNotificationBadge();
+      if (VeloceBackendBridge.hasSupabaseReady()) {
+        VeloceBackendBridge.sbRequest("polls?is_active=eq.true", "PATCH", { is_active: false }).catch(() => {});
+        VeloceBackendBridge.sbRequest("polls?on_conflict=id", "POST", [poll]).catch(() => {});
+      }
+      showToast("Live poll published (+10 coins)");
+    }
+
+    function togglePollActive(pollId, activate) {
+      if (!currentUser || currentUser.role !== "admin") return;
+      const list = readPolls().map(p => {
+        if (activate) return { ...p, is_active: p.id === pollId };
+        return p.id === pollId ? { ...p, is_active: false } : p;
+      });
+      writePolls(list);
+      renderAdminPollsList();
+      updateNotificationBadge();
+      if (VeloceBackendBridge.hasSupabaseReady()) {
+        if (activate) {
+          VeloceBackendBridge.sbRequest("polls?is_active=eq.true", "PATCH", { is_active: false }).catch(() => {});
+        }
+        VeloceBackendBridge.sbRequest(`polls?id=eq.${encodeURIComponent(pollId)}`, "PATCH", { is_active: Boolean(activate) }).catch(() => {});
+      }
+      showToast(activate ? "Poll activated" : "Poll turned off");
+    }
+
+    function renderAdminPollsList() {
+      const el = document.getElementById("adminPollsList");
+      if (!el) return;
+      const list = readPolls();
+      if (!list.length) {
+        el.innerHTML = `<div style="color:var(--text-secondary);">No polls created yet.</div>`;
+        return;
+      }
+      el.innerHTML = list.map(p => `
+        <div style="padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.06);display:flex;justify-content:space-between;align-items:center;gap:8px;">
+          <div>
+            <strong>${escapeHtml(p.title)}</strong>
+            <div style="color:var(--text-secondary);">${p.is_active ? "LIVE" : "OFF"} · ${p.reward_coins || 10} coins</div>
+          </div>
+          <button class="captcha-refresh" onclick="togglePollActive('${escapeHtml(p.id)}', ${!p.is_active})">
+            ${p.is_active ? "Stop" : "Activate"}
+          </button>
+        </div>
+      `).join("");
+    }
+
+    function openPollModal() {
+      const poll = getActiveLivePoll();
+      if (!poll) {
+        openModal(`
+          <div class="modal-head">
+            <h3>Poll</h3>
+            <button class="link-muted" onclick="closeModal()">Close</button>
+          </div>
+          <div style="text-align:center;padding:24px 8px;">
+            <div style="font-size:16px;font-weight:700;margin-bottom:6px;">No campaigns available</div>
+            <div style="font-size:12px;color:var(--text-secondary);">Admin has not published an active poll right now.</div>
+          </div>
+        `);
+        return;
+      }
+
+      if (currentUser && hasCompletedPoll(poll.id, currentUser.id)) {
+        openModal(`
+          <div class="modal-head">
+            <h3>Poll</h3>
+            <button class="link-muted" onclick="closeModal()">Close</button>
+          </div>
+          <div style="text-align:center;padding:24px 8px;">
+            <div style="font-size:16px;font-weight:800;margin-bottom:6px;">Already completed</div>
+            <div style="font-size:12px;color:var(--text-secondary);">Earned ${poll.reward_coins || 10} coins</div>
+          </div>
+        `);
+        return;
+      }
+
+      const optsHtml = (poll.options || []).map((o, i) => `
+        <label style="display:flex;align-items:center;gap:10px;background:var(--bg-elevated);border:1px solid var(--border-subtle);border-radius:12px;padding:12px;margin-bottom:8px;cursor:pointer;">
+          <input type="radio" name="velocePollOpt" value="${escapeHtml(o)}" ${i === 0 ? "checked" : ""} />
+          <span>${escapeHtml(o)}</span>
+        </label>
+      `).join("");
+
+      openModal(`
+        <div class="modal-head">
+          <h3>Poll · +${poll.reward_coins || 10} coins</h3>
+          <button class="link-muted" onclick="closeModal()">Close</button>
+        </div>
+        <div style="font-size:15px;font-weight:700;margin-bottom:4px;">${escapeHtml(poll.title)}</div>
+        <div style="font-size:13px;color:var(--text-secondary);margin-bottom:12px;">${escapeHtml(poll.question)}</div>
+        <form onsubmit="submitVelocePoll(event, '${escapeHtml(poll.id)}')">
+          ${optsHtml}
+          <button type="submit" class="btn-primary">Submit</button>
+        </form>
+      `);
+    }
+
+    function submitVelocePoll(e, pollId) {
+      e.preventDefault();
+      if (!currentUser) return;
+      const poll = readPolls().find(p => p.id === pollId && p.is_active);
+      if (!poll) return showToast("Poll is no longer active");
+      if (hasCompletedPoll(pollId, currentUser.id)) return showToast("Already completed");
+
+      const checked = document.querySelector('input[name="velocePollOpt"]:checked');
+      if (!checked) return showToast("Select an option");
+
+      const voteRow = {
+        id: "vote_" + Date.now(),
+        poll_id: pollId,
+        user_id: currentUser.id,
+        selected_option: checked.value,
+        at: new Date().toISOString()
+      };
+      const votes = readVotes();
+      votes.push(voteRow);
+      writeVotes(votes);
+
+      const reward = poll.reward_coins || 10;
+      currentUser = VeloceBackendBridge.mutateCoins(currentUser.id, reward, `Poll: ${poll.title}`);
+      if (VeloceBackendBridge.hasSupabaseReady()) {
+        VeloceBackendBridge.sbRequest("poll_votes?on_conflict=poll_id,user_id", "POST", [voteRow]).catch(() => {});
+      }
+      closeModal();
+      renderAuthenticatedApp();
+      showToast(`+${reward} coins credited!`);
+    }
 
     function generateNumberCaptcha(length = 6) {
       const arr = new Uint32Array(length);
@@ -1891,10 +2145,8 @@
     function rotateHeroPhotoSmooth(forceCount = true) {
       const img = document.getElementById("heroBannerImg");
       if (!img) return;
-
       const usage = getDailyPhotoUsage();
       const eligible = HERO_PHOTOS.filter(url => (usage.counts[url] || 0) < 3);
-
       let chosen = "";
       if (eligible.length > 0) {
         const nonRepeat = eligible.filter(url => url !== usage.lastUrl);
@@ -1905,13 +2157,11 @@
         const pool = nonRepeat.length > 0 ? nonRepeat : HERO_PHOTOS;
         chosen = pool[Math.floor(Math.random() * pool.length)];
       }
-
       if (forceCount && eligible.length > 0) {
         usage.counts[chosen] = (usage.counts[chosen] || 0) + 1;
       }
       usage.lastUrl = chosen;
       saveDailyPhotoUsage(usage);
-
       img.style.display = "block";
       img.classList.add("is-fading");
       setTimeout(() => {
@@ -2165,12 +2415,18 @@
       document.getElementById("profLocation").textContent = currentUser.location || "Not set";
       document.getElementById("profPublicId").textContent = currentUser.publicId;
 
+      updateNotificationBadge();
+
       if (currentTab === "admin" && isAdmin) {
         renderAdminPanel();
       }
     }
 
     function handleEarnTile(key, reward) {
+      if (key === "Poll") {
+        openPollModal();
+        return;
+      }
       if (key === "Refer & earn") {
         claimReferralReward();
         return;
@@ -2345,14 +2601,34 @@
     }
 
     function openNotifications() {
+      const items = getLiveNotifications(currentUser);
+      if (!items.length) {
+        openModal(`
+          <div class="modal-head">
+            <h3>Notifications</h3>
+            <button class="link-muted" onclick="closeModal()">Close</button>
+          </div>
+          <div style="text-align:center;padding:24px 8px;color:var(--text-secondary);font-size:13px;">
+            No notifications right now
+          </div>
+        `);
+        return;
+      }
+
+      const html = items.map(it => `
+        <div onclick="${it.action}" style="background:var(--bg-elevated);border:1px solid var(--border-subtle);border-radius:12px;padding:12px;margin-bottom:8px;cursor:pointer;">
+          <div style="font-size:11px;color:var(--accent-gold);font-weight:700;">${escapeHtml(it.type)}</div>
+          <div style="font-size:14px;font-weight:700;margin-top:2px;">${escapeHtml(it.title)}</div>
+          <div style="font-size:12px;color:var(--text-secondary);margin-top:2px;">${escapeHtml(it.detail)}</div>
+        </div>
+      `).join("");
+
       openModal(`
         <div class="modal-head">
           <h3>Notifications</h3>
           <button class="link-muted" onclick="closeModal()">Close</button>
         </div>
-        <p style="font-size:13px;color:var(--text-secondary);">
-          Welcome to <strong>VELOCE</strong>. All wallet and security operations run through the Backend Bridge.
-        </p>
+        ${html}
       `);
     }
 
@@ -2389,6 +2665,8 @@
 
     function renderAdminPanel() {
       if (!currentUser || currentUser.role !== "admin") return;
+      renderAdminPollsList();
+
       const cfg = VeloceBackendBridge.getBridgeConfig();
       document.getElementById("bridgeUrlInput").value = cfg.url || "";
       document.getElementById("bridgeKeyInput").value = cfg.apiKey || "";
