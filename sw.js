@@ -1,5 +1,5 @@
 const CACHE_NAME = "veloce-pwa-v1";
-const ASSETS = ["./", "./index.html", "./manifest.json"];
+const ASSETS = ["./", "./index.html", "./manifest.json", "./image.png"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
