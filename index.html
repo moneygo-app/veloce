@@ -8,9 +8,9 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="VELOCE" />
-  <link rel="manifest" href="./manifest.json" />
-  <link rel="icon" type="image/jpeg" href="./124184.jpg" />
-  <link rel="apple-touch-icon" href="./124184.jpg" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" href="image.png" />
+  <link rel="apple-touch-icon" href="image.png" />
   <style>
     :root {
       --bg-main: #09090b;
@@ -840,7 +840,7 @@
     <!-- AUTH VIEW -->
     <div id="authView" class="auth-wrap">
       <div class="brand-mark">
-        <img src="./124184.jpg" alt="VELOCE" width="48" height="48" style="border-radius:12px;object-fit:cover;" />
+        <img src="image.png" alt="VELOCE" width="48" height="48" style="border-radius:12px;object-fit:cover;" />
         <div>
           <div class="brand-title">VELOCE</div>
           <div class="brand-sub">Hardened Auth &amp; Supabase Ledger Bridge</div>
@@ -955,7 +955,7 @@
             <div class="top-bar">
               <div>
                 <div class="top-logo-row">
-                  <img src="./124184.jpg" alt="VELOCE" width="28" height="28" style="border-radius:8px;object-fit:cover;" />
+                  <img src="image.png" alt="VELOCE" width="28" height="28" style="border-radius:8px;object-fit:cover;" />
                   <span class="top-logo-text">VELOCE</span>
                 </div>
                 <div class="tagline">Smart Rewards &amp; Instant Wallet Bridge</div>
@@ -2523,7 +2523,7 @@
 
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./sw.js").catch(() => {});
+        navigator.serviceWorker.register("sw.js").catch(() => {});
       });
     }
 
