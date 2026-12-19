@@ -611,6 +611,53 @@
       openModal(`<div class="modal-head"><h3>Notifications</h3><button class="link-muted" onclick="closeModal()">Close</button></div>${items.map(it => `<div onclick="closeModal();openCategoryInterface('${escapeHtml(it.category)}');" style="background:var(--bg-elevated);border:1px solid var(--border-subtle);border-radius:12px;padding:12px;margin-bottom:8px;cursor:pointer;"><div style="font-size:11px;color:var(--accent-gold);font-weight:700;">${escapeHtml(it.category)}</div><div style="font-size:14px;font-weight:700;margin-top:2px;">${escapeHtml(it.title)}</div><div style="font-size:12px;color:var(--text-secondary);margin-top:2px;">${escapeHtml(it.detail)}</div></div>`).join("")}`);
     }
 
+    function buildInviteUrl(code) {
+      const base = `${location.origin}${location.pathname}`;
+      return `${base}?ref=${encodeURIComponent(code)}`;
+    }
+
+    function shareVeloceInvite(code, url) {
+      const text = `Join VELOCE using my referral code ${code} (+50 coins): ${url}`;
+      if (navigator.share) {
+        navigator.share({ title: "VELOCE Invite", text, url }).catch(() => {});
+      } else {
+        window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank", "noopener");
+      }
+    }
+
+    function copyInviteUrl(code) {
+      const url = buildInviteUrl(code);
+      navigator.clipboard?.writeText(url).then(() => showToast("Invite link copied")).catch(() => showToast(url));
+    }
+
+    function renderInviteShareCardHtml(code) {
+      const safeCode = escapeHtml(code || "VL_0000");
+      const inviteUrl = buildInviteUrl(code || "VL_0000");
+      const safeUrl = escapeHtml(inviteUrl);
+      const appId = "veloce-pwa";
+      return `
+        <div id="veloceInviteShareCard" class="card" style="margin-top:12px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+            <span class="badge badge-ok">ALWAYS ON</span>
+            <span style="color:#4ade80;font-weight:700;font-size:12px;">+${VeloceBackendBridge.REFERRAL_REWARD_COINS} coins / invite</span>
+          </div>
+          <div style="font-size:16px;font-weight:800;margin-bottom:6px;">Invite Friends to VELOCE</div>
+          <div style="font-size:12px;color:var(--text-secondary);margin-bottom:10px;">
+            App ID: <strong style="color:#fff;">${appId}</strong> · Code: <strong style="color:#facc15;">${safeCode}</strong>
+          </div>
+          <div class="field" style="margin-bottom:10px;">
+            <label>Invite URL</label>
+            <input id="veloceInviteUrlInput" class="input" type="text" readonly value="${safeUrl}" />
+          </div>
+          <div class="mini-row" style="margin-top:0;flex-wrap:wrap;">
+            <button type="button" class="btn-secondary" style="flex:1;" onclick="copyInviteUrl('${safeCode}')">Copy Link</button>
+            <button type="button" class="btn-secondary" style="flex:1;" onclick="navigator.clipboard?.writeText('${safeCode}').then(()=>showToast('Code ${safeCode} copied'))">Copy Code</button>
+            <button type="button" class="btn-primary" style="flex:1;" onclick="shareVeloceInvite('${safeCode}','${safeUrl}')">Share</button>
+          </div>
+        </div>
+      `;
+    }
+
     function openCategoryInterface(category) {
       document.getElementById("moduleTitle").textContent = category;
       const body = document.getElementById("moduleBody");
@@ -627,6 +674,7 @@
               <button type="button" class="btn-pill-light" onclick="claimReferralFromModule()" ${claimed ? "disabled" : ""}>${claimed ? "Claimed" : "Claim"}</button>
             </div>
           </div>
+          ${renderInviteShareCardHtml(myCode)}
         `;
         return navigateTab("module");
       }
@@ -820,7 +868,24 @@
     window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); deferredInstallPrompt=e; document.getElementById("installAppBtn")?.classList.remove("hidden"); });
     async function installVeloceApp() { if(deferredInstallPrompt){ deferredInstallPrompt.prompt(); await deferredInstallPrompt.userChoice; } }
     if("serviceWorker" in navigator) window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(()=>{}));
-    (function init(){ refreshAuthCaptcha(); const ex=VeloceBackendBridge.getVerifiedSession(); if(ex){ currentUser=ex; renderAuthenticatedApp(); } })();
+    (function init(){
+      refreshAuthCaptcha();
+      const params = new URLSearchParams(location.search);
+      const refParam = (params.get("ref") || "").trim().toUpperCase();
+      if (/^VL_\d{4}$/.test(refParam)) {
+        const authRef = document.getElementById("authRefCode");
+        if (authRef) authRef.value = refParam;
+      }
+      const ex = VeloceBackendBridge.getVerifiedSession();
+      if (ex) {
+        currentUser = ex;
+        renderAuthenticatedApp();
+        if (/^VL_\d{4}$/.test(refParam)) {
+          const claimRef = document.getElementById("claimRefInput");
+          if (claimRef && !claimRef.disabled) claimRef.value = refParam;
+        }
+      }
+    })();
   </script>
 </body>
 </html>
