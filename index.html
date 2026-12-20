@@ -12,132 +12,119 @@
   <link rel="icon" type="image/png" href="image.png" />
   <link rel="apple-touch-icon" href="image.png" />
   <style>
-    :root {
-      --bg-main: #09090b; --bg-card: #141418; --bg-card-hover: #1b1b21; --bg-elevated: #1f1f26;
-      --border-subtle: rgba(255, 255, 255, 0.09); --border-strong: rgba(255, 255, 255, 0.18);
-      --text-primary: #ffffff; --text-secondary: #a1a1aa; --accent-white: #ffffff; --accent-dark: #09090b;
-      --accent-gold: #facc15; --success: #22c55e; --danger: #ef4444;
-      --radius-xl: 24px; --radius-lg: 18px; --radius-md: 14px; --radius-pill: 999px;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif; background: #050507; color: var(--text-primary); min-height: 100vh; display: flex; justify-content: center; }
-    .app-shell { width: 100%; max-width: 440px; min-height: 100vh; background: var(--bg-main); position: relative; display: flex; flex-direction: column; border-left: 1px solid rgba(255,255,255,0.04); border-right: 1px solid rgba(255,255,255,0.04); padding-bottom: 84px; }
-    .auth-wrap { padding: 28px 20px 40px; min-height: 100vh; display: flex; flex-direction: column; justify-content: center; gap: 18px; }
-    .brand-mark { display: flex; align-items: center; gap: 12px; }
-    .brand-title { font-size: 28px; font-weight: 800; letter-spacing: 0.06em; }
-    .brand-sub { font-size: 12px; color: var(--text-secondary); margin-top: 2px; }
-    .auth-tabs { display: grid; grid-template-columns: 1fr 1fr; background: var(--bg-card); padding: 4px; border-radius: var(--radius-md); border: 1px solid var(--border-subtle); }
-    .auth-tab { border: none; background: transparent; color: var(--text-secondary); padding: 10px; border-radius: 10px; font-weight: 600; font-size: 14px; cursor: pointer; }
-    .auth-tab.active { background: var(--accent-white); color: var(--accent-dark); }
-    .card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); padding: 16px; }
-    .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
-    .field label { font-size: 12px; color: var(--text-secondary); font-weight: 500; }
-    .input, .select { width: 100%; background: var(--bg-elevated); border: 1px solid var(--border-subtle); color: var(--text-primary); padding: 12px 14px; border-radius: 12px; font-size: 14px; outline: none; }
-    .captcha-box { background: var(--bg-elevated); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 12px; margin-bottom: 12px; }
-    .captcha-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
-    .captcha-code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 18px; font-weight: 800; letter-spacing: 0.28em; color: var(--accent-gold); background: #0d0d11; border: 1px dashed rgba(250,204,21,0.45); padding: 7px 12px; border-radius: 10px; }
-    .captcha-refresh { background: var(--bg-card); color: var(--text-primary); border: 1px solid var(--border-subtle); border-radius: 9px; padding: 7px 11px; font-size: 12px; font-weight: 600; cursor: pointer; }
-    .consent-group { display: flex; flex-direction: column; gap: 9px; margin-bottom: 14px; }
-    .consent-item { display: flex; align-items: flex-start; gap: 9px; font-size: 12px; color: var(--text-secondary); line-height: 1.45; cursor: pointer; }
-    .consent-item input[type="checkbox"] { margin-top: 2px; accent-color: #fff; width: 15px; height: 15px; flex-shrink: 0; }
-    .doc-link { color: #fff; text-decoration: underline; background: none; border: none; font-size: 12px; font-weight: 600; cursor: pointer; padding: 0; }
-    .legal-links-row { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border-subtle); }
-    .btn-primary { width: 100%; background: var(--accent-white); color: var(--accent-dark); border: none; border-radius: var(--radius-pill); padding: 12px 20px; font-weight: 700; font-size: 14px; cursor: pointer; }
-    .btn-pill-light { background: var(--accent-white); color: var(--accent-dark); border: none; border-radius: var(--radius-pill); padding: 12px 24px; font-weight: 700; font-size: 14px; cursor: pointer; }
-    .btn-secondary { width: 100%; background: var(--bg-elevated); color: var(--text-primary); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 11px 14px; font-weight: 600; font-size: 13px; cursor: pointer; }
-    .btn-danger-outline { width: 100%; background: rgba(239,68,68,0.08); color: #f87171; border: 1px solid rgba(239,68,68,0.25); border-radius: 12px; padding: 12px 14px; font-weight: 600; font-size: 14px; cursor: pointer; }
-    .hero-banner { position: relative; min-height: 360px; padding: 18px 18px 24px; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; border-bottom-left-radius: var(--radius-xl); border-bottom-right-radius: var(--radius-xl); background: #111115; }
-    .hero-bg-fallback { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; }
-    .hero-bg-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1; filter: grayscale(100%) contrast(1.12) brightness(0.85); transition: opacity 0.65s ease, transform 1.2s ease; }
-    .hero-bg-img.is-fading { opacity: 0; transform: scale(1.03); }
-    .hero-scrim { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(9,9,11,0.68) 0%, rgba(9,9,11,0.36) 45%, rgba(9,9,11,0.94) 100%); z-index: 2; }
-    .hero-content { position: relative; z-index: 3; display: flex; flex-direction: column; justify-content: space-between; flex: 1; gap: 24px; }
-    .top-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-    .top-brand-only { display: flex; align-items: center; gap: 10px; }
-    .top-logo-text { font-size: 24px; font-weight: 800; letter-spacing: 0.04em; }
-    .icon-btn { width: 40px; height: 40px; border-radius: 50%; background: rgba(255,255,255,0.14); backdrop-filter: blur(8px); border: 1px solid rgba(255,255,255,0.16); color: #fff; display: flex; align-items: center; justify-content: center; cursor: pointer; position: relative; flex-shrink: 0; }
-    .notif-badge { position: absolute; top: -3px; right: -3px; min-width: 17px; height: 17px; border-radius: 999px; background: var(--accent-gold); color: var(--accent-dark); font-size: 10px; font-weight: 800; display: flex; align-items: center; justify-content: center; padding: 0 4px; }
-    .balance-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 12px; }
-    .balance-kicker { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.8); font-weight: 600; margin-bottom: 6px; }
-    .coins-big { font-size: 40px; font-weight: 800; line-height: 1.05; }
-    .inr-sub { font-size: 20px; font-weight: 600; color: rgba(255,255,255,0.88); margin-top: 6px; }
-    .section { padding: 18px 16px 0; }
-    .section-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
-    .section-title { font-size: 18px; font-weight: 700; }
-    .link-muted { font-size: 13px; color: var(--text-secondary); background: none; border: none; cursor: pointer; }
-    .empty-box { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); padding: 20px 16px; text-align: center; color: var(--text-secondary); font-size: 13px; margin-bottom: 12px; }
-    .refer-card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); padding: 14px 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; cursor: pointer; }
-    .refer-left { display: flex; align-items: center; gap: 12px; }
-    .refer-icon-box { width: 44px; height: 44px; border-radius: 12px; background: var(--bg-elevated); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-    .refer-title { font-size: 15px; font-weight: 700; }
-    .refer-desc { font-size: 12px; color: var(--text-secondary); margin-top: 2px; }
-    .refer-amt { font-size: 16px; font-weight: 700; white-space: nowrap; }
-    .page-pad { padding: 20px 16px 12px; }
-    .page-title { font-size: 26px; font-weight: 800; margin-bottom: 4px; }
-    .page-sub { font-size: 13px; color: var(--text-secondary); margin-bottom: 18px; }
-    .earn-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    .earn-tile { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); padding: 18px 12px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px; cursor: pointer; }
-    .earn-tile:hover { background: var(--bg-card-hover); border-color: var(--border-strong); }
-    .earn-tile-title { font-size: 15px; font-weight: 700; }
-    .earn-tile-status { font-size: 12px; color: var(--text-secondary); }
-    .sub-topbar { display: flex; align-items: center; gap: 12px; padding: 16px 16px 12px; border-bottom: 1px solid var(--border-subtle); background: var(--bg-main); position: sticky; top: 0; z-index: 20; }
-    .back-btn { background: var(--bg-elevated); border: 1px solid var(--border-subtle); color: #fff; border-radius: 999px; padding: 8px 12px; font-size: 13px; font-weight: 700; cursor: pointer; }
-    .sub-title { font-size: 18px; font-weight: 800; }
-    .poll-option-card { display: flex; align-items: center; gap: 10px; background: var(--bg-elevated); border: 1px solid var(--border-subtle); border-radius: 14px; padding: 14px; margin-bottom: 10px; cursor: pointer; }
-    .poll-option-card.selected { border-color: #fff; background: #262630; }
-    .state-hero-card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-xl); padding: 28px 20px; text-align: center; margin-top: 12px; }
-    .wallet-card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); padding: 20px 18px; margin-bottom: 20px; }
-    .wallet-kicker { font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-secondary); font-weight: 600; }
-    .wallet-inr { font-size: 36px; font-weight: 800; margin: 8px 0 4px; }
-    .wallet-meta { font-size: 13px; color: var(--text-secondary); margin-bottom: 18px; }
-    .method-row { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); padding: 14px 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 20px; }
-    .add-link { background: none; border: none; color: var(--text-primary); font-weight: 700; font-size: 14px; cursor: pointer; }
-    .activity-item { display: flex; align-items: center; justify-content: space-between; padding: 13px 0; border-bottom: 1px solid var(--border-subtle); gap: 10px; }
-    .activity-item:last-child { border-bottom: none; }
-    .activity-title { font-size: 14px; font-weight: 600; }
-    .activity-date { font-size: 12px; color: var(--text-secondary); margin-top: 2px; }
-    .activity-plus { font-size: 14px; font-weight: 700; color: var(--success); white-space: nowrap; }
-    .activity-minus { font-size: 14px; font-weight: 700; color: #f87171; white-space: nowrap; }
-    .profile-info-card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); padding: 16px; margin-bottom: 14px; }
-    .info-row { padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.05); display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-    .info-row:last-child { border-bottom: none; }
-    .info-label { font-size: 12px; color: var(--text-secondary); }
-    .info-val { font-size: 15px; font-weight: 700; margin-top: 2px; word-break: break-all; }
-    .inline-action { background: none; border: none; color: var(--text-primary); font-weight: 700; font-size: 13px; cursor: pointer; }
-    .action-stack { display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px; }
-    .action-btn-row { width: 100%; background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 14px 16px; color: var(--text-primary); font-size: 14px; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 10px; cursor: pointer; }
-    .bottom-nav { position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: 440px; background: rgba(14,14,18,0.96); backdrop-filter: blur(12px); border-top: 1px solid var(--border-subtle); display: flex; justify-content: space-around; padding: 8px 4px 10px; z-index: 30; }
-    .nav-btn { background: none; border: none; color: var(--text-secondary); display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 11px; font-weight: 500; cursor: pointer; padding: 4px 8px; }
-    .nav-btn.active { color: var(--text-primary); font-weight: 700; }
-    .toast { position: fixed; top: 16px; left: 50%; transform: translateX(-50%); background: #18181f; color: #fff; border: 1px solid var(--border-strong); padding: 10px 16px; border-radius: var(--radius-pill); font-size: 13px; font-weight: 600; z-index: 60; display: none; max-width: 90%; text-align: center; }
-    .modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.72); display: none; align-items: center; justify-content: center; padding: 18px; z-index: 50; }
-    .modal-backdrop.open { display: flex; }
-    .modal-box { width: 100%; max-width: 390px; background: var(--bg-card); border: 1px solid var(--border-strong); border-radius: var(--radius-lg); padding: 18px; max-height: 85vh; overflow-y: auto; }
-    .modal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
-    .legal-copy { font-size: 13px; color: var(--text-secondary); line-height: 1.65; }
-    .legal-copy p { margin-bottom: 10px; }
-    .badge { display: inline-block; padding: 3px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; }
-    .badge-admin { background: rgba(250,204,21,0.16); color: var(--accent-gold); }
-    .badge-ok { background: rgba(34,197,94,0.15); color: #4ade80; }
-    .badge-pend { background: rgba(245,158,11,0.15); color: #fbbf24; }
-    .hidden { display: none !important; }
-    .mini-row { display: flex; gap: 8px; margin-top: 8px; }
+    :root { --bg-main:#09090b; --bg-card:#141418; --bg-card-hover:#1b1b21; --bg-elevated:#1f1f26; --border-subtle:rgba(255,255,255,0.09); --border-strong:rgba(255,255,255,0.18); --text-primary:#ffffff; --text-secondary:#a1a1aa; --accent-white:#ffffff; --accent-dark:#09090b; --accent-gold:#facc15; --success:#22c55e; --danger:#ef4444; --radius-xl:24px; --radius-lg:18px; --radius-md:14px; --radius-pill:999px; }
+    * { box-sizing:border-box; margin:0; padding:0; -webkit-tap-highlight-color:transparent; }
+    body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,sans-serif; background:#050507; color:var(--text-primary); min-height:100vh; display:flex; justify-content:center; }
+    .app-shell { width:100%; max-width:440px; min-height:100vh; background:var(--bg-main); position:relative; display:flex; flex-direction:column; border-left:1px solid rgba(255,255,255,0.04); border-right:1px solid rgba(255,255,255,0.04); padding-bottom:84px; }
+    .auth-wrap { padding:28px 20px 40px; min-height:100vh; display:flex; flex-direction:column; justify-content:center; gap:18px; }
+    .brand-mark { display:flex; align-items:center; gap:12px; }
+    .brand-title { font-size:28px; font-weight:800; letter-spacing:0.06em; }
+    .brand-sub { font-size:12px; color:var(--text-secondary); margin-top:2px; }
+    .auth-tabs { display:grid; grid-template-columns:1fr 1fr; background:var(--bg-card); padding:4px; border-radius:var(--radius-md); border:1px solid var(--border-subtle); }
+    .auth-tab { border:none; background:transparent; color:var(--text-secondary); padding:10px; border-radius:10px; font-weight:600; font-size:14px; cursor:pointer; }
+    .auth-tab.active { background:var(--accent-white); color:var(--accent-dark); }
+    .card { background:var(--bg-card); border:1px solid var(--border-subtle); border-radius:var(--radius-lg); padding:16px; }
+    .field { display:flex; flex-direction:column; gap:6px; margin-bottom:12px; }
+    .field label { font-size:12px; color:var(--text-secondary); font-weight:500; }
+    .input, .select { width:100%; background:var(--bg-elevated); border:1px solid var(--border-subtle); color:var(--text-primary); padding:12px 14px; border-radius:12px; font-size:14px; outline:none; }
+    .captcha-box { background:var(--bg-elevated); border:1px solid var(--border-subtle); border-radius:12px; padding:12px; margin-bottom:12px; }
+    .captcha-top { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:8px; }
+    .captcha-code { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:18px; font-weight:800; letter-spacing:0.28em; color:var(--accent-gold); background:#0d0d11; border:1px dashed rgba(250,204,21,0.45); padding:7px 12px; border-radius:10px; }
+    .captcha-refresh { background:var(--bg-card); color:var(--text-primary); border:1px solid var(--border-subtle); border-radius:9px; padding:7px 11px; font-size:12px; font-weight:600; cursor:pointer; }
+    .consent-group { display:flex; flex-direction:column; gap:9px; margin-bottom:14px; }
+    .consent-item { display:flex; align-items:flex-start; gap:9px; font-size:12px; color:var(--text-secondary); line-height:1.45; cursor:pointer; }
+    .consent-item input[type="checkbox"] { margin-top:2px; accent-color:#fff; width:15px; height:15px; flex-shrink:0; }
+    .doc-link { color:#fff; text-decoration:underline; background:none; border:none; font-size:12px; font-weight:600; cursor:pointer; padding:0; }
+    .legal-links-row { display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-top:10px; padding-top:10px; border-top:1px solid var(--border-subtle); }
+    .btn-primary { width:100%; background:var(--accent-white); color:var(--accent-dark); border:none; border-radius:var(--radius-pill); padding:12px 20px; font-weight:700; font-size:14px; cursor:pointer; }
+    .btn-pill-light { background:var(--accent-white); color:var(--accent-dark); border:none; border-radius:var(--radius-pill); padding:12px 24px; font-weight:700; font-size:14px; cursor:pointer; }
+    .btn-secondary { width:100%; background:var(--bg-elevated); color:var(--text-primary); border:1px solid var(--border-subtle); border-radius:12px; padding:11px 14px; font-weight:600; font-size:13px; cursor:pointer; }
+    .btn-danger-outline { width:100%; background:rgba(239,68,68,0.08); color:#f87171; border:1px solid rgba(239,68,68,0.25); border-radius:12px; padding:12px 14px; font-weight:600; font-size:14px; cursor:pointer; }
+    .hero-banner { position:relative; min-height:360px; padding:18px 18px 24px; display:flex; flex-direction:column; justify-content:space-between; overflow:hidden; border-bottom-left-radius:var(--radius-xl); border-bottom-right-radius:var(--radius-xl); background:#111115; }
+    .hero-bg-fallback { position:absolute; inset:0; width:100%; height:100%; z-index:0; }
+    .hero-bg-img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:1; filter:grayscale(100%) contrast(1.12) brightness(0.85); transition:opacity 0.65s ease, transform 1.2s ease; }
+    .hero-bg-img.is-fading { opacity:0; transform:scale(1.03); }
+    .hero-scrim { position:absolute; inset:0; background:linear-gradient(180deg,rgba(9,9,11,0.68) 0%,rgba(9,9,11,0.36) 45%,rgba(9,9,11,0.94) 100%); z-index:2; }
+    .hero-content { position:relative; z-index:3; display:flex; flex-direction:column; justify-content:space-between; flex:1; gap:24px; }
+    .top-bar { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+    .top-brand-only { display:flex; align-items:center; gap:10px; }
+    .top-logo-text { font-size:24px; font-weight:800; letter-spacing:0.04em; }
+    .icon-btn { width:40px; height:40px; border-radius:50%; background:rgba(255,255,255,0.14); backdrop-filter:blur(8px); border:1px solid rgba(255,255,255,0.16); color:#fff; display:flex; align-items:center; justify-content:center; cursor:pointer; position:relative; flex-shrink:0; }
+    .notif-badge { position:absolute; top:-3px; right:-3px; min-width:17px; height:17px; border-radius:999px; background:var(--accent-gold); color:var(--accent-dark); font-size:10px; font-weight:800; display:flex; align-items:center; justify-content:center; padding:0 4px; }
+    .balance-row { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top:12px; }
+    .balance-kicker { font-size:11px; letter-spacing:0.12em; text-transform:uppercase; color:rgba(255,255,255,0.8); font-weight:600; margin-bottom:6px; }
+    .coins-big { font-size:40px; font-weight:800; line-height:1.05; }
+    .inr-sub { font-size:20px; font-weight:600; color:rgba(255,255,255,0.88); margin-top:6px; }
+    .section { padding:18px 16px 0; }
+    .section-head { display:flex; align-items:center; justify-content:space-between; margin-bottom:12px; }
+    .section-title { font-size:18px; font-weight:700; }
+    .link-muted { font-size:13px; color:var(--text-secondary); background:none; border:none; cursor:pointer; }
+    .empty-box { background:var(--bg-card); border:1px solid var(--border-subtle); border-radius:var(--radius-lg); padding:20px 16px; text-align:center; color:var(--text-secondary); font-size:13px; margin-bottom:12px; }
+    .refer-card { background:var(--bg-card); border:1px solid var(--border-subtle); border-radius:var(--radius-lg); padding:14px 16px; display:flex; align-items:center; justify-content:space-between; gap:12px; cursor:pointer; }
+    .refer-left { display:flex; align-items:center; gap:12px; }
+    .refer-icon-box { width:44px; height:44px; border-radius:12px; background:var(--bg-elevated); display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+    .refer-title { font-size:15px; font-weight:700; }
+    .refer-desc { font-size:12px; color:var(--text-secondary); margin-top:2px; }
+    .refer-amt { font-size:16px; font-weight:700; white-space:nowrap; }
+    .page-pad { padding:20px 16px 12px; }
+    .page-title { font-size:26px; font-weight:800; margin-bottom:4px; }
+    .page-sub { font-size:13px; color:var(--text-secondary); margin-bottom:18px; }
+    .earn-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+    .earn-tile { background:var(--bg-card); border:1px solid var(--border-subtle); border-radius:var(--radius-lg); padding:18px 12px; display:flex; flex-direction:column; align-items:center; text-align:center; gap:8px; cursor:pointer; }
+    .earn-tile:hover { background:var(--bg-card-hover); border-color:var(--border-strong); }
+    .earn-tile-title { font-size:15px; font-weight:700; }
+    .earn-tile-status { font-size:12px; color:var(--text-secondary); }
+    .sub-topbar { display:flex; align-items:center; gap:12px; padding:16px 16px 12px; border-bottom:1px solid var(--border-subtle); background:var(--bg-main); position:sticky; top:0; z-index:20; }
+    .back-btn { background:var(--bg-elevated); border:1px solid var(--border-subtle); color:#fff; border-radius:999px; padding:8px 12px; font-size:13px; font-weight:700; cursor:pointer; }
+    .sub-title { font-size:18px; font-weight:800; }
+    .poll-option-card { display:flex; align-items:center; gap:10px; background:var(--bg-elevated); border:1px solid var(--border-subtle); border-radius:14px; padding:14px; margin-bottom:10px; cursor:pointer; }
+    .poll-option-card.selected { border-color:#fff; background:#262630; }
+    .state-hero-card { background:var(--bg-card); border:1px solid var(--border-subtle); border-radius:var(--radius-xl); padding:28px 20px; text-align:center; margin-top:12px; }
+    .wallet-card { background:var(--bg-card); border:1px solid var(--border-subtle); border-radius:var(--radius-lg); padding:20px 18px; margin-bottom:20px; }
+    .wallet-kicker { font-size:11px; letter-spacing:0.1em; text-transform:uppercase; color:var(--text-secondary); font-weight:600; }
+    .wallet-inr { font-size:36px; font-weight:800; margin:8px 0 4px; }
+    .wallet-meta { font-size:13px; color:var(--text-secondary); margin-bottom:18px; }
+    .method-row { background:var(--bg-card); border:1px solid var(--border-subtle); border-radius:var(--radius-lg); padding:14px 16px; display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:20px; }
+    .add-link { background:none; border:none; color:var(--text-primary); font-weight:700; font-size:14px; cursor:pointer; }
+    .activity-item { display:flex; align-items:center; justify-content:space-between; padding:13px 0; border-bottom:1px solid var(--border-subtle); gap:10px; }
+    .activity-item:last-child { border-bottom:none; }
+    .activity-title { font-size:14px; font-weight:600; }
+    .activity-date { font-size:12px; color:var(--text-secondary); margin-top:2px; }
+    .activity-plus { font-size:14px; font-weight:700; color:var(--success); white-space:nowrap; }
+    .activity-minus { font-size:14px; font-weight:700; color:#f87171; white-space:nowrap; }
+    .profile-info-card { background:var(--bg-card); border:1px solid var(--border-subtle); border-radius:var(--radius-lg); padding:16px; margin-bottom:14px; }
+    .info-row { padding:10px 0; border-bottom:1px solid rgba(255,255,255,0.05); display:flex; align-items:center; justify-content:space-between; gap:10px; }
+    .info-row:last-child { border-bottom:none; }
+    .info-label { font-size:12px; color:var(--text-secondary); }
+    .info-val { font-size:15px; font-weight:700; margin-top:2px; word-break:break-all; }
+    .inline-action { background:none; border:none; color:var(--text-primary); font-weight:700; font-size:13px; cursor:pointer; }
+    .action-stack { display:flex; flex-direction:column; gap:10px; margin-bottom:16px; }
+    .action-btn-row { width:100%; background:var(--bg-card); border:1px solid var(--border-subtle); border-radius:var(--radius-md); padding:14px 16px; color:var(--text-primary); font-size:14px; font-weight:600; display:flex; align-items:center; justify-content:center; gap:10px; cursor:pointer; }
+    .bottom-nav { position:fixed; bottom:0; left:50%; transform:translateX(-50%); width:100%; max-width:440px; background:rgba(14,14,18,0.96); backdrop-filter:blur(12px); border-top:1px solid var(--border-subtle); display:flex; justify-content:space-around; padding:8px 4px 10px; z-index:30; }
+    .nav-btn { background:none; border:none; color:var(--text-secondary); display:flex; flex-direction:column; align-items:center; gap:4px; font-size:11px; font-weight:500; cursor:pointer; padding:4px 8px; }
+    .nav-btn.active { color:var(--text-primary); font-weight:700; }
+    .toast { position:fixed; top:16px; left:50%; transform:translateX(-50%); background:#18181f; color:#fff; border:1px solid var(--border-strong); padding:10px 16px; border-radius:var(--radius-pill); font-size:13px; font-weight:600; z-index:60; display:none; max-width:90%; text-align:center; }
+    .modal-backdrop { position:fixed; inset:0; background:rgba(0,0,0,0.72); display:none; align-items:center; justify-content:center; padding:18px; z-index:50; }
+    .modal-backdrop.open { display:flex; }
+    .modal-box { width:100%; max-width:390px; background:var(--bg-card); border:1px solid var(--border-strong); border-radius:var(--radius-lg); padding:18px; max-height:85vh; overflow-y:auto; }
+    .modal-head { display:flex; align-items:center; justify-content:space-between; margin-bottom:12px; }
+    .legal-copy { font-size:13px; color:var(--text-secondary); line-height:1.65; }
+    .legal-copy p { margin-bottom:10px; }
+    .badge { display:inline-block; padding:3px 8px; border-radius:999px; font-size:11px; font-weight:700; }
+    .badge-admin { background:rgba(250,204,21,0.16); color:var(--accent-gold); }
+    .badge-ok { background:rgba(34,197,94,0.15); color:#4ade80; }
+    .badge-pend { background:rgba(245,158,11,0.15); color:#fbbf24; }
+    .hidden { display:none !important; }
+    .mini-row { display:flex; gap:8px; margin-top:8px; }
   </style>
 </head>
 <body>
   <div id="toast" class="toast"></div>
   <div class="app-shell">
-    <!-- AUTH -->
     <div id="authView" class="auth-wrap">
-      <div class="brand-mark">
-        <img src="image.png" alt="VELOCE" width="48" height="48" style="border-radius:12px;object-fit:cover;" />
-        <div><div class="brand-title">VELOCE</div><div class="brand-sub">Hardened Auth &amp; Supabase Ledger Bridge</div></div>
-      </div>
+      <div class="brand-mark"><img src="image.png" alt="VELOCE" width="48" height="48" style="border-radius:12px;object-fit:cover;" /><div><div class="brand-title">VELOCE</div><div class="brand-sub">Hardened Auth &amp; Supabase Ledger Bridge</div></div></div>
       <button id="installAppBtn" type="button" class="btn-secondary hidden" onclick="installVeloceApp()">Install VELOCE App</button>
-      <div class="auth-tabs">
-        <button id="tabLogin" class="auth-tab active" onclick="switchAuthMode('login')">Login</button>
-        <button id="tabSignup" class="auth-tab" onclick="switchAuthMode('signup')">Sign up</button>
-      </div>
+      <div class="auth-tabs"><button id="tabLogin" class="auth-tab active" onclick="switchAuthMode('login')">Login</button><button id="tabSignup" class="auth-tab" onclick="switchAuthMode('signup')">Sign up</button></div>
       <form id="authForm" class="card" onsubmit="handleAuthSubmit(event)">
         <div id="signupExtra" class="hidden">
           <div class="field"><label>Full Name</label><input id="authName" class="input" type="text" placeholder="Your name" maxlength="60" /></div>
@@ -147,13 +134,7 @@
         <div class="field"><label>Email</label><input id="authEmail" class="input" type="email" required placeholder="you@example.com" /></div>
         <div class="field"><label>Password (min 8 chars, letter + number)</label><input id="authPassword" class="input" type="password" required placeholder="••••••••" minlength="8" /></div>
         <div class="captcha-box">
-          <div class="captcha-top">
-            <span style="font-size:12px;color:var(--text-secondary);font-weight:600;">Captcha Unlock</span>
-            <div style="display:flex;align-items:center;gap:8px;">
-              <span id="authCaptchaCode" class="captcha-code">000000</span>
-              <button type="button" class="captcha-refresh" onclick="refreshAuthCaptcha()">Refresh</button>
-            </div>
-          </div>
+          <div class="captcha-top"><span style="font-size:12px;color:var(--text-secondary);font-weight:600;">Captcha Unlock</span><div style="display:flex;align-items:center;gap:8px;"><span id="authCaptchaCode" class="captcha-code">000000</span><button type="button" class="captcha-refresh" onclick="refreshAuthCaptcha()">Refresh</button></div></div>
           <input id="authCaptchaInput" class="input" type="text" inputmode="numeric" pattern="[0-9]*" placeholder="Enter captcha numbers" maxlength="8" required />
         </div>
         <div class="consent-group">
@@ -161,41 +142,23 @@
           <label class="consent-item"><input id="chkSecurityAbout" type="checkbox" required /><span>I read <button type="button" class="doc-link" onclick="openLegalModal('about')">About Us</button>.</span></label>
         </div>
         <button id="authSubmitBtn" type="submit" class="btn-primary">Sign In</button>
-        <div class="legal-links-row">
-          <button type="button" class="doc-link" onclick="openLegalModal('privacy')">Privacy Policy</button>
-          <button type="button" class="doc-link" onclick="openLegalModal('terms')">Terms &amp; Conditions</button>
-          <button type="button" class="doc-link" onclick="openLegalModal('about')">About Us</button>
-        </div>
+        <div class="legal-links-row"><button type="button" class="doc-link" onclick="openLegalModal('privacy')">Privacy Policy</button><button type="button" class="doc-link" onclick="openLegalModal('terms')">Terms &amp; Conditions</button><button type="button" class="doc-link" onclick="openLegalModal('about')">About Us</button></div>
       </form>
     </div>
 
-    <!-- MAIN -->
     <div id="mainAppView" class="hidden">
       <section id="tab-home">
         <div class="hero-banner">
-          <svg class="hero-bg-fallback" viewBox="0 0 600 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-            <defs><linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#27272a"/><stop offset="55%" stop-color="#18181b"/><stop offset="100%" stop-color="#09090b"/></linearGradient></defs>
-            <rect width="600" height="520" fill="url(#skyGrad)"/>
-          </svg>
+          <svg class="hero-bg-fallback" viewBox="0 0 600 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#27272a"/><stop offset="55%" stop-color="#18181b"/><stop offset="100%" stop-color="#09090b"/></linearGradient></defs><rect width="600" height="520" fill="url(#skyGrad)"/></svg>
           <img id="heroBannerImg" class="hero-bg-img" src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=900&q=80" alt="VELOCE hero" onerror="this.style.display='none'" />
           <div class="hero-scrim"></div>
           <div class="hero-content">
             <div class="top-bar">
-              <div class="top-brand-only">
-                <img src="image.png" alt="VELOCE" width="30" height="30" style="border-radius:8px;object-fit:cover;" />
-                <span class="top-logo-text">VELOCE</span>
-              </div>
-              <button class="icon-btn" onclick="openNotifications()" title="Notifications">
-                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
-                <span id="notifBadge" class="notif-badge hidden">0</span>
-              </button>
+              <div class="top-brand-only"><img src="image.png" alt="VELOCE" width="30" height="30" style="border-radius:8px;object-fit:cover;" /><span class="top-logo-text">VELOCE</span></div>
+              <button class="icon-btn" onclick="openNotifications()" title="Notifications"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg><span id="notifBadge" class="notif-badge hidden">0</span></button>
             </div>
             <div class="balance-row">
-              <div>
-                <div class="balance-kicker">YOUR VELOCE BALANCE</div>
-                <div id="homeCoins" class="coins-big">0 coins</div>
-                <div id="homeInr" class="inr-sub">≈ ₹0.00</div>
-              </div>
+              <div><div class="balance-kicker">YOUR VELOCE BALANCE</div><div id="homeCoins" class="coins-big">0 coins</div><div id="homeInr" class="inr-sub">≈ ₹0.00</div></div>
               <button class="btn-pill-light" onclick="openWithdrawModal()">Withdraw</button>
             </div>
           </div>
@@ -204,51 +167,26 @@
           <div class="section-head"><div class="section-title">Ways to earn</div><button class="link-muted" onclick="navigateTab('earn')">See all</button></div>
           <div id="homeTasksBox" class="empty-box">No active tasks right now. Check Earn tab or Admin campaigns.</div>
           <div class="refer-card" onclick="openCategoryInterface('Refer & earn')">
-            <div class="refer-left">
-              <div class="refer-icon-box"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/></svg></div>
-              <div><div class="refer-title">Refer VELOCE</div><div class="refer-desc">Open referral program · No self-referral</div></div>
-            </div>
-            <div class="refer-amt">₹5.00</div>
+            <div class="refer-left"><div class="refer-icon-box"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/></svg></div><div><div class="refer-title">Refer VELOCE</div><div class="refer-desc">Open referral program · No self-referral</div></div></div>
+            <div class="refer-amt">₹1.00</div>
           </div>
         </div>
       </section>
 
-      <section id="tab-earn" class="page-pad hidden">
-        <div class="page-title">Earn</div>
-        <div class="page-sub">Every way to earn, all in one place.</div>
-        <div id="earnGrid" class="earn-grid"></div>
-      </section>
-
-      <section id="tab-module" class="hidden">
-        <div class="sub-topbar">
-          <button type="button" class="back-btn" onclick="navigateTab('earn')">← Back</button>
-          <div id="moduleTitle" class="sub-title">Module</div>
-        </div>
-        <div id="moduleBody" class="page-pad"></div>
-      </section>
+      <section id="tab-earn" class="page-pad hidden"><div class="page-title">Earn</div><div class="page-sub">Every way to earn, all in one place.</div><div id="earnGrid" class="earn-grid"></div></section>
+      <section id="tab-module" class="hidden"><div class="sub-topbar"><button type="button" class="back-btn" onclick="navigateTab('earn')">← Back</button><div id="moduleTitle" class="sub-title">Module</div></div><div id="moduleBody" class="page-pad"></div></section>
 
       <section id="tab-wallet" class="page-pad hidden">
         <div class="page-title">Wallet</div>
-        <div class="wallet-card">
-          <div class="wallet-kicker">AVAILABLE TO WITHDRAW</div>
-          <div id="walletInr" class="wallet-inr">₹0.00</div>
-          <div id="walletCoinsSub" class="wallet-meta">0 coins · minimum ₹100</div>
-          <button class="btn-primary" onclick="openWithdrawModal()">Withdraw</button>
-        </div>
+        <div class="wallet-card"><div class="wallet-kicker">AVAILABLE TO WITHDRAW</div><div id="walletInr" class="wallet-inr">₹0.00</div><div id="walletCoinsSub" class="wallet-meta">0 coins · minimum ₹100</div><button class="btn-primary" onclick="openWithdrawModal()">Withdraw</button></div>
         <div class="section-title" style="margin-bottom:10px;">Payout method</div>
-        <div class="method-row">
-          <div><div id="payoutMethodLabel" style="font-size:15px;font-weight:700;">Payout method</div><div id="bankSummary" style="font-size:12px;color:var(--text-secondary);">Not added yet</div></div>
-          <button class="add-link" onclick="openBankModal()">Add</button>
-        </div>
+        <div class="method-row"><div><div id="payoutMethodLabel" style="font-size:15px;font-weight:700;">Payout method</div><div id="bankSummary" style="font-size:12px;color:var(--text-secondary);">Not added yet</div></div><button class="add-link" onclick="openBankModal()">Add</button></div>
         <div class="section-title" style="margin-bottom:6px;">Activity</div>
         <div class="card"><div id="activityList"></div></div>
       </section>
 
       <section id="tab-profile" class="page-pad hidden">
-        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
-          <div class="page-title" style="margin-bottom:0;">Profile</div>
-          <span id="roleBadge" class="badge badge-ok">MEMBER</span>
-        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;"><div class="page-title" style="margin-bottom:0;">Profile</div><span id="roleBadge" class="badge badge-ok">MEMBER</span></div>
         <div class="profile-info-card">
           <div class="info-row"><div><div class="info-label">Login status</div><div class="info-val">Logged in</div></div></div>
           <div class="info-row"><div><div class="info-label">Profile</div><div id="profName" class="info-val">Complete</div></div></div>
@@ -258,14 +196,7 @@
           <div class="info-row"><div><div class="info-label">Referral Code (Permanent)</div><div id="profRefCode" class="info-val">-</div></div><button class="inline-action" onclick="copyReferralCode()">Copy</button></div>
           <div class="info-row"><div><div class="info-label">Public ID</div><div id="profPublicId" class="info-val">-</div></div></div>
         </div>
-        <div class="card" style="margin-bottom:14px;">
-          <div style="font-size:14px;font-weight:700;margin-bottom:8px;">Claim Referral Code</div>
-          <div class="mini-row" style="margin-top:0;">
-            <input id="claimRefInput" class="input" type="text" placeholder="Enter VL_XXXX code" maxlength="12" />
-            <button type="button" class="captcha-refresh" onclick="claimReferralReward()">Claim</button>
-          </div>
-          <div id="refStatusText" style="font-size:12px;color:var(--text-secondary);margin-top:8px;">Self-referral and same-device referrals are blocked.</div>
-        </div>
+        <div class="card" style="margin-bottom:14px;"><div style="font-size:14px;font-weight:700;margin-bottom:8px;">Claim Referral Code</div><div class="mini-row" style="margin-top:0;"><input id="claimRefInput" class="input" type="text" placeholder="Enter VL_XXXX code" maxlength="12" /><button type="button" class="captcha-refresh" onclick="claimReferralReward()">Claim</button></div><div id="refStatusText" style="font-size:12px;color:var(--text-secondary);margin-top:8px;">Self-referral and same-device referrals are blocked.</div></div>
         <div class="action-stack">
           <button class="action-btn-row" onclick="openLogoutCaptchaModal()">Logout</button>
           <button class="action-btn-row" onclick="openBankModal()">Payout methods (Bank / UPI / Cards)</button>
@@ -279,45 +210,24 @@
       </section>
 
       <section id="tab-admin" class="page-pad hidden">
-        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px;">
-          <div class="page-title" style="margin-bottom:0;">Admin Panel</div>
-          <span class="badge badge-admin">ADMIN ONLY</span>
-        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px;"><div class="page-title" style="margin-bottom:0;">Admin Panel</div><span class="badge badge-admin">ADMIN ONLY</span></div>
         <div class="page-sub">Publish &amp; control all earn campaigns, polls, users, device locks &amp; payouts</div>
         <div class="card" style="margin-bottom:14px;">
           <div style="font-size:14px;font-weight:700;margin-bottom:10px;">Campaign Manager (All Earn Modules)</div>
-          <div class="field">
-            <label>Category</label>
-            <select id="campCategorySelect" class="select">
-              <option value="Poll">Poll (+10 coins)</option>
-              <option value="Videos">Videos (+20 coins)</option>
-              <option value="Banner">Banner (+15 coins)</option>
-              <option value="Survey">Survey (+25 coins)</option>
-              <option value="Review">Review (+20 coins)</option>
-              <option value="Download">Download (+30 coins)</option>
-              <option value="Offers">Offers (+35 coins)</option>
-              <option value="Refer & earn">Refer &amp; earn (+50 coins)</option>
-            </select>
-          </div>
+          <div class="field"><label>Category</label><select id="campCategorySelect" class="select" onchange="onCampCategoryChange()"><option value="Poll">Poll (10 coins)</option><option value="Videos">Videos (10 coins)</option><option value="Banner">Banner (10 coins)</option><option value="Survey">Survey (10 coins)</option><option value="Review">Review (10 coins)</option><option value="Download">Download (Admin set)</option><option value="Offers">Offers (10 coins)</option><option value="Refer & earn">Refer &amp; earn (10 coins)</option></select></div>
           <div class="field"><label>Title</label><input id="campTitleInput" class="input" type="text" placeholder="Campaign title" /></div>
           <div class="field"><label>Question / Description</label><input id="campDescInput" class="input" type="text" placeholder="Instructions or question" /></div>
           <div class="field"><label>Poll Options (comma separated)</label><input id="campOptionsInput" class="input" type="text" placeholder="Option A, Option B" /></div>
-          <div class="field"><label>Reward Coins</label><input id="campRewardInput" class="input" type="number" value="10" min="1" /></div>
+          <div class="field"><label id="campRewardLabel">Reward Coins (Fixed 10 except Download)</label><input id="campRewardInput" class="input" type="number" value="10" min="1" readonly /></div>
           <button class="btn-primary" onclick="adminPublishCampaign()">Publish Live Campaign</button>
           <div id="adminCampaignsList" style="margin-top:12px;font-size:12px;"></div>
         </div>
         <div class="card" style="margin-bottom:14px;">
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-            <span style="font-size:14px;font-weight:700;">Backend Bridge Config</span>
-            <span id="bridgeSyncStatus" class="badge badge-pend">LOCAL + READY</span>
-          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;"><span style="font-size:14px;font-weight:700;">Backend Bridge Config</span><span id="bridgeSyncStatus" class="badge badge-pend">LOCAL + READY</span></div>
           <div class="field"><label>Bridge URL</label><input id="bridgeUrlInput" class="input" type="text" /></div>
           <div class="field"><label>Bridge Public Key</label><input id="bridgeKeyInput" class="input" type="password" /></div>
           <button class="btn-primary" onclick="saveBridgeConfig()">Save Bridge Config</button>
-          <div class="mini-row">
-            <button class="btn-secondary" onclick="syncNowToSupabase()">Sync to Supabase Now</button>
-            <button class="btn-secondary" onclick="pullFromSupabase()">Pull from Supabase</button>
-          </div>
+          <div class="mini-row"><button class="btn-secondary" onclick="syncNowToSupabase()">Sync to Supabase Now</button><button class="btn-secondary" onclick="pullFromSupabase()">Pull from Supabase</button></div>
         </div>
         <div class="card" style="margin-bottom:14px;">
           <div style="font-size:14px;font-weight:700;margin-bottom:10px;">Adjust User Coins &amp; Device Lock</div>
@@ -325,610 +235,245 @@
           <div class="field"><label>Coins Delta</label><input id="adminCoinDelta" class="input" type="number" value="100" /></div>
           <div class="field"><label>Reason</label><input id="adminCoinReason" class="input" type="text" value="Admin reward adjustment" /></div>
           <button class="btn-primary" onclick="adminAdjustCoins()">Apply Coins</button>
-          <div class="mini-row">
-            <button class="btn-secondary" onclick="adminResetUserDeviceLock()">Reset Selected User Device Lock</button>
-          </div>
+          <div class="mini-row"><button class="btn-secondary" onclick="adminResetUserDeviceLock()">Reset Selected User Device Lock</button></div>
         </div>
-        <div class="card" style="margin-bottom:14px;">
-          <div style="font-size:14px;font-weight:700;margin-bottom:10px;">Payout Requests</div>
-          <div id="adminPayoutsList" style="font-size:13px;color:var(--text-secondary);">No payout requests yet.</div>
-        </div>
-        <div class="card">
-          <div style="font-size:14px;font-weight:700;margin-bottom:10px;">Registered Users</div>
-          <div id="adminUsersList" style="font-size:12px;"></div>
-        </div>
+        <div class="card" style="margin-bottom:14px;"><div style="font-size:14px;font-weight:700;margin-bottom:10px;">Payout Requests</div><div id="adminPayoutsList" style="font-size:13px;color:var(--text-secondary);">No payout requests yet.</div></div>
+        <div class="card"><div style="font-size:14px;font-weight:700;margin-bottom:10px;">Registered Users</div><div id="adminUsersList" style="font-size:12px;"></div></div>
       </section>
 
       <nav class="bottom-nav">
-        <button id="nav-home" class="nav-btn active" onclick="navigateTab('home')">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
-          <span>Home</span>
-        </button>
-        <button id="nav-earn" class="nav-btn" onclick="navigateTab('earn')">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg>
-          <span>Earn</span>
-        </button>
-        <button id="nav-wallet" class="nav-btn" onclick="navigateTab('wallet')">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
-          <span>Wallet</span>
-        </button>
-        <button id="nav-profile" class="nav-btn" onclick="navigateTab('profile')">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="9" cy="10" r="1"/><circle cx="15" cy="10" r="1"/><path d="M8 15s1.5 2 4 2 4-2 4-2"/></svg>
-          <span>Profile</span>
-        </button>
-        <button id="nav-admin" class="nav-btn hidden" onclick="navigateTab('admin')">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-          <span>Admin</span>
-        </button>
+        <button id="nav-home" class="nav-btn active" onclick="navigateTab('home')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span>Home</span></button>
+        <button id="nav-earn" class="nav-btn" onclick="navigateTab('earn')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg><span>Earn</span></button>
+        <button id="nav-wallet" class="nav-btn" onclick="navigateTab('wallet')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg><span>Wallet</span></button>
+        <button id="nav-profile" class="nav-btn" onclick="navigateTab('profile')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="9" cy="10" r="1"/><circle cx="15" cy="10" r="1"/><path d="M8 15s1.5 2 4 2 4-2 4-2"/></svg><span>Profile</span></button>
+        <button id="nav-admin" class="nav-btn hidden" onclick="navigateTab('admin')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><span>Admin</span></button>
       </nav>
     </div>
   </div>
 
-  <div id="modalBackdrop" class="modal-backdrop" onclick="if(event.target===this)closeModal()">
-    <div id="modalBox" class="modal-box"></div>
-  </div>
+  <div id="modalBackdrop" class="modal-backdrop" onclick="if(event.target===this)closeModal()"><div id="modalBox" class="modal-box"></div></div>
 
   <script>
     const VeloceBackendBridge = (() => {
-      const ADMIN_EMAIL = "adheeb064@gmail.com";
-      const DEFAULT_BRIDGE_URL = "https://cjhpveyectfenlmutooy.supabase.co";
-      const COINS_PER_INR = 10, MIN_WITHDRAW_INR = 100, MAX_FAILED_ATTEMPTS = 5, LOCKOUT_MS = 5 * 60 * 1000, SESSION_TTL_MS = 24 * 60 * 60 * 1000;
-      const REFERRAL_REWARD_COINS = 50;
-      const KEYS = { users: "veloce_bridge_users_v1", session: "veloce_bridge_session_v1", lockouts: "veloce_bridge_lockouts_v1", bridgeCfg: "veloce_bridge_config_v1", deviceId: "veloce_device_id_v1" };
-
-      function readJson(k, f) { try { const r = localStorage.getItem(k); return r ? JSON.parse(r) : f; } catch { return f; } }
-      function writeJson(k, v) { localStorage.setItem(k, JSON.stringify(v)); }
-      function sanitizeText(s, m = 120) { return String(s ?? "").replace(/[\u0000-\u001F\u007F]/g, "").trim().slice(0, m); }
-      function normalizeEmail(e) { return sanitizeText(e, 100).toLowerCase(); }
-      function isValidEmail(e) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e); }
-      function isStrongPassword(p) { return typeof p === "string" && p.length >= 8 && /[A-Za-z]/.test(p) && /\d/.test(p); }
-      function randomHex(b = 16) { const a = new Uint8Array(b); crypto.getRandomValues(a); return Array.from(a, x => x.toString(16).padStart(2, "0")).join(""); }
-
-      function getOrCreateDeviceId() {
-        let id = localStorage.getItem(KEYS.deviceId);
-        if (!id) {
-          id = "dev_" + randomHex(8);
-          localStorage.setItem(KEYS.deviceId, id);
-        }
-        return id;
-      }
-
-      function generateUniqueReferralCode(users) {
-        const used = new Set((users || []).map(u => u.referralCode).filter(Boolean));
-        for (let i = 0; i < 300; i++) {
-          const num = String(Math.floor(Math.random() * 10000)).padStart(4, "0");
-          const code = `VL_${num}`;
-          if (!used.has(code)) return code;
-        }
-        return `VL_${Date.now().toString().slice(-4)}`;
-      }
-
-      function ensureUserIntegrity(user, users) {
-        let changed = false;
-        if (!user.referralCode) {
-          user.referralCode = generateUniqueReferralCode(users);
-          changed = true;
-        }
-        return changed;
-      }
-
-      async function hashPassword(password, saltHex) {
-        const enc = new TextEncoder();
-        const km = await crypto.subtle.importKey("raw", enc.encode(password), { name: "PBKDF2" }, false, ["deriveBits"]);
-        const bits = await crypto.subtle.deriveBits({ name: "PBKDF2", salt: enc.encode(saltHex), iterations: 120000, hash: "SHA-256" }, km, 256);
-        return Array.from(new Uint8Array(bits), x => x.toString(16).padStart(2, "0")).join("");
-      }
-
-      function getBridgeConfig() { const s = readJson(KEYS.bridgeCfg, null); return { url: (s?.url || DEFAULT_BRIDGE_URL).replace(/\/+$/, ""), apiKey: s?.apiKey || "" }; }
-      function hasSupabaseReady() { const c = getBridgeConfig(); return Boolean(c.url && c.url.startsWith("https://") && c.apiKey && c.apiKey.length > 10); }
-      async function sbRequest(path, method = "GET", body = null) {
-        const c = getBridgeConfig(); if (!c.url || !c.apiKey) return { ok: false, skipped: true };
-        const res = await fetch(`${c.url}/rest/v1/${path}`, { method, headers: { "apikey": c.apiKey, "Authorization": `Bearer ${c.apiKey}`, "Content-Type": "application/json", "Prefer": "resolution=merge-duplicates,return=representation" }, body: body ? JSON.stringify(body) : undefined });
-        const text = await res.text(); let data = null; try { data = text ? JSON.parse(text) : null; } catch { data = text; } return { ok: res.ok, status: res.status, data };
-      }
-      async function pushUserToSupabase(user, latestTx = null, latestPayout = null) {
-        if (!hasSupabaseReady() || !user) return { ok: false, skipped: true };
-        try {
-          await sbRequest("wallets?on_conflict=user_id", "POST", [{ user_id: user.id, email: user.email, name: user.name, phone: user.phone, location: user.location, public_id: user.publicId, referral_code: user.referralCode, bound_device_id: user.boundDeviceId, coins: user.coins, claimed_ref: Boolean(user.claimedRef), bank_account: user.bankAccount, updated_at: new Date().toISOString() }]);
-          if (latestTx) await sbRequest("coin_ledger?on_conflict=id", "POST", [{ id: latestTx.id, user_id: user.id, title: latestTx.title, delta_coins: latestTx.deltaCoins, date_label: latestTx.dateLabel }]);
-          if (latestPayout) await sbRequest("payout_requests?on_conflict=id", "POST", [{ id: latestPayout.id, user_id: user.id, user_email: user.email, amount_inr: latestPayout.amountInr, coins_used: latestPayout.coinsUsed, bank_holder: latestPayout.bankHolder, bank_account: latestPayout.bankAccount, ifsc: latestPayout.ifsc, status: latestPayout.status }]);
-          return { ok: true };
-        } catch (err) { return { ok: false, error: err.message }; }
-      }
-      async function syncAllLocalUsersToSupabase() { if (!hasSupabaseReady()) throw new Error("Enter Bridge Public Key first."); const users = readJson(KEYS.users, []); for (const u of users) { const r = await pushUserToSupabase(u, (u.activity || [])[0] || null, (u.payouts || [])[0] || null); if (!r.ok && !r.skipped) throw new Error(r.error || `HTTP ${r.status}`); } return users.length; }
-      async function pullWalletsFromSupabase() { if (!hasSupabaseReady()) throw new Error("Enter Bridge Public Key first."); const res = await sbRequest("wallets?select=*"); if (!res.ok) throw new Error(`HTTP ${res.status}`); const remote = Array.isArray(res.data) ? res.data : []; const local = readJson(KEYS.users, []); const map = new Map(local.map(u => [u.id, u])); for (const r of remote) { const ex = map.get(r.user_id); if (ex) map.set(r.user_id, { ...ex, name: r.name || ex.name, phone: r.phone || ex.phone, location: r.location || ex.location, referralCode: r.referral_code || ex.referralCode, boundDeviceId: r.bound_device_id || ex.boundDeviceId, coins: typeof r.coins === "number" ? r.coins : ex.coins, bankAccount: r.bank_account || ex.bankAccount }); } writeJson(KEYS.users, Array.from(map.values())); return remote.length; }
-
-      function checkLockout(email) { const l = readJson(KEYS.lockouts, {}); const e = l[email]; if (!e) return { locked: false }; if (e.lockedUntil && Date.now() < e.lockedUntil) return { locked: true, remainingSec: Math.ceil((e.lockedUntil - Date.now()) / 1000) }; return { locked: false }; }
-      function recordFailedLogin(email) { const l = readJson(KEYS.lockouts, {}); const c = l[email] || { count: 0, lockedUntil: 0 }; c.count += 1; if (c.count >= MAX_FAILED_ATTEMPTS) { c.lockedUntil = Date.now() + LOCKOUT_MS; c.count = 0; } l[email] = c; writeJson(KEYS.lockouts, l); }
-      function clearFailedLogin(email) { const l = readJson(KEYS.lockouts, {}); delete l[email]; writeJson(KEYS.lockouts, l); }
-      function createSessionToken(userId, email) { const payload = { userId, email, role: email === ADMIN_EMAIL ? "admin" : "member", issuedAt: Date.now(), expiresAt: Date.now() + SESSION_TTL_MS, nonce: randomHex(12) }; writeJson(KEYS.session, { token: btoa(unescape(encodeURIComponent(JSON.stringify(payload)))), payload }); }
-
-      function getVerifiedSession() {
-        const s = readJson(KEYS.session, null);
-        if (!s || !s.payload || Date.now() > s.payload.expiresAt) return null;
-        const users = readJson(KEYS.users, []);
-        const idx = users.findIndex(u => u.id === s.payload.userId && u.email === s.payload.email);
-        if (idx === -1) return null;
-        if (ensureUserIntegrity(users[idx], users)) writeJson(KEYS.users, users);
-        return users[idx];
-      }
-
-      function assertAdmin(actor) { if (!actor || normalizeEmail(actor.email) !== ADMIN_EMAIL) throw new Error("Unauthorized: Admin only."); }
-
-      async function signUp({ name, phone, email, password, referralCode }) {
-        const cleanEmail = normalizeEmail(email), cleanName = sanitizeText(name || cleanEmail.split("@")[0], 60), cleanPhone = sanitizeText(phone, 20);
-        if (!isValidEmail(cleanEmail)) throw new Error("Invalid email.");
-        if (!isStrongPassword(password)) throw new Error("Password must be 8+ chars with letter & number.");
-        const users = readJson(KEYS.users, []);
-        if (users.some(u => u.email === cleanEmail)) throw new Error("Email already exists.");
-
-        const devId = getOrCreateDeviceId();
-        if (cleanEmail !== ADMIN_EMAIL && users.some(u => u.boundDeviceId === devId)) {
-          throw new Error("Multiple accounts on the same device are not allowed.");
-        }
-
-        const salt = randomHex(16), passwordHash = await hashPassword(password, salt);
-        const refCode = generateUniqueReferralCode(users);
-        const initTx = { id: "tx_" + randomHex(6), title: "Account created", deltaCoins: 0, dateLabel: new Date().toLocaleDateString("en-GB", { day: "numeric", month: "short" }) };
-        const newUser = {
-          id: "usr_" + randomHex(8), name: cleanName, email: cleanEmail, phone: cleanPhone || "Not provided",
-          location: "Not set", publicId: `${(cleanPhone.replace(/[^\d]/g, "") || cleanEmail.split("@")[0]).slice(0, 18)}@veloce`,
-          referralCode: refCode, boundDeviceId: devId, role: cleanEmail === ADMIN_EMAIL ? "admin" : "member",
-          salt, passwordHash, coins: 0, bankAccount: null, activity: [initTx], payouts: [],
-          claimedRef: false, referredBy: null, createdAt: new Date().toISOString()
-        };
-        users.push(newUser);
-        writeJson(KEYS.users, users);
-        createSessionToken(newUser.id, newUser.email);
-
-        if (referralCode) {
-          try { claimReferral(newUser.id, referralCode); } catch {}
-        }
-
-        const latest = readJson(KEYS.users, []).find(u => u.id === newUser.id) || newUser;
-        pushUserToSupabase(latest, initTx, null).catch(() => {});
-        return latest;
-      }
-
-      async function login({ email, password }) {
-        const cleanEmail = normalizeEmail(email);
-        const lock = checkLockout(cleanEmail); if (lock.locked) throw new Error(`Locked for ${lock.remainingSec}s.`);
-        const users = readJson(KEYS.users, []);
-        const idx = users.findIndex(u => u.email === cleanEmail);
-        const user = idx !== -1 ? users[idx] : null;
-        if (!user || (await hashPassword(password, user.salt)) !== user.passwordHash) { recordFailedLogin(cleanEmail); throw new Error("Invalid email or password."); }
-
-        const devId = getOrCreateDeviceId();
-        if (cleanEmail !== ADMIN_EMAIL) {
-          if (user.boundDeviceId && user.boundDeviceId !== devId) {
-            throw new Error("Account is locked to its registered device. Contact admin to reset.");
-          }
-          if (!user.boundDeviceId) user.boundDeviceId = devId;
-        }
-
-        clearFailedLogin(cleanEmail);
-        user.role = user.email === ADMIN_EMAIL ? "admin" : "member";
-        ensureUserIntegrity(user, users);
-        users[idx] = user;
-        writeJson(KEYS.users, users);
-        createSessionToken(user.id, user.email);
-        return user;
-      }
-
-      function claimReferral(userId, rawCode) {
-        const code = sanitizeText(rawCode, 16).toUpperCase();
-        if (!/^VL_\d{4}$/.test(code)) throw new Error("Use a valid VL_XXXX referral code.");
-        const users = readJson(KEYS.users, []);
-        const meIdx = users.findIndex(u => u.id === userId);
-        if (meIdx === -1) throw new Error("User not found.");
-        const me = users[meIdx];
-        if (me.claimedRef) throw new Error("Referral already claimed.");
-        if (me.referralCode === code) throw new Error("Self-referral is not allowed.");
-
-        const inviterIdx = users.findIndex(u => u.referralCode === code);
-        if (inviterIdx === -1) throw new Error("Referral code not found.");
-        const inviter = users[inviterIdx];
-
-        if (me.boundDeviceId && inviter.boundDeviceId && me.boundDeviceId === inviter.boundDeviceId) {
-          throw new Error("Same-device referral is not allowed.");
-        }
-
-        const dateLabel = new Date().toLocaleDateString("en-GB", { day: "numeric", month: "short" });
-        me.claimedRef = true;
-        me.referredBy = code;
-        me.coins += REFERRAL_REWARD_COINS;
-        me.activity = [{ id: "tx_" + randomHex(6), title: `Referral bonus (${code})`, deltaCoins: REFERRAL_REWARD_COINS, dateLabel }, ...(me.activity || [])].slice(0, 50);
-
-        inviter.coins += REFERRAL_REWARD_COINS;
-        inviter.activity = [{ id: "tx_" + randomHex(6), title: `Invite reward (${me.referralCode})`, deltaCoins: REFERRAL_REWARD_COINS, dateLabel }, ...(inviter.activity || [])].slice(0, 50);
-
-        users[meIdx] = me;
-        users[inviterIdx] = inviter;
-        writeJson(KEYS.users, users);
-        pushUserToSupabase(me, me.activity[0], null).catch(() => {});
-        pushUserToSupabase(inviter, inviter.activity[0], null).catch(() => {});
-        return me;
-      }
-
-      function logout() { localStorage.removeItem(KEYS.session); }
-      function updateUserRecord(userId, mutator) { const users = readJson(KEYS.users, []); const i = users.findIndex(u => u.id === userId); if (i === -1) throw new Error("User not found."); users[i] = mutator(users[i]); writeJson(KEYS.users, users); return users[i]; }
-      function mutateCoins(userId, deltaCoins, title) {
-        const delta = Number(deltaCoins); if (!Number.isInteger(delta) || delta === 0) throw new Error("Invalid coins."); let tx = null;
-        const u = updateUserRecord(userId, usr => { if (usr.coins + delta < 0) throw new Error("Insufficient coins."); tx = { id: "tx_" + randomHex(6), title: sanitizeText(title, 80), deltaCoins: delta, dateLabel: new Date().toLocaleDateString("en-GB", { day: "numeric", month: "short" }) }; return { ...usr, coins: usr.coins + delta, activity: [tx, ...(usr.activity || [])].slice(0, 50) }; });
-        pushUserToSupabase(u, tx, null).catch(() => {}); return u;
-      }
-      function requestWithdraw(userId, amountInr) {
-        const amt = Number(amountInr); if (!Number.isFinite(amt) || amt < MIN_WITHDRAW_INR) throw new Error(`Minimum ₹${MIN_WITHDRAW_INR}.`); const coinsNeeded = Math.round(amt * COINS_PER_INR); let po = null, tx = null;
-        const u = updateUserRecord(userId, usr => { const pm = usr.bankAccount; if (!pm || !pm.accountNo) throw new Error("Add payout method first."); if (usr.coins < coinsNeeded) throw new Error("Insufficient coins."); po = { id: "po_" + randomHex(6), userId: usr.id, userEmail: usr.email, amountInr: amt, coinsUsed: coinsNeeded, method: pm.method, methodLabel: pm.methodLabel, bankHolder: pm.holder, bankAccount: pm.accountNo, ifsc: pm.ifsc, status: "pending", createdAt: new Date().toISOString() }; tx = { id: "tx_" + randomHex(6), title: `Withdraw via ${pm.methodLabel} (₹${amt.toFixed(2)})`, deltaCoins: -coinsNeeded, dateLabel: new Date().toLocaleDateString("en-GB", { day: "numeric", month: "short" }) }; return { ...usr, coins: usr.coins - coinsNeeded, payouts: [po, ...(usr.payouts || [])], activity: [tx, ...(usr.activity || [])].slice(0, 50) }; });
-        pushUserToSupabase(u, tx, po).catch(() => {}); return u;
-      }
-      function setBankAccount(userId, { method, holder, accountNo, ifsc }) {
-        const map = { bank: "Bank Account", upi: "UPI", phonepe: "PhonePe", paytm: "Paytm", gpay: "Google Pay", amazon_gift: "Amazon Gift Card", flipkart_gift: "Flipkart Gift Card" };
-        const mKey = map[method] ? method : "bank", h = sanitizeText(holder, 80), acc = sanitizeText(accountNo, 60), code = sanitizeText(ifsc || map[mKey], 24).toUpperCase();
-        if (!h || acc.length < 4) throw new Error("Invalid payout details.");
-        const u = updateUserRecord(userId, usr => ({ ...usr, bankAccount: { method: mKey, methodLabel: map[mKey], holder: h, accountNo: acc, ifsc: code } }));
-        pushUserToSupabase(u).catch(() => {}); return u;
-      }
-      function setLocation(userId, loc) { const l = sanitizeText(loc, 60); if (!l) throw new Error("Empty location."); return updateUserRecord(userId, usr => ({ ...usr, location: l })); }
-      function deleteUserAccount(userId) { writeJson(KEYS.users, readJson(KEYS.users, []).filter(u => u.id !== userId)); localStorage.removeItem(KEYS.session); }
-      function adminGetAllUsers(actor) { assertAdmin(actor); return readJson(KEYS.users, []); }
-      function adminAdjustUserCoins(actor, id, delta, reason) { assertAdmin(actor); return mutateCoins(id, delta, reason); }
-      function adminResetDeviceLock(actor, id) { assertAdmin(actor); return updateUserRecord(id, usr => ({ ...usr, boundDeviceId: null })); }
-      function adminDecidePayout(actor, uid, pid, decision) {
-        assertAdmin(actor);
-        return updateUserRecord(uid, usr => { let refund = 0; const payouts = (usr.payouts || []).map(p => p.id === pid && p.status === "pending" ? (refund = decision === "rejected" ? p.coinsUsed : 0, { ...p, status: decision }) : p); return { ...usr, coins: usr.coins + refund, payouts }; });
-      }
-      function saveBridgeConfig(actor, url, apiKey) { assertAdmin(actor); const cfg = { url: sanitizeText(url, 200).replace(/\/+$/, "") || DEFAULT_BRIDGE_URL, apiKey: sanitizeText(apiKey, 250) }; writeJson(KEYS.bridgeCfg, cfg); return cfg; }
-      return { ADMIN_EMAIL, COINS_PER_INR, MIN_WITHDRAW_INR, REFERRAL_REWARD_COINS, signUp, login, claimReferral, logout, getVerifiedSession, mutateCoins, requestWithdraw, setBankAccount, setLocation, deleteUserAccount, adminGetAllUsers, adminAdjustUserCoins, adminResetDeviceLock, adminDecidePayout, saveBridgeConfig, getBridgeConfig, hasSupabaseReady, syncAllLocalUsersToSupabase, pullWalletsFromSupabase, sbRequest };
+      const ADMIN_EMAIL = "adheeb064@gmail.com", DEFAULT_BRIDGE_URL = "https://cjhpveyectfenlmutooy.supabase.co", COINS_PER_INR = 10, MIN_WITHDRAW_INR = 100, MAX_FAILED_ATTEMPTS = 5, LOCKOUT_MS = 300000, SESSION_TTL_MS = 86400000, REFERRAL_REWARD_COINS = 10;
+      const KEYS = { users:"veloce_bridge_users_v1", session:"veloce_bridge_session_v1", lockouts:"veloce_bridge_lockouts_v1", bridgeCfg:"veloce_bridge_config_v1", deviceId:"veloce_device_id_v1" };
+      const readJson=(k,f)=>{try{const r=localStorage.getItem(k);return r?JSON.parse(r):f;}catch{return f;}};
+      const writeJson=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
+      const sanitizeText=(s,m=120)=>String(s??"").replace(/[\u0000-\u001F\u007F]/g,"").trim().slice(0,m);
+      const normalizeEmail=e=>sanitizeText(e,100).toLowerCase();
+      const isValidEmail=e=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e);
+      const isStrongPassword=p=>typeof p==="string"&&p.length>=8&&/[A-Za-z]/.test(p)&&/\d/.test(p);
+      const randomHex=(b=16)=>{const a=new Uint8Array(b);crypto.getRandomValues(a);return Array.from(a,x=>x.toString(16).padStart(2,"0")).join("");};
+      const getOrCreateDeviceId=()=>{let id=localStorage.getItem(KEYS.deviceId);if(!id){id="dev_"+randomHex(8);localStorage.setItem(KEYS.deviceId,id);}return id;};
+      const generateUniqueReferralCode=users=>{const used=new Set((users||[]).map(u=>u.referralCode).filter(Boolean));for(let i=0;i<300;i++){const c=`VL_${String(Math.floor(Math.random()*10000)).padStart(4,"0")}`;if(!used.has(c))return c;}return `VL_${Date.now().toString().slice(-4)}`;};
+      const ensureUserIntegrity=(u,users)=>{if(!u.referralCode){u.referralCode=generateUniqueReferralCode(users);return true;}return false;};
+      async function hashPassword(pw,salt){const enc=new TextEncoder(),km=await crypto.subtle.importKey("raw",enc.encode(pw),{name:"PBKDF2"},false,["deriveBits"]),bits=await crypto.subtle.deriveBits({name:"PBKDF2",salt:enc.encode(salt),iterations:120000,hash:"SHA-256"},km,256);return Array.from(new Uint8Array(bits),x=>x.toString(16).padStart(2,"0")).join("");}
+      const getBridgeConfig=()=>{const s=readJson(KEYS.bridgeCfg,null);return{url:(s?.url||DEFAULT_BRIDGE_URL).replace(/\/+$/,""),apiKey:s?.apiKey||""};};
+      const hasSupabaseReady=()=>{const c=getBridgeConfig();return Boolean(c.url&&c.url.startsWith("https://")&&c.apiKey&&c.apiKey.length>10);};
+      async function sbRequest(path,method="GET",body=null){const c=getBridgeConfig();if(!c.url||!c.apiKey)return{ok:false,skipped:true};const res=await fetch(`${c.url}/rest/v1/${path}`,{method,headers:{"apikey":c.apiKey,"Authorization":`Bearer ${c.apiKey}`,"Content-Type":"application/json","Prefer":"resolution=merge-duplicates,return=representation"},body:body?JSON.stringify(body):undefined});const text=await res.text();let data=null;try{data=text?JSON.parse(text):null;}catch{data=text;}return{ok:res.ok,status:res.status,data};}
+      async function pushUserToSupabase(u,tx=null,po=null){if(!hasSupabaseReady()||!u)return{ok:false,skipped:true};try{await sbRequest("wallets?on_conflict=user_id","POST",[{user_id:u.id,email:u.email,name:u.name,phone:u.phone,location:u.location,public_id:u.publicId,referral_code:u.referralCode,bound_device_id:u.boundDeviceId,coins:u.coins,claimed_ref:Boolean(u.claimedRef),bank_account:u.bankAccount,updated_at:new Date().toISOString()}]);if(tx)await sbRequest("coin_ledger?on_conflict=id","POST",[{id:tx.id,user_id:u.id,title:tx.title,delta_coins:tx.deltaCoins,date_label:tx.dateLabel}]);if(po)await sbRequest("payout_requests?on_conflict=id","POST",[{id:po.id,user_id:u.id,user_email:u.email,amount_inr:po.amountInr,coins_used:po.coinsUsed,bank_holder:po.bankHolder,bank_account:po.bankAccount,ifsc:po.ifsc,status:po.status}]);return{ok:true};}catch(e){return{ok:false,error:e.message};}}
+      async function syncAllLocalUsersToSupabase(){if(!hasSupabaseReady())throw new Error("Enter Bridge Public Key first.");const users=readJson(KEYS.users,[]);for(const u of users){const r=await pushUserToSupabase(u,(u.activity||[])[0]||null,(u.payouts||[])[0]||null);if(!r.ok&&!r.skipped)throw new Error(r.error||`HTTP ${r.status}`);}return users.length;}
+      async function pullWalletsFromSupabase(){if(!hasSupabaseReady())throw new Error("Enter Bridge Public Key first.");const res=await sbRequest("wallets?select=*");if(!res.ok)throw new Error(`HTTP ${res.status}`);const remote=Array.isArray(res.data)?res.data:[],local=readJson(KEYS.users,[]),map=new Map(local.map(u=>[u.id,u]));for(const r of remote){const ex=map.get(r.user_id);if(ex)map.set(r.user_id,{...ex,name:r.name||ex.name,phone:r.phone||ex.phone,location:r.location||ex.location,referralCode:r.referral_code||ex.referralCode,boundDeviceId:r.bound_device_id||ex.boundDeviceId,coins:typeof r.coins==="number"?r.coins:ex.coins,bankAccount:r.bank_account||ex.bankAccount});}writeJson(KEYS.users,Array.from(map.values()));return remote.length;}
+      const checkLockout=e=>{const l=readJson(KEYS.lockouts,{})[e];return l&&l.lockedUntil&&Date.now()<l.lockedUntil?{locked:true,remainingSec:Math.ceil((l.lockedUntil-Date.now())/1000)}:{locked:false};};
+      const recordFailedLogin=e=>{const l=readJson(KEYS.lockouts,{});const c=l[e]||{count:0,lockedUntil:0};c.count++;if(c.count>=MAX_FAILED_ATTEMPTS){c.lockedUntil=Date.now()+LOCKOUT_MS;c.count=0;}l[e]=c;writeJson(KEYS.lockouts,l);};
+      const clearFailedLogin=e=>{const l=readJson(KEYS.lockouts,{});delete l[e];writeJson(KEYS.lockouts,l);};
+      const createSessionToken=(userId,email)=>writeJson(KEYS.session,{token:btoa(unescape(encodeURIComponent(JSON.stringify({userId,email,role:email===ADMIN_EMAIL?"admin":"member",issuedAt:Date.now(),expiresAt:Date.now()+SESSION_TTL_MS,nonce:randomHex(12)})))),payload:{userId,email,role:email===ADMIN_EMAIL?"admin":"member",expiresAt:Date.now()+SESSION_TTL_MS}});
+      function getVerifiedSession(){const s=readJson(KEYS.session,null);if(!s||!s.payload||Date.now()>s.payload.expiresAt)return null;const users=readJson(KEYS.users,[]);const i=users.findIndex(u=>u.id===s.payload.userId&&u.email===s.payload.email);if(i===-1)return null;if(ensureUserIntegrity(users[i],users))writeJson(KEYS.users,users);return users[i];}
+      const assertAdmin=a=>{if(!a||normalizeEmail(a.email)!==ADMIN_EMAIL)throw new Error("Unauthorized: Admin only.");};
+      async function signUp({name,phone,email,password,referralCode}){const cleanEmail=normalizeEmail(email),cleanName=sanitizeText(name||cleanEmail.split("@")[0],60),cleanPhone=sanitizeText(phone,20);if(!isValidEmail(cleanEmail))throw new Error("Invalid email.");if(!isStrongPassword(password))throw new Error("Password must be 8+ chars with letter & number.");const users=readJson(KEYS.users,[]);if(users.some(u=>u.email===cleanEmail))throw new Error("Email already exists.");const devId=getOrCreateDeviceId();if(cleanEmail!==ADMIN_EMAIL&&users.some(u=>u.boundDeviceId===devId))throw new Error("Multiple accounts on the same device are not allowed.");const salt=randomHex(16),passwordHash=await hashPassword(password,salt),refCode=generateUniqueReferralCode(users),initTx={id:"tx_"+randomHex(6),title:"Account created",deltaCoins:0,dateLabel:new Date().toLocaleDateString("en-GB",{day:"numeric",month:"short"})};const newUser={id:"usr_"+randomHex(8),name:cleanName,email:cleanEmail,phone:cleanPhone||"Not provided",location:"Not set",publicId:`${(cleanPhone.replace(/[^\d]/g,"")||cleanEmail.split("@")[0]).slice(0,18)}@veloce`,referralCode:refCode,boundDeviceId:devId,role:cleanEmail===ADMIN_EMAIL?"admin":"member",salt,passwordHash,coins:0,bankAccount:null,activity:[initTx],payouts:[],claimedRef:false,referredBy:null,createdAt:new Date().toISOString()};users.push(newUser);writeJson(KEYS.users,users);createSessionToken(newUser.id,newUser.email);if(referralCode){try{claimReferral(newUser.id,referralCode);}catch{}}const latest=readJson(KEYS.users,[]).find(u=>u.id===newUser.id)||newUser;pushUserToSupabase(latest,initTx,null).catch(()=>{});return latest;}
+      async function login({email,password}){const cleanEmail=normalizeEmail(email),lock=checkLockout(cleanEmail);if(lock.locked)throw new Error(`Locked for ${lock.remainingSec}s.`);const users=readJson(KEYS.users,[]),i=users.findIndex(u=>u.email===cleanEmail),user=i!==-1?users[i]:null;if(!user||(await hashPassword(password,user.salt))!==user.passwordHash){recordFailedLogin(cleanEmail);throw new Error("Invalid email or password.");}const devId=getOrCreateDeviceId();if(cleanEmail!==ADMIN_EMAIL){if(user.boundDeviceId&&user.boundDeviceId!==devId)throw new Error("Account is locked to its registered device. Contact admin to reset.");if(!user.boundDeviceId)user.boundDeviceId=devId;}clearFailedLogin(cleanEmail);user.role=user.email===ADMIN_EMAIL?"admin":"member";ensureUserIntegrity(user,users);users[i]=user;writeJson(KEYS.users,users);createSessionToken(user.id,user.email);return user;}
+      function claimReferral(userId,rawCode){const code=sanitizeText(rawCode,16).toUpperCase();if(!/^VL_\d{4}$/.test(code))throw new Error("Use a valid VL_XXXX referral code.");const users=readJson(KEYS.users,[]),meIdx=users.findIndex(u=>u.id===userId);if(meIdx===-1)throw new Error("User not found.");const me=users[meIdx];if(me.claimedRef)throw new Error("Referral already claimed.");if(me.referralCode===code)throw new Error("Self-referral is not allowed.");const invIdx=users.findIndex(u=>u.referralCode===code);if(invIdx===-1)throw new Error("Referral code not found.");const inv=users[invIdx];if(me.boundDeviceId&&inv.boundDeviceId&&me.boundDeviceId===inv.boundDeviceId)throw new Error("Same-device referral is not allowed.");const dateLabel=new Date().toLocaleDateString("en-GB",{day:"numeric",month:"short"});me.claimedRef=true;me.referredBy=code;me.coins+=REFERRAL_REWARD_COINS;me.activity=[{id:"tx_"+randomHex(6),title:`Referral bonus (${code})`,deltaCoins:REFERRAL_REWARD_COINS,dateLabel},...(me.activity||[])].slice(0,50);inv.coins+=REFERRAL_REWARD_COINS;inv.activity=[{id:"tx_"+randomHex(6),title:`Invite reward (${me.referralCode})`,deltaCoins:REFERRAL_REWARD_COINS,dateLabel},...(inv.activity||[])].slice(0,50);users[meIdx]=me;users[invIdx]=inv;writeJson(KEYS.users,users);pushUserToSupabase(me,me.activity[0],null).catch(()=>{});pushUserToSupabase(inv,inv.activity[0],null).catch(()=>{});return me;}
+      const logout=()=>localStorage.removeItem(KEYS.session);
+      const updateUserRecord=(userId,mut)=>{const users=readJson(KEYS.users,[]);const i=users.findIndex(u=>u.id===userId);if(i===-1)throw new Error("User not found.");users[i]=mut(users[i]);writeJson(KEYS.users,users);return users[i];};
+      function mutateCoins(userId,deltaCoins,title){const delta=Number(deltaCoins);if(!Number.isInteger(delta)||delta===0)throw new Error("Invalid coins.");let tx=null;const u=updateUserRecord(userId,usr=>{if(usr.coins+delta<0)throw new Error("Insufficient coins.");tx={id:"tx_"+randomHex(6),title:sanitizeText(title,80),deltaCoins:delta,dateLabel:new Date().toLocaleDateString("en-GB",{day:"numeric",month:"short"})};return{...usr,coins:usr.coins+delta,activity:[tx,...(usr.activity||[])].slice(0,50)};});pushUserToSupabase(u,tx,null).catch(()=>{});return u;}
+      function requestWithdraw(userId,amountInr){const amt=Number(amountInr);if(!Number.isFinite(amt)||amt<MIN_WITHDRAW_INR)throw new Error(`Minimum ₹${MIN_WITHDRAW_INR}.`);const coinsNeeded=Math.round(amt*COINS_PER_INR);let po=null,tx=null;const u=updateUserRecord(userId,usr=>{const pm=usr.bankAccount;if(!pm||!pm.accountNo)throw new Error("Add payout method first.");if(usr.coins<coinsNeeded)throw new Error("Insufficient coins.");po={id:"po_"+randomHex(6),userId:usr.id,userEmail:usr.email,amountInr:amt,coinsUsed:coinsNeeded,method:pm.method,methodLabel:pm.methodLabel,bankHolder:pm.holder,bankAccount:pm.accountNo,ifsc:pm.ifsc,status:"pending",createdAt:new Date().toISOString()};tx={id:"tx_"+randomHex(6),title:`Withdraw via ${pm.methodLabel} (₹${amt.toFixed(2)})`,deltaCoins:-coinsNeeded,dateLabel:new Date().toLocaleDateString("en-GB",{day:"numeric",month:"short"})};return{...usr,coins:usr.coins-coinsNeeded,payouts:[po,...(usr.payouts||[])],activity:[tx,...(usr.activity||[])].slice(0,50)};});pushUserToSupabase(u,tx,po).catch(()=>{});return u;}
+      function setBankAccount(userId,{method,holder,accountNo,ifsc}){const map={bank:"Bank Account",upi:"UPI",phonepe:"PhonePe",paytm:"Paytm",gpay:"Google Pay",amazon_gift:"Amazon Gift Card",flipkart_gift:"Flipkart Gift Card"},mKey=map[method]?method:"bank",h=sanitizeText(holder,80),acc=sanitizeText(accountNo,60),code=sanitizeText(ifsc||map[mKey],24).toUpperCase();if(!h||acc.length<4)throw new Error("Invalid payout details.");const u=updateUserRecord(userId,usr=>({...usr,bankAccount:{method:mKey,methodLabel:map[mKey],holder:h,accountNo:acc,ifsc:code}}));pushUserToSupabase(u).catch(()=>{});return u;}
+      const setLocation=(userId,loc)=>{const l=sanitizeText(loc,60);if(!l)throw new Error("Empty location.");return updateUserRecord(userId,usr=>({...usr,location:l}));};
+      const deleteUserAccount=userId=>{writeJson(KEYS.users,readJson(KEYS.users,[]).filter(u=>u.id!==userId));localStorage.removeItem(KEYS.session);};
+      const adminGetAllUsers=a=>{assertAdmin(a);return readJson(KEYS.users,[]);};
+      const adminAdjustUserCoins=(a,id,d,r)=>{assertAdmin(a);return mutateCoins(id,d,r);};
+      const adminResetDeviceLock=(a,id)=>{assertAdmin(a);return updateUserRecord(id,usr=>({...usr,boundDeviceId:null}));};
+      const adminDecidePayout=(a,uid,pid,dec)=>{assertAdmin(a);return updateUserRecord(uid,usr=>{let refund=0;const payouts=(usr.payouts||[]).map(p=>p.id===pid&&p.status==="pending"?(refund=dec==="rejected"?p.coinsUsed:0,{...p,status:dec}):p);return{...usr,coins:usr.coins+refund,payouts};});};
+      const saveBridgeConfig=(a,url,apiKey)=>{assertAdmin(a);const cfg={url:sanitizeText(url,200).replace(/\/+$/,"")||DEFAULT_BRIDGE_URL,apiKey:sanitizeText(apiKey,250)};writeJson(KEYS.bridgeCfg,cfg);return cfg;};
+      return {ADMIN_EMAIL,COINS_PER_INR,MIN_WITHDRAW_INR,REFERRAL_REWARD_COINS,signUp,login,claimReferral,logout,getVerifiedSession,mutateCoins,requestWithdraw,setBankAccount,setLocation,deleteUserAccount,adminGetAllUsers,adminAdjustUserCoins,adminResetDeviceLock,adminDecidePayout,saveBridgeConfig,getBridgeConfig,hasSupabaseReady,syncAllLocalUsersToSupabase,pullWalletsFromSupabase,sbRequest};
     })();
 
-    let currentUser = null, currentTab = "home", authMode = "login", currentAuthCaptcha = "", currentLogoutCaptcha = "", photoRotatorTimer = null, deferredInstallPrompt = null;
-    const VELOCE_CAMPAIGNS_KEY = "veloce_admin_campaigns_v1", VELOCE_CLAIMS_KEY = "veloce_campaign_claims_v1", PHOTO_USAGE_KEY = "veloce_hero_photo_usage_v1", PHOTO_ROTATE_INTERVAL_MS = 20 * 60 * 1000;
-    const HERO_PHOTOS = ["https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=900&q=80", "https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=900&q=80", "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=900&q=80"];
-    const EARN_CATEGORIES = [
-      { key: "Videos", svg: `<svg width="34" height="34" viewBox="0 0 36 36" fill="none"><rect x="4" y="8" width="28" height="20" rx="5" fill="#27272a" stroke="#a1a1aa" stroke-width="1.6"/><polygon points="15,13 23,18 15,23" fill="#facc15"/></svg>` },
-      { key: "Banner", svg: `<svg width="34" height="34" viewBox="0 0 36 36" fill="none"><rect x="5" y="9" width="26" height="18" rx="4" fill="#27272a" stroke="#a1a1aa" stroke-width="1.6"/><line x1="10" y1="15" x2="26" y2="15" stroke="#ffffff" stroke-width="2"/></svg>` },
-      { key: "Poll", svg: `<svg width="34" height="34" viewBox="0 0 36 36" fill="none"><rect x="6" y="6" width="24" height="24" rx="5" fill="#27272a" stroke="#a1a1aa" stroke-width="1.6"/><rect x="11" y="18" width="3" height="7" fill="#60a5fa"/><rect x="16.5" y="13" width="3" height="12" fill="#4ade80"/><rect x="22" y="16" width="3" height="9" fill="#facc15"/></svg>` },
-      { key: "Survey", svg: `<svg width="34" height="34" viewBox="0 0 36 36" fill="none"><rect x="8" y="5" width="20" height="26" rx="4" fill="#27272a" stroke="#a1a1aa" stroke-width="1.6"/><path d="M12 13h12M12 18h12" stroke="#ffffff" stroke-width="1.8"/></svg>` },
-      { key: "Review", svg: `<svg width="34" height="34" viewBox="0 0 36 36" fill="none"><polygon points="18,6 21.5,13.5 29.5,14.5 23.7,20 25.2,28 18,24 10.8,28 12.3,20 6.5,14.5 14.5,13.5" fill="#facc15" fill-opacity="0.22" stroke="#facc15" stroke-width="1.6"/></svg>` },
-      { key: "Download", svg: `<svg width="34" height="34" viewBox="0 0 36 36" fill="none"><circle cx="18" cy="18" r="12" fill="#14532d" fill-opacity="0.45" stroke="#4ade80" stroke-width="1.6"/><path d="M18 11v11m0 0l-4-4m4 4l4-4" stroke="#4ade80" stroke-width="2"/></svg>` },
-      { key: "Offers", svg: `<svg width="34" height="34" viewBox="0 0 36 36" fill="none"><rect x="7" y="8" width="22" height="20" rx="5" fill="#312e81" fill-opacity="0.55" stroke="#a5b4fc" stroke-width="1.6"/></svg>` },
-      { key: "Refer & earn", svg: `<svg width="34" height="34" viewBox="0 0 36 36" fill="none"><rect x="11" y="9" width="14" height="19" rx="5" fill="#422006" fill-opacity="0.65" stroke="#facc15" stroke-width="1.6"/></svg>` }
+    let currentUser=null,currentTab="home",authMode="login",currentAuthCaptcha="",currentLogoutCaptcha="",photoRotatorTimer=null,deferredInstallPrompt=null;
+    const VELOCE_CAMPAIGNS_KEY="veloce_admin_campaigns_v1",VELOCE_CLAIMS_KEY="veloce_campaign_claims_v1",VELOCE_TASK_PROGRESS_KEY="veloce_task_progress_v1",PHOTO_USAGE_KEY="veloce_hero_photo_usage_v1",PHOTO_ROTATE_INTERVAL_MS=1200000;
+    const HERO_PHOTOS=["https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=900&q=80","https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=900&q=80","https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=900&q=80"];
+    const EARN_CATEGORIES=[
+      {key:"Videos",svg:`<svg width="34" height="34" viewBox="0 0 36 36" fill="none"><rect x="4" y="8" width="28" height="20" rx="5" fill="#27272a" stroke="#a1a1aa" stroke-width="1.6"/><polygon points="15,13 23,18 15,23" fill="#facc15"/></svg>`},
+      {key:"Banner",svg:`<svg width="34" height="34" viewBox="0 0 36 36" fill="none"><rect x="5" y="9" width="26" height="18" rx="4" fill="#27272a" stroke="#a1a1aa" stroke-width="1.6"/><line x1="10" y1="15" x2="26" y2="15" stroke="#ffffff" stroke-width="2"/></svg>`},
+      {key:"Poll",svg:`<svg width="34" height="34" viewBox="0 0 36 36" fill="none"><rect x="6" y="6" width="24" height="24" rx="5" fill="#27272a" stroke="#a1a1aa" stroke-width="1.6"/><rect x="11" y="18" width="3" height="7" fill="#60a5fa"/><rect x="16.5" y="13" width="3" height="12" fill="#4ade80"/><rect x="22" y="16" width="3" height="9" fill="#facc15"/></svg>`},
+      {key:"Survey",svg:`<svg width="34" height="34" viewBox="0 0 36 36" fill="none"><rect x="8" y="5" width="20" height="26" rx="4" fill="#27272a" stroke="#a1a1aa" stroke-width="1.6"/><path d="M12 13h12M12 18h12" stroke="#ffffff" stroke-width="1.8"/></svg>`},
+      {key:"Review",svg:`<svg width="34" height="34" viewBox="0 0 36 36" fill="none"><polygon points="18,6 21.5,13.5 29.5,14.5 23.7,20 25.2,28 18,24 10.8,28 12.3,20 6.5,14.5 14.5,13.5" fill="#facc15" fill-opacity="0.22" stroke="#facc15" stroke-width="1.6"/></svg>`},
+      {key:"Download",svg:`<svg width="34" height="34" viewBox="0 0 36 36" fill="none"><circle cx="18" cy="18" r="12" fill="#14532d" fill-opacity="0.45" stroke="#4ade80" stroke-width="1.6"/><path d="M18 11v11m0 0l-4-4m4 4l4-4" stroke="#4ade80" stroke-width="2"/></svg>`},
+      {key:"Offers",svg:`<svg width="34" height="34" viewBox="0 0 36 36" fill="none"><rect x="7" y="8" width="22" height="20" rx="5" fill="#312e81" fill-opacity="0.55" stroke="#a5b4fc" stroke-width="1.6"/></svg>`},
+      {key:"Refer & earn",svg:`<svg width="34" height="34" viewBox="0 0 36 36" fill="none"><rect x="11" y="9" width="14" height="19" rx="5" fill="#422006" fill-opacity="0.65" stroke="#facc15" stroke-width="1.6"/></svg>`}
     ];
 
-    function readCampaigns() { try { return JSON.parse(localStorage.getItem(VELOCE_CAMPAIGNS_KEY) || "[]"); } catch { return []; } }
-    function writeCampaigns(list) { localStorage.setItem(VELOCE_CAMPAIGNS_KEY, JSON.stringify(list)); }
-    function readClaims() { try { return JSON.parse(localStorage.getItem(VELOCE_CLAIMS_KEY) || "[]"); } catch { return []; } }
-    function writeClaims(list) { localStorage.setItem(VELOCE_CLAIMS_KEY, JSON.stringify(list)); }
-    function getActiveCampaignForCategory(category) { return readCampaigns().find(c => c && c.category === category && c.is_active === true) || null; }
-    function hasClaimedCampaign(campaignId, userId) { return readClaims().some(cl => cl.campaign_id === campaignId && cl.user_id === userId); }
-    function getLiveNotifications(user) { if (!user) return []; return readCampaigns().filter(c => c.is_active === true && !hasClaimedCampaign(c.id, user.id)).map(c => ({ category: c.category, title: c.title, detail: `+${c.reward_coins} coins live` })); }
-    function updateNotificationBadge() { const b = document.getElementById("notifBadge"); if (!b) return; const items = getLiveNotifications(currentUser); if (items.length > 0) { b.textContent = String(items.length); b.classList.remove("hidden"); } else b.classList.add("hidden"); }
+    const readCampaigns=()=>{try{return JSON.parse(localStorage.getItem(VELOCE_CAMPAIGNS_KEY)||"[]");}catch{return[];}};
+    const writeCampaigns=l=>localStorage.setItem(VELOCE_CAMPAIGNS_KEY,JSON.stringify(l));
+    const readClaims=()=>{try{return JSON.parse(localStorage.getItem(VELOCE_CLAIMS_KEY)||"[]");}catch{return[];}};
+    const writeClaims=l=>localStorage.setItem(VELOCE_CLAIMS_KEY,JSON.stringify(l));
+    const readProgress=()=>{try{return JSON.parse(localStorage.getItem(VELOCE_TASK_PROGRESS_KEY)||"{}");}catch{return{};}};
+    const writeProgress=p=>localStorage.setItem(VELOCE_TASK_PROGRESS_KEY,JSON.stringify(p));
+    const progressKey=(uid,cid)=>`${uid}_${cid}`;
+    const isTaskVisited=(uid,cid)=>Boolean(readProgress()[progressKey(uid,cid)]);
+    function markTaskVisited(uid,cid){const p=readProgress();p[progressKey(uid,cid)]=Date.now();writeProgress(p);const btn=document.getElementById("veloceClaimBtn");if(btn){btn.disabled=false;btn.style.opacity="1";btn.textContent=btn.dataset.label||"Complete & Claim";}const hint=document.getElementById("veloceTaskHint");if(hint)hint.textContent="Task opened. Now you can claim your coins.";}
 
-    function openNotifications() {
-      const items = getLiveNotifications(currentUser);
-      if (!items.length) return openModal(`<div class="modal-head"><h3>Notifications</h3><button class="link-muted" onclick="closeModal()">Close</button></div><div style="text-align:center;padding:24px 8px;color:var(--text-secondary);font-size:13px;">No notifications right now</div>`);
-      openModal(`<div class="modal-head"><h3>Notifications</h3><button class="link-muted" onclick="closeModal()">Close</button></div>${items.map(it => `<div onclick="closeModal();openCategoryInterface('${escapeHtml(it.category)}');" style="background:var(--bg-elevated);border:1px solid var(--border-subtle);border-radius:12px;padding:12px;margin-bottom:8px;cursor:pointer;"><div style="font-size:11px;color:var(--accent-gold);font-weight:700;">${escapeHtml(it.category)}</div><div style="font-size:14px;font-weight:700;margin-top:2px;">${escapeHtml(it.title)}</div><div style="font-size:12px;color:var(--text-secondary);margin-top:2px;">${escapeHtml(it.detail)}</div></div>`).join("")}`);
-    }
+    const getActiveCampaignForCategory=cat=>readCampaigns().find(c=>c&&c.category===cat&&c.is_active===true)||null;
+    const hasClaimedCampaign=(cid,uid)=>readClaims().some(cl=>cl.campaign_id===cid&&cl.user_id===uid);
+    const getLiveNotifications=u=>!u?[]:readCampaigns().filter(c=>c.is_active===true&&!hasClaimedCampaign(c.id,u.id)).map(c=>({category:c.category,title:c.title,detail:`+${c.category==="Download"?c.reward_coins:10} coins live`}));
+    function updateNotificationBadge(){const b=document.getElementById("notifBadge");if(!b)return;const items=getLiveNotifications(currentUser);if(items.length>0){b.textContent=String(items.length);b.classList.remove("hidden");}else b.classList.add("hidden");}
 
-    function buildInviteUrl(code) {
-      const base = `${location.origin}${location.pathname}`;
-      return `${base}?ref=${encodeURIComponent(code)}`;
-    }
+    function openNotifications(){const items=getLiveNotifications(currentUser);if(!items.length)return openModal(`<div class="modal-head"><h3>Notifications</h3><button class="link-muted" onclick="closeModal()">Close</button></div><div style="text-align:center;padding:24px 8px;color:var(--text-secondary);font-size:13px;">No notifications right now</div>`);openModal(`<div class="modal-head"><h3>Notifications</h3><button class="link-muted" onclick="closeModal()">Close</button></div>${items.map(it=>`<div onclick="closeModal();openCategoryInterface('${escapeHtml(it.category)}');" style="background:var(--bg-elevated);border:1px solid var(--border-subtle);border-radius:12px;padding:12px;margin-bottom:8px;cursor:pointer;"><div style="font-size:11px;color:var(--accent-gold);font-weight:700;">${escapeHtml(it.category)}</div><div style="font-size:14px;font-weight:700;margin-top:2px;">${escapeHtml(it.title)}</div><div style="font-size:12px;color:var(--text-secondary);margin-top:2px;">${escapeHtml(it.detail)}</div></div>`).join("")}`);}
 
-    function shareVeloceInvite(code, url) {
-      const text = `Join VELOCE using my referral code ${code} (+50 coins): ${url}`;
-      if (navigator.share) {
-        navigator.share({ title: "VELOCE Invite", text, url }).catch(() => {});
-      } else {
-        window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank", "noopener");
-      }
-    }
+    const buildInviteUrl=code=>`${location.origin}${location.pathname}?ref=${encodeURIComponent(code)}`;
+    function shareVeloceInvite(code,url){const text=`Join VELOCE using my referral code ${code} (+10 coins): ${url}`;if(navigator.share)navigator.share({title:"VELOCE Invite",text,url}).catch(()=>{});else window.open(`https://wa.me/?text=${encodeURIComponent(text)}`,"_blank","noopener");}
+    const copyInviteUrl=code=>{const url=buildInviteUrl(code);navigator.clipboard?.writeText(url).then(()=>showToast("Invite link copied")).catch(()=>showToast(url));};
+    function renderInviteShareCardHtml(code){const safeCode=escapeHtml(code||"VL_0000"),inviteUrl=buildInviteUrl(code||"VL_0000"),safeUrl=escapeHtml(inviteUrl);return `<div id="veloceInviteShareCard" class="card" style="margin-top:12px;"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;"><span class="badge badge-ok">ALWAYS ON</span><span style="color:#4ade80;font-weight:700;font-size:12px;">+${VeloceBackendBridge.REFERRAL_REWARD_COINS} coins / invite</span></div><div style="font-size:16px;font-weight:800;margin-bottom:6px;">Invite Friends to VELOCE</div><div style="font-size:12px;color:var(--text-secondary);margin-bottom:10px;">App ID: <strong style="color:#fff;">veloce-pwa</strong> · Code: <strong style="color:#facc15;">${safeCode}</strong></div><div class="field" style="margin-bottom:10px;"><label>Invite URL</label><input id="veloceInviteUrlInput" class="input" type="text" readonly value="${safeUrl}" /></div><div class="mini-row" style="margin-top:0;flex-wrap:wrap;"><button type="button" class="btn-secondary" style="flex:1;" onclick="copyInviteUrl('${safeCode}')">Copy Link</button><button type="button" class="btn-secondary" style="flex:1;" onclick="navigator.clipboard?.writeText('${safeCode}').then(()=>showToast('Code ${safeCode} copied'))">Copy Code</button><button type="button" class="btn-primary" style="flex:1;" onclick="shareVeloceInvite('${safeCode}','${safeUrl}')">Share</button></div></div>`;}
 
-    function copyInviteUrl(code) {
-      const url = buildInviteUrl(code);
-      navigator.clipboard?.writeText(url).then(() => showToast("Invite link copied")).catch(() => showToast(url));
-    }
-
-    function renderInviteShareCardHtml(code) {
-      const safeCode = escapeHtml(code || "VL_0000");
-      const inviteUrl = buildInviteUrl(code || "VL_0000");
-      const safeUrl = escapeHtml(inviteUrl);
-      const appId = "veloce-pwa";
-      return `
-        <div id="veloceInviteShareCard" class="card" style="margin-top:12px;">
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-            <span class="badge badge-ok">ALWAYS ON</span>
-            <span style="color:#4ade80;font-weight:700;font-size:12px;">+${VeloceBackendBridge.REFERRAL_REWARD_COINS} coins / invite</span>
-          </div>
-          <div style="font-size:16px;font-weight:800;margin-bottom:6px;">Invite Friends to VELOCE</div>
-          <div style="font-size:12px;color:var(--text-secondary);margin-bottom:10px;">
-            App ID: <strong style="color:#fff;">${appId}</strong> · Code: <strong style="color:#facc15;">${safeCode}</strong>
-          </div>
-          <div class="field" style="margin-bottom:10px;">
-            <label>Invite URL</label>
-            <input id="veloceInviteUrlInput" class="input" type="text" readonly value="${safeUrl}" />
-          </div>
-          <div class="mini-row" style="margin-top:0;flex-wrap:wrap;">
-            <button type="button" class="btn-secondary" style="flex:1;" onclick="copyInviteUrl('${safeCode}')">Copy Link</button>
-            <button type="button" class="btn-secondary" style="flex:1;" onclick="navigator.clipboard?.writeText('${safeCode}').then(()=>showToast('Code ${safeCode} copied'))">Copy Code</button>
-            <button type="button" class="btn-primary" style="flex:1;" onclick="shareVeloceInvite('${safeCode}','${safeUrl}')">Share</button>
-          </div>
-        </div>
-      `;
-    }
-
-    function openCategoryInterface(category) {
-      document.getElementById("moduleTitle").textContent = category;
-      const body = document.getElementById("moduleBody");
-      if (category === "Refer & earn") {
-        const myCode = currentUser?.referralCode || "-";
-        const claimed = Boolean(currentUser?.claimedRef);
-        body.innerHTML = `
-          <div class="card">
-            <div style="display:flex;justify-content:space-between;margin-bottom:8px;"><span class="badge badge-ok">OPEN PROGRAM</span><span style="color:#4ade80;font-weight:700;">+${VeloceBackendBridge.REFERRAL_REWARD_COINS} coins</span></div>
-            <div style="font-size:18px;font-weight:800;margin-bottom:6px;">Refer VELOCE</div>
-            <div style="font-size:13px;color:var(--text-secondary);margin-bottom:12px;">Share your permanent referral code <strong>${escapeHtml(myCode)}</strong>. Self-referrals and same-device referrals are blocked.</div>
-            <div class="mini-row" style="margin-top:0;">
-              <input id="modRefInput" class="input" type="text" placeholder="Enter VL_XXXX code" maxlength="12" ${claimed ? "disabled" : ""} />
-              <button type="button" class="btn-pill-light" onclick="claimReferralFromModule()" ${claimed ? "disabled" : ""}>${claimed ? "Claimed" : "Claim"}</button>
-            </div>
-          </div>
-          ${renderInviteShareCardHtml(myCode)}
-        `;
+    function openCategoryInterface(category){
+      document.getElementById("moduleTitle").textContent=category;
+      const body=document.getElementById("moduleBody");
+      if(category==="Refer & earn"){
+        const myCode=currentUser?.referralCode||"-",claimed=Boolean(currentUser?.claimedRef);
+        body.innerHTML=`<div class="card"><div style="display:flex;justify-content:space-between;margin-bottom:8px;"><span class="badge badge-ok">OPEN PROGRAM</span><span style="color:#4ade80;font-weight:700;">+${VeloceBackendBridge.REFERRAL_REWARD_COINS} coins</span></div><div style="font-size:18px;font-weight:800;margin-bottom:6px;">Refer VELOCE</div><div style="font-size:13px;color:var(--text-secondary);margin-bottom:12px;">Share <strong>${escapeHtml(myCode)}</strong>. Self-referrals and same-device referrals are blocked.</div><div class="mini-row" style="margin-top:0;"><input id="modRefInput" class="input" type="text" placeholder="Enter VL_XXXX code" maxlength="12" ${claimed?"disabled":""} /><button type="button" class="btn-pill-light" onclick="claimReferralFromModule()" ${claimed?"disabled":""}>${claimed?"Claimed":"Claim"}</button></div></div>${renderInviteShareCardHtml(myCode)}`;
         return navigateTab("module");
       }
-      const camp = getActiveCampaignForCategory(category);
-      if (!camp) { body.innerHTML = `<div class="state-hero-card"><div style="font-size:18px;font-weight:800;margin-bottom:6px;">Not available right now</div><div style="font-size:13px;color:var(--text-secondary);">Admin has not published an active ${escapeHtml(category)} campaign.</div></div>`; return navigateTab("module"); }
-      if (currentUser && hasClaimedCampaign(camp.id, currentUser.id)) { body.innerHTML = `<div class="state-hero-card"><div style="font-size:18px;font-weight:800;margin-bottom:6px;">Already completed</div><div style="font-size:13px;color:var(--text-secondary);">Not available right now.</div></div>`; return navigateTab("module"); }
-      if (category === "Poll" && Array.isArray(camp.options) && camp.options.length >= 2) {
-        body.innerHTML = `<div class="card"><div style="display:flex;justify-content:space-between;margin-bottom:8px;"><span class="badge badge-admin">LIVE POLL</span><span style="color:#4ade80;font-weight:700;">+${camp.reward_coins} coins</span></div><div style="font-size:18px;font-weight:800;margin-bottom:6px;">${escapeHtml(camp.title)}</div><div style="font-size:13px;color:var(--text-secondary);margin-bottom:12px;">${escapeHtml(camp.description)}</div><form onsubmit="submitCampaignClaim(event,'${escapeHtml(camp.id)}',true)">${camp.options.map((o, i) => `<label class="poll-option-card ${i===0?"selected":""}" onclick="document.querySelectorAll('.poll-option-card').forEach(x=>x.classList.remove('selected'));this.classList.add('selected');"><input type="radio" name="campPollOpt" value="${escapeHtml(o)}" ${i===0?"checked":""}/><span>${escapeHtml(o)}</span></label>`).join("")}<button type="submit" class="btn-primary">Submit Poll</button></form></div>`;
-      } else {
-        body.innerHTML = `<div class="card"><div style="display:flex;justify-content:space-between;margin-bottom:8px;"><span class="badge badge-ok">LIVE</span><span style="color:#4ade80;font-weight:700;">+${camp.reward_coins} coins</span></div><div style="font-size:18px;font-weight:800;margin-bottom:6px;">${escapeHtml(camp.title)}</div><div style="font-size:13px;color:var(--text-secondary);margin-bottom:14px;">${escapeHtml(camp.description)}</div><form onsubmit="submitCampaignClaim(event,'${escapeHtml(camp.id)}',false)"><button type="submit" class="btn-primary">Complete &amp; Claim +${camp.reward_coins} Coins</button></form></div>`;
+      const camp=getActiveCampaignForCategory(category);
+      if(!camp){body.innerHTML=`<div class="state-hero-card"><div style="font-size:18px;font-weight:800;margin-bottom:6px;">Not available right now</div><div style="font-size:13px;color:var(--text-secondary);">Admin has not published an active ${escapeHtml(category)} campaign.</div></div>`;return navigateTab("module");}
+      if(currentUser&&hasClaimedCampaign(camp.id,currentUser.id)){body.innerHTML=`<div class="state-hero-card"><div style="font-size:18px;font-weight:800;margin-bottom:6px;">Already completed</div><div style="font-size:13px;color:var(--text-secondary);">Not available right now.</div></div>`;return navigateTab("module");}
+      const coins=category==="Download"?Math.max(1,Number(camp.reward_coins||10)):10;
+      const hasUrl=Boolean(camp.target_url&&/^https?:\/\//i.test(camp.target_url));
+      const visited=!hasUrl||(currentUser&&isTaskVisited(currentUser.id,camp.id));
+      const linkBtn=hasUrl?`<a class="btn-secondary" style="display:block;text-align:center;text-decoration:none;margin-bottom:10px;" href="${escapeHtml(camp.target_url)}" target="_blank" rel="noopener noreferrer" onclick="markTaskVisited('${escapeHtml(currentUser?.id||"")}','${escapeHtml(camp.id)}')">Open Task / Ad Link</a>`:"";
+      const hint=!visited?`<div id="veloceTaskHint" style="font-size:12px;color:#fbbf24;margin-bottom:10px;">Open the link first to unlock claim.</div>`:`<div id="veloceTaskHint" style="font-size:12px;color:#4ade80;margin-bottom:10px;">Ready to claim.</div>`;
+      const btnAttr=visited?"":`disabled style="opacity:0.55;"`;
+      if(category==="Poll"&&Array.isArray(camp.options)&&camp.options.length>=2){
+        body.innerHTML=`<div class="card"><div style="display:flex;justify-content:space-between;margin-bottom:8px;"><span class="badge badge-admin">LIVE POLL</span><span style="color:#4ade80;font-weight:700;">+${coins} coins</span></div><div style="font-size:18px;font-weight:800;margin-bottom:6px;">${escapeHtml(camp.title)}</div><div style="font-size:13px;color:var(--text-secondary);margin-bottom:12px;">${escapeHtml(camp.description)}</div><form onsubmit="submitCampaignClaim(event,'${escapeHtml(camp.id)}',true)">${linkBtn}${camp.options.map((o,i)=>`<label class="poll-option-card ${i===0?"selected":""}" onclick="document.querySelectorAll('.poll-option-card').forEach(x=>x.classList.remove('selected'));this.classList.add('selected');"><input type="radio" name="campPollOpt" value="${escapeHtml(o)}" ${i===0?"checked":""}/><span>${escapeHtml(o)}</span></label>`).join("")}${hint}<button id="veloceClaimBtn" data-label="Submit Poll &amp; Claim +${coins} Coins" type="submit" class="btn-primary" ${btnAttr}>${visited?`Submit Poll &amp; Claim +${coins} Coins`:"Open Task First"}</button></form></div>`;
+      }else{
+        body.innerHTML=`<div class="card"><div style="display:flex;justify-content:space-between;margin-bottom:8px;"><span class="badge badge-ok">LIVE</span><span style="color:#4ade80;font-weight:700;">+${coins} coins</span></div><div style="font-size:18px;font-weight:800;margin-bottom:6px;">${escapeHtml(camp.title)}</div><div style="font-size:13px;color:var(--text-secondary);margin-bottom:14px;">${escapeHtml(camp.description)}</div><form onsubmit="submitCampaignClaim(event,'${escapeHtml(camp.id)}',false)">${linkBtn}${hint}<button id="veloceClaimBtn" data-label="Complete &amp; Claim +${coins} Coins" type="submit" class="btn-primary" ${btnAttr}>${visited?`Complete &amp; Claim +${coins} Coins`:"Open Task First"}</button></form></div>`;
       }
       navigateTab("module");
     }
 
-    function claimReferralFromModule() {
-      try {
-        const val = document.getElementById("modRefInput")?.value || "";
-        currentUser = VeloceBackendBridge.claimReferral(currentUser.id, val);
-        renderAuthenticatedApp();
-        openCategoryInterface("Refer & earn");
-        showToast(`+${VeloceBackendBridge.REFERRAL_REWARD_COINS} referral coins credited!`);
-      } catch (e) { showToast(e.message); }
+    function claimReferralFromModule(){try{currentUser=VeloceBackendBridge.claimReferral(currentUser.id,document.getElementById("modRefInput")?.value||"");renderAuthenticatedApp();openCategoryInterface("Refer & earn");showToast(`+${VeloceBackendBridge.REFERRAL_REWARD_COINS} referral coins credited!`);}catch(e){showToast(e.message);}}
+    function claimReferralReward(){try{currentUser=VeloceBackendBridge.claimReferral(currentUser.id,document.getElementById("claimRefInput")?.value||"");renderAuthenticatedApp();showToast(`+${VeloceBackendBridge.REFERRAL_REWARD_COINS} referral coins credited!`);}catch(e){showToast(e.message);}}
+    const copyReferralCode=()=>{if(!currentUser?.referralCode)return;navigator.clipboard?.writeText(currentUser.referralCode).catch(()=>{});showToast(`Copied ${currentUser.referralCode}`);};
+
+    function submitCampaignClaim(e,campaignId,isPoll){
+      e.preventDefault();if(!currentUser)return;
+      const camp=readCampaigns().find(c=>c.id===campaignId&&c.is_active===true);
+      if(!camp)return showToast("Not available right now");
+      if(hasClaimedCampaign(camp.id,currentUser.id))return showToast("Already completed");
+      const hasUrl=Boolean(camp.target_url&&/^https?:\/\//i.test(camp.target_url));
+      if(hasUrl&&!isTaskVisited(currentUser.id,camp.id))return showToast("Open the task link first!");
+      if(isPoll&&!document.querySelector('input[name="campPollOpt"]:checked'))return showToast("Select an option");
+      const coins=camp.category==="Download"?Math.max(1,Number(camp.reward_coins||10)):10;
+      writeClaims([...readClaims(),{campaign_id:camp.id,user_id:currentUser.id,at:new Date().toISOString()}]);
+      currentUser=VeloceBackendBridge.mutateCoins(currentUser.id,coins,`${camp.category}: ${camp.title}`);
+      renderAuthenticatedApp();openCategoryInterface(camp.category);showToast(`+${coins} coins credited!`);
     }
 
-    function claimReferralReward() {
-      try {
-        const val = document.getElementById("claimRefInput")?.value || "";
-        currentUser = VeloceBackendBridge.claimReferral(currentUser.id, val);
-        renderAuthenticatedApp();
-        showToast(`+${VeloceBackendBridge.REFERRAL_REWARD_COINS} referral coins credited!`);
-      } catch (e) { showToast(e.message); }
-    }
+    function onCampCategoryChange(){const cat=document.getElementById("campCategorySelect")?.value,inp=document.getElementById("campRewardInput");if(!inp)return;if(cat==="Download"){inp.readOnly=false;}else{inp.readOnly=true;inp.value="10";}}
 
-    function copyReferralCode() {
-      const code = currentUser?.referralCode || "";
-      if (!code) return;
-      navigator.clipboard?.writeText(code).catch(() => {});
-      showToast(`Copied ${code}`);
-    }
-
-    function submitCampaignClaim(e, campaignId, isPoll) {
-      e.preventDefault(); if (!currentUser) return;
-      const camp = readCampaigns().find(c => c.id === campaignId && c.is_active === true);
-      if (!camp) return showToast("Not available right now");
-      if (hasClaimedCampaign(camp.id, currentUser.id)) return showToast("Already completed");
-      if (isPoll && !document.querySelector('input[name="campPollOpt"]:checked')) return showToast("Select an option");
-      writeClaims([...readClaims(), { campaign_id: camp.id, user_id: currentUser.id, at: new Date().toISOString() }]);
-      currentUser = VeloceBackendBridge.mutateCoins(currentUser.id, Number(camp.reward_coins || 10), `${camp.category}: ${camp.title}`);
-      renderAuthenticatedApp(); openCategoryInterface(camp.category); showToast(`+${camp.reward_coins} coins credited!`);
-    }
-
-    function adminPublishCampaign() {
-      if (!currentUser || currentUser.role !== "admin") return showToast("Admin only");
-      const category = document.getElementById("campCategorySelect").value, title = (document.getElementById("campTitleInput").value || "").trim(), description = (document.getElementById("campDescInput").value || "").trim();
-      const options = (document.getElementById("campOptionsInput").value || "").split(",").map(s => s.trim()).filter(Boolean);
-      const reward_coins = Math.max(1, parseInt(document.getElementById("campRewardInput").value, 10) || 10);
-      const rawUrl = (document.getElementById("campUrlInput")?.value || "").trim();
-      const target_url = /^https?:\/\//i.test(rawUrl) ? rawUrl : "";
-      if (!title || !description) return showToast("Title and description required");
-      const updated = readCampaigns().map(c => c.category === category ? { ...c, is_active: false } : c);
-      updated.unshift({ id: "camp_" + Date.now(), category, title, description, options, reward_coins, target_url, is_active: true });
+    function adminPublishCampaign(){
+      if(!currentUser||currentUser.role!=="admin")return showToast("Admin only");
+      const category=document.getElementById("campCategorySelect").value,title=(document.getElementById("campTitleInput").value||"").trim(),description=(document.getElementById("campDescInput").value||"").trim(),options=(document.getElementById("campOptionsInput").value||"").split(",").map(s=>s.trim()).filter(Boolean);
+      const reward_coins=category==="Download"?Math.max(1,parseInt(document.getElementById("campRewardInput").value,10)||10):10;
+      const rawUrl=(document.getElementById("campUrlInput")?.value||"").trim(),target_url=/^https?:\/\//i.test(rawUrl)?rawUrl:"";
+      if(!title||!description)return showToast("Title and description required");
+      const updated=readCampaigns().map(c=>c.category===category?{...c,is_active:false}:c);
+      updated.unshift({id:"camp_"+Date.now(),category,title,description,options,reward_coins,target_url,is_active:true});
       writeCampaigns(updated);
-      document.getElementById("campTitleInput").value = ""; document.getElementById("campDescInput").value = ""; document.getElementById("campOptionsInput").value = "";
-      if (document.getElementById("campUrlInput")) document.getElementById("campUrlInput").value = "";
-      renderAdminCampaignsList(); renderAuthenticatedApp(); showToast(`${category} published live!`);
+      document.getElementById("campTitleInput").value="";document.getElementById("campDescInput").value="";document.getElementById("campOptionsInput").value="";
+      if(document.getElementById("campUrlInput"))document.getElementById("campUrlInput").value="";
+      renderAdminCampaignsList();renderAuthenticatedApp();showToast(`${category} published live!`);
     }
 
-    function toggleCampaignActive(id, activate) {
-      if (!currentUser || currentUser.role !== "admin") return;
-      const target = readCampaigns().find(c => c.id === id);
-      writeCampaigns(readCampaigns().map(c => activate && target && c.category === target.category ? { ...c, is_active: c.id === id } : (c.id === id ? { ...c, is_active: Boolean(activate) } : c)));
-      renderAdminCampaignsList(); renderAuthenticatedApp(); showToast(activate ? "Activated" : "Stopped");
-    }
+    function toggleCampaignActive(id,activate){if(!currentUser||currentUser.role!=="admin")return;const target=readCampaigns().find(c=>c.id===id);writeCampaigns(readCampaigns().map(c=>activate&&target&&c.category===target.category?{...c,is_active:c.id===id}:(c.id===id?{...c,is_active:Boolean(activate)}:c)));renderAdminCampaignsList();renderAuthenticatedApp();showToast(activate?"Activated":"Stopped");}
+    function renderAdminCampaignsList(){const el=document.getElementById("adminCampaignsList");if(!el)return;const list=readCampaigns();el.innerHTML=list.length?list.map(c=>`<div style="padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.06);display:flex;justify-content:space-between;align-items:center;gap:8px;"><div><strong>${escapeHtml(c.category)}</strong>: ${escapeHtml(c.title)} <span style="color:var(--text-secondary);">(${c.is_active?"LIVE":"OFF"} · +${c.category==="Download"?c.reward_coins:10}${c.target_url?" · LINK":""})</span></div><button class="captcha-refresh" onclick="toggleCampaignActive('${escapeHtml(c.id)}',${!c.is_active})">${c.is_active?"Stop":"Activate"}</button></div>`).join(""):`<div style="color:var(--text-secondary);">No campaigns yet.</div>`;}
 
-    function renderAdminCampaignsList() {
-      const el = document.getElementById("adminCampaignsList"); if (!el) return; const list = readCampaigns();
-      el.innerHTML = list.length ? list.map(c => `<div style="padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.06);display:flex;justify-content:space-between;align-items:center;gap:8px;"><div><strong>${escapeHtml(c.category)}</strong>: ${escapeHtml(c.title)} <span style="color:var(--text-secondary);">(${c.is_active?"LIVE":"OFF"} · +${c.reward_coins}${c.target_url?" · LINK":""})</span></div><button class="captcha-refresh" onclick="toggleCampaignActive('${escapeHtml(c.id)}',${!c.is_active})">${c.is_active?"Stop":"Activate"}</button></div>`).join("") : `<div style="color:var(--text-secondary);">No campaigns yet.</div>`;
-    }
+    const generateNumberCaptcha=(len=6)=>{const a=new Uint32Array(len);crypto.getRandomValues(a);return Array.from(a,n=>String(n%10)).join("");};
+    function refreshAuthCaptcha(){currentAuthCaptcha=generateNumberCaptcha(6);const c=document.getElementById("authCaptchaCode"),i=document.getElementById("authCaptchaInput");if(c)c.textContent=currentAuthCaptcha;if(i)i.value="";}
+    function refreshLogoutCaptcha(){currentLogoutCaptcha=generateNumberCaptcha(6);const c=document.getElementById("logoutCaptchaCode"),i=document.getElementById("logoutCaptchaInput");if(c)c.textContent=currentLogoutCaptcha;if(i)i.value="";}
+    function getDailyPhotoUsage(){const day=new Date().toISOString().slice(0,10);try{const p=JSON.parse(localStorage.getItem(PHOTO_USAGE_KEY)||"{}");if(p.day===day&&p.counts)return p;}catch{}return{day,counts:{},lastUrl:""};}
+    function rotateHeroPhotoSmooth(forceCount=true){const img=document.getElementById("heroBannerImg");if(!img)return;const usage=getDailyPhotoUsage(),chosen=HERO_PHOTOS[Math.floor(Math.random()*HERO_PHOTOS.length)];if(forceCount)usage.counts[chosen]=(usage.counts[chosen]||0)+1;usage.lastUrl=chosen;localStorage.setItem(PHOTO_USAGE_KEY,JSON.stringify(usage));img.classList.add("is-fading");setTimeout(()=>{img.src=chosen;img.classList.remove("is-fading");},300);}
+    function startHeroPhotoRotator(){if(photoRotatorTimer)clearInterval(photoRotatorTimer);rotateHeroPhotoSmooth(true);photoRotatorTimer=setInterval(()=>rotateHeroPhotoSmooth(true),PHOTO_ROTATE_INTERVAL_MS);}
+    const escapeHtml=s=>String(s??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+    function showToast(msg){const el=document.getElementById("toast");el.textContent=msg;el.style.display="block";clearTimeout(showToast._t);showToast._t=()=>{el.style.display="none";};setTimeout(showToast._t,2800);}
+    function openModal(html){document.getElementById("modalBox").innerHTML=html;document.getElementById("modalBackdrop").classList.add("open");}
+    function closeModal(){document.getElementById("modalBackdrop").classList.remove("open");}
 
-    function generateNumberCaptcha(len = 6) { const a = new Uint32Array(len); crypto.getRandomValues(a); return Array.from(a, n => String(n % 10)).join(""); }
-    function refreshAuthCaptcha() { currentAuthCaptcha = generateNumberCaptcha(6); const c = document.getElementById("authCaptchaCode"), i = document.getElementById("authCaptchaInput"); if (c) c.textContent = currentAuthCaptcha; if (i) i.value = ""; }
-    function refreshLogoutCaptcha() { currentLogoutCaptcha = generateNumberCaptcha(6); const c = document.getElementById("logoutCaptchaCode"), i = document.getElementById("logoutCaptchaInput"); if (c) c.textContent = currentLogoutCaptcha; if (i) i.value = ""; }
-    function getDailyPhotoUsage() { const day = new Date().toISOString().slice(0, 10); try { const p = JSON.parse(localStorage.getItem(PHOTO_USAGE_KEY) || "{}"); if (p.day === day && p.counts) return p; } catch {} return { day, counts: {}, lastUrl: "" }; }
-    function rotateHeroPhotoSmooth(forceCount = true) { const img = document.getElementById("heroBannerImg"); if (!img) return; const usage = getDailyPhotoUsage(); const chosen = HERO_PHOTOS[Math.floor(Math.random() * HERO_PHOTOS.length)]; if (forceCount) usage.counts[chosen] = (usage.counts[chosen] || 0) + 1; usage.lastUrl = chosen; localStorage.setItem(PHOTO_USAGE_KEY, JSON.stringify(usage)); img.classList.add("is-fading"); setTimeout(() => { img.src = chosen; img.classList.remove("is-fading"); }, 300); }
-    function startHeroPhotoRotator() { if (photoRotatorTimer) clearInterval(photoRotatorTimer); rotateHeroPhotoSmooth(true); photoRotatorTimer = setInterval(() => rotateHeroPhotoSmooth(true), PHOTO_ROTATE_INTERVAL_MS); }
-    function escapeHtml(s) { return String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;"); }
-    function showToast(msg) { const el = document.getElementById("toast"); el.textContent = msg; el.style.display = "block"; clearTimeout(showToast._t); showToast._t = setTimeout(() => { el.style.display = "none"; }, 2800); }
-    function openModal(html) { document.getElementById("modalBox").innerHTML = html; document.getElementById("modalBackdrop").classList.add("open"); }
-    function closeModal() { document.getElementById("modalBackdrop").classList.remove("open"); }
+    function openLegalModal(docKey){const docs={privacy:{title:"Privacy Policy",body:`<p><strong>1. Information We Store:</strong> VELOCE stores account details, referral code (VL_XXXX), coin ledger, and payout requests.</p><p><strong>2. Security &amp; Device Binding:</strong> Passwords use PBKDF2-SHA256. Device binding blocks duplicate accounts on one phone.</p><p><strong>3. Backend Sync:</strong> Admin-enabled Supabase sync updates wallets, ledger, and payouts.</p>`},terms:{title:"Terms & Conditions",body:`<p><strong>1. Coins &amp; Withdrawals:</strong> 10 coins = ₹1.00. Minimum withdrawal ₹100.00.</p><p><strong>2. Referral Rules:</strong> Self-referrals and same-device referrals are blocked.</p><p><strong>3. Tasks:</strong> Open required links before claiming rewards.</p>`},about:{title:"About Us",body:`<p><strong>VELOCE</strong> PWA rewards platform. Support: <strong>${escapeHtml(VeloceBackendBridge.ADMIN_EMAIL)}</strong>.</p>`}};const d=docs[docKey]||docs.about;openModal(`<div class="modal-head"><h3>${d.title}</h3><button class="link-muted" onclick="closeModal()">Close</button></div><div class="legal-copy">${d.body}</div>`);}
 
-    function openLegalModal(docKey) {
-      const docs = {
-        privacy: {
-          title: "Privacy Policy",
-          body: `
-            <p><strong>1. Information We Store:</strong> VELOCE stores account registration details (name, email, phone), optional location, permanent referral code (VL_XXXX), coin ledger records, and withdrawal requests needed to run your wallet.</p>
-            <p><strong>2. Security &amp; Device Binding:</strong> Passwords are protected with salted PBKDF2-SHA256 hashing. Device binding identifiers are recorded to prevent duplicate accounts on the same phone and unauthorized cross-device logins.</p>
-            <p><strong>3. Backend Sync &amp; Payouts:</strong> When Supabase bridging is enabled by administration, wallet balances, ledger entries, and payout statuses may sync to your configured backend. Payout details are used strictly for requested withdrawals.</p>
-            <p><strong>4. User Controls:</strong> You can update your location, review activity history, or delete your account from the Profile screen.</p>
-          `
-        },
-        terms: {
-          title: "Terms & Conditions",
-          body: `
-            <p><strong>1. Coins &amp; Withdrawals:</strong> 10 coins equal ₹1.00. Minimum withdrawal is ₹100.00. Payout requests are subject to review and may be approved or rejected by administration (with coin refunds on rejection).</p>
-            <p><strong>2. Referral Rules:</strong> Referral rewards are open to all eligible users. Each account receives one permanent VL_XXXX code. Self-referrals, duplicate accounts on one device, and automated or manipulated claims are strictly prohibited.</p>
-            <p><strong>3. Device Lock Policy:</strong> Standard accounts are bound to their registered device. Switching phones requires an admin device-lock reset.</p>
-            <p><strong>4. Campaigns:</strong> Polls, offers, downloads, and reviews are valid only while active and may be limited to one completion per user.</p>
-          `
-        },
-        about: {
-          title: "About Us",
-          body: `
-            <p><strong>VELOCE</strong> is a progressive web rewards platform built for admin-controlled campaigns, polls, open referral tracking, and transparent coin ledger management.</p>
-            <p><strong>Fairness &amp; Integrity:</strong> We use device binding, one-time claim guards, and ledger auditing so rewards remain fair for genuine participants.</p>
-            <p><strong>Support:</strong> For account help, payout questions, or device-lock resets, contact <strong>${escapeHtml(VeloceBackendBridge.ADMIN_EMAIL)}</strong> with your Public ID and VL_XXXX referral code.</p>
-          `
-        }
-      };
-      const d = docs[docKey] || docs.about;
-      openModal(`<div class="modal-head"><h3>${d.title}</h3><button class="link-muted" onclick="closeModal()">Close</button></div><div class="legal-copy">${d.body}</div>`);
-    }
+    function switchAuthMode(mode){authMode=mode;document.getElementById("tabLogin").classList.toggle("active",mode==="login");document.getElementById("tabSignup").classList.toggle("active",mode==="signup");document.getElementById("signupExtra").classList.toggle("hidden",mode!=="signup");document.getElementById("authSubmitBtn").textContent=mode==="login"?"Sign In":"Create Account";refreshAuthCaptcha();}
+    async function handleAuthSubmit(e){e.preventDefault();if(document.getElementById("authCaptchaInput").value.trim()!==currentAuthCaptcha){refreshAuthCaptcha();return showToast("Incorrect captcha.");}try{currentUser=authMode==="signup"?await VeloceBackendBridge.signUp({name:document.getElementById("authName").value,phone:document.getElementById("authPhone").value,email:document.getElementById("authEmail").value,password:document.getElementById("authPassword").value,referralCode:document.getElementById("authRefCode")?.value||""}):await VeloceBackendBridge.login({email:document.getElementById("authEmail").value,password:document.getElementById("authPassword").value});renderAuthenticatedApp();}catch(err){refreshAuthCaptcha();showToast(err.message);}}
+    function openLogoutCaptchaModal(){refreshLogoutCaptcha();openModal(`<div class="modal-head"><h3>Confirm Logout</h3><button class="link-muted" onclick="closeModal()">Cancel</button></div><div class="captcha-box"><div class="captcha-top"><span>Captcha</span><span id="logoutCaptchaCode" class="captcha-code">${currentLogoutCaptcha}</span></div><input id="logoutCaptchaInput" class="input" type="text" inputmode="numeric" /></div><button class="btn-danger-outline" onclick="confirmLogoutWithCaptcha()">Logout</button>`);}
+    function confirmLogoutWithCaptcha(){if((document.getElementById("logoutCaptchaInput")?.value||"").trim()!==currentLogoutCaptcha)return showToast("Mismatch");closeModal();VeloceBackendBridge.logout();currentUser=null;document.getElementById("mainAppView").classList.add("hidden");document.getElementById("authView").classList.remove("hidden");refreshAuthCaptcha();}
+    function navigateTab(tabName){if(tabName==="admin"&&currentUser?.role!=="admin")return showToast("Admin only");currentTab=tabName;["home","earn","module","wallet","profile","admin"].forEach(t=>{document.getElementById("tab-"+t).classList.toggle("hidden",t!==tabName);const n=document.getElementById("nav-"+t);if(n)n.classList.toggle("active",t===(tabName==="module"?"earn":tabName));});if(tabName==="admin")renderAdminPanel();}
+    const formatInr=c=>"₹"+(Number(c||0)/VeloceBackendBridge.COINS_PER_INR).toFixed(2);
 
-    function switchAuthMode(mode) { authMode = mode; document.getElementById("tabLogin").classList.toggle("active", mode==="login"); document.getElementById("tabSignup").classList.toggle("active", mode==="signup"); document.getElementById("signupExtra").classList.toggle("hidden", mode!=="signup"); document.getElementById("authSubmitBtn").textContent = mode==="login"?"Sign In":"Create Account"; refreshAuthCaptcha(); }
-    async function handleAuthSubmit(e) {
-      e.preventDefault();
-      if (document.getElementById("authCaptchaInput").value.trim() !== currentAuthCaptcha) { refreshAuthCaptcha(); return showToast("Incorrect captcha."); }
-      try {
-        currentUser = authMode==="signup"
-          ? await VeloceBackendBridge.signUp({ name: document.getElementById("authName").value, phone: document.getElementById("authPhone").value, email: document.getElementById("authEmail").value, password: document.getElementById("authPassword").value, referralCode: document.getElementById("authRefCode")?.value || "" })
-          : await VeloceBackendBridge.login({ email: document.getElementById("authEmail").value, password: document.getElementById("authPassword").value });
-        renderAuthenticatedApp();
-      } catch (err) { refreshAuthCaptcha(); showToast(err.message); }
-    }
-    function openLogoutCaptchaModal() { refreshLogoutCaptcha(); openModal(`<div class="modal-head"><h3>Confirm Logout</h3><button class="link-muted" onclick="closeModal()">Cancel</button></div><div class="captcha-box"><div class="captcha-top"><span>Captcha</span><span id="logoutCaptchaCode" class="captcha-code">${currentLogoutCaptcha}</span></div><input id="logoutCaptchaInput" class="input" type="text" inputmode="numeric" /></div><button class="btn-danger-outline" onclick="confirmLogoutWithCaptcha()">Logout</button>`); }
-    function confirmLogoutWithCaptcha() { if ((document.getElementById("logoutCaptchaInput")?.value||"").trim()!==currentLogoutCaptcha) return showToast("Mismatch"); closeModal(); VeloceBackendBridge.logout(); currentUser=null; document.getElementById("mainAppView").classList.add("hidden"); document.getElementById("authView").classList.remove("hidden"); refreshAuthCaptcha(); }
-    function navigateTab(tabName) { if (tabName==="admin" && currentUser?.role!=="admin") return showToast("Admin only"); currentTab=tabName; ["home","earn","module","wallet","profile","admin"].forEach(t => { document.getElementById("tab-"+t).classList.toggle("hidden", t!==tabName); const n=document.getElementById("nav-"+t); if(n) n.classList.toggle("active", t===(tabName==="module"?"earn":tabName)); }); if(tabName==="admin") renderAdminPanel(); }
-    function formatInr(c) { return "₹"+(Number(c||0)/VeloceBackendBridge.COINS_PER_INR).toFixed(2); }
-
-    function renderAuthenticatedApp() {
-      currentUser = VeloceBackendBridge.getVerifiedSession(); if (!currentUser) return;
-      document.getElementById("authView").classList.add("hidden"); document.getElementById("mainAppView").classList.remove("hidden"); startHeroPhotoRotator();
-      const isAdmin = currentUser.role==="admin"; document.getElementById("nav-admin").classList.toggle("hidden",!isAdmin); document.getElementById("openAdminBtn").classList.toggle("hidden",!isAdmin);
-      document.getElementById("roleBadge").textContent = isAdmin?"ADMIN":"MEMBER"; document.getElementById("homeCoins").textContent = `${currentUser.coins} coins`; document.getElementById("homeInr").textContent = `≈ ${formatInr(currentUser.coins)}`;
-      document.getElementById("earnGrid").innerHTML = EARN_CATEGORIES.map(cat => {
-        if (cat.key === "Refer & earn") {
-          return `<div class="earn-tile" onclick="openCategoryInterface('Refer & earn')">${cat.svg}<div class="earn-tile-title">Refer &amp; earn</div><div class="earn-tile-status">${currentUser.claimedRef ? "Claimed" : `+${VeloceBackendBridge.REFERRAL_REWARD_COINS} coins open`}</div></div>`;
-        }
-        const active=getActiveCampaignForCategory(cat.key); const done=active?hasClaimedCampaign(active.id,currentUser.id):false;
-        return `<div class="earn-tile" onclick="openCategoryInterface('${escapeHtml(cat.key)}')">${cat.svg}<div class="earn-tile-title">${escapeHtml(cat.key)}</div><div class="earn-tile-status">${escapeHtml(active&&!done?`+${active.reward_coins} coins live`:"Not available")}</div></div>`;
+    function renderAuthenticatedApp(){
+      currentUser=VeloceBackendBridge.getVerifiedSession();if(!currentUser)return;
+      document.getElementById("authView").classList.add("hidden");document.getElementById("mainAppView").classList.remove("hidden");startHeroPhotoRotator();
+      const isAdmin=currentUser.role==="admin";document.getElementById("nav-admin").classList.toggle("hidden",!isAdmin);document.getElementById("openAdminBtn").classList.toggle("hidden",!isAdmin);
+      document.getElementById("roleBadge").textContent=isAdmin?"ADMIN":"MEMBER";document.getElementById("homeCoins").textContent=`${currentUser.coins} coins`;document.getElementById("homeInr").textContent=`≈ ${formatInr(currentUser.coins)}`;
+      document.getElementById("earnGrid").innerHTML=EARN_CATEGORIES.map(cat=>{
+        if(cat.key==="Refer & earn")return `<div class="earn-tile" onclick="openCategoryInterface('Refer & earn')">${cat.svg}<div class="earn-tile-title">Refer &amp; earn</div><div class="earn-tile-status">${currentUser.claimedRef?"Claimed":`+${VeloceBackendBridge.REFERRAL_REWARD_COINS} coins open`}</div></div>`;
+        const active=getActiveCampaignForCategory(cat.key),done=active?hasClaimedCampaign(active.id,currentUser.id):false,coins=cat.key==="Download"?(active?.reward_coins||10):10;
+        return `<div class="earn-tile" onclick="openCategoryInterface('${escapeHtml(cat.key)}')">${cat.svg}<div class="earn-tile-title">${escapeHtml(cat.key)}</div><div class="earn-tile-status">${escapeHtml(active&&!done?`+${coins} coins live`:"Not available")}</div></div>`;
       }).join("");
-      document.getElementById("walletInr").textContent = formatInr(currentUser.coins); document.getElementById("walletCoinsSub").textContent = `${currentUser.coins} coins · minimum ₹${VeloceBackendBridge.MIN_WITHDRAW_INR}`;
-      if (currentUser.bankAccount) document.getElementById("bankSummary").textContent = `${currentUser.bankAccount.holder} (••••${String(currentUser.bankAccount.accountNo).slice(-4)})`;
-      document.getElementById("activityList").innerHTML = (currentUser.activity||[]).map(item => `<div class="activity-item"><div><div class="activity-title">${escapeHtml(item.title)}</div><div class="activity-date">${escapeHtml(item.dateLabel)}</div></div><div class="${item.deltaCoins>=0?"activity-plus":"activity-minus"}">${item.deltaCoins>=0?"+":"-"}₹${(Math.abs(item.deltaCoins)/10).toFixed(2)}</div></div>`).join("") || `<div style="font-size:13px;color:var(--text-secondary);">No activity yet.</div>`;
-      document.getElementById("profName").textContent = currentUser.name; document.getElementById("profEmail").textContent = currentUser.email; document.getElementById("profPhone").textContent = currentUser.phone; document.getElementById("profLocation").textContent = currentUser.location;
-      document.getElementById("profRefCode").textContent = currentUser.referralCode || "-";
-      document.getElementById("profPublicId").textContent = currentUser.publicId;
-      const claimInput = document.getElementById("claimRefInput");
-      const refStatus = document.getElementById("refStatusText");
-      if (claimInput) { claimInput.disabled = Boolean(currentUser.claimedRef); if (currentUser.claimedRef) claimInput.value = currentUser.referredBy || "Claimed"; }
-      if (refStatus) refStatus.textContent = currentUser.claimedRef ? `Referral claimed (${currentUser.referredBy || "done"}).` : "Self-referral and same-device referrals are blocked.";
-      updateNotificationBadge(); if (currentTab==="admin" && isAdmin) renderAdminPanel();
+      document.getElementById("walletInr").textContent=formatInr(currentUser.coins);document.getElementById("walletCoinsSub").textContent=`${currentUser.coins} coins · minimum ₹${VeloceBackendBridge.MIN_WITHDRAW_INR}`;
+      if(currentUser.bankAccount)document.getElementById("bankSummary").textContent=`${currentUser.bankAccount.holder} (••••${String(currentUser.bankAccount.accountNo).slice(-4)})`;
+      document.getElementById("activityList").innerHTML=(currentUser.activity||[]).map(item=>`<div class="activity-item"><div><div class="activity-title">${escapeHtml(item.title)}</div><div class="activity-date">${escapeHtml(item.dateLabel)}</div></div><div class="${item.deltaCoins>=0?"activity-plus":"activity-minus"}">${item.deltaCoins>=0?"+":"-"}₹${(Math.abs(item.deltaCoins)/10).toFixed(2)}</div></div>`).join("")||`<div style="font-size:13px;color:var(--text-secondary);">No activity yet.</div>`;
+      document.getElementById("profName").textContent=currentUser.name;document.getElementById("profEmail").textContent=currentUser.email;document.getElementById("profPhone").textContent=currentUser.phone;document.getElementById("profLocation").textContent=currentUser.location;document.getElementById("profRefCode").textContent=currentUser.referralCode||"-";document.getElementById("profPublicId").textContent=currentUser.publicId;
+      const claimInput=document.getElementById("claimRefInput"),refStatus=document.getElementById("refStatusText");
+      if(claimInput){claimInput.disabled=Boolean(currentUser.claimedRef);if(currentUser.claimedRef)claimInput.value=currentUser.referredBy||"Claimed";}
+      if(refStatus)refStatus.textContent=currentUser.claimedRef?`Referral claimed (${currentUser.referredBy||"done"}).`:"Self-referral and same-device referrals are blocked.";
+      updateNotificationBadge();if(currentTab==="admin"&&isAdmin)renderAdminPanel();
     }
 
-    function openWithdrawModal() { openModal(`<div class="modal-head"><h3>Withdraw</h3><button class="link-muted" onclick="closeModal()">Close</button></div><div class="field"><label>Amount (INR)</label><input id="withdrawAmtInput" class="input" type="number" min="100" value="100" /></div><button class="btn-primary" onclick="submitWithdraw()">Submit</button>`); }
-    function submitWithdraw() { try { currentUser = VeloceBackendBridge.requestWithdraw(currentUser.id, document.getElementById("withdrawAmtInput").value); closeModal(); renderAuthenticatedApp(); showToast("Submitted"); } catch (e) { showToast(e.message); } }
-    function openBankModal() { const b=currentUser.bankAccount||{method:"bank",holder:"",accountNo:"",ifsc:""}; openModal(`<div class="modal-head"><h3>Payout Method</h3><button class="link-muted" onclick="closeModal()">Close</button></div><div class="field"><label>Method</label><select id="payoutMethodSelect" class="select"><option value="bank">Bank Account</option><option value="upi">UPI</option><option value="phonepe">PhonePe</option><option value="paytm">Paytm</option><option value="gpay">Google Pay</option></select></div><div class="field"><label>Name</label><input id="bankHolderInput" class="input" value="${escapeHtml(b.holder)}" /></div><div class="field"><label>Account / UPI</label><input id="bankAccInput" class="input" value="${escapeHtml(b.accountNo)}" /></div><div class="field"><label>IFSC</label><input id="bankIfscInput" class="input" value="${escapeHtml(b.ifsc)}" /></div><button class="btn-primary" onclick="saveBankDetails()">Save</button>`); }
-    function saveBankDetails() { try { currentUser = VeloceBackendBridge.setBankAccount(currentUser.id,{method:document.getElementById("payoutMethodSelect").value,holder:document.getElementById("bankHolderInput").value,accountNo:document.getElementById("bankAccInput").value,ifsc:document.getElementById("bankIfscInput").value}); closeModal(); renderAuthenticatedApp(); showToast("Saved"); } catch (e) { showToast(e.message); } }
-    function openLocationModal() { openModal(`<div class="modal-head"><h3>Location</h3><button class="link-muted" onclick="closeModal()">Close</button></div><div class="field"><input id="locInput" class="input" value="${escapeHtml(currentUser.location)}" /></div><button class="btn-primary" onclick="saveLocation()">Save</button>`); }
-    function saveLocation() { try { currentUser = VeloceBackendBridge.setLocation(currentUser.id,document.getElementById("locInput").value); closeModal(); renderAuthenticatedApp(); } catch (e) { showToast(e.message); } }
-    function openSupportModal() { openModal(`<div class="modal-head"><h3>Support</h3><button class="link-muted" onclick="closeModal()">Close</button></div><p>${escapeHtml(VeloceBackendBridge.ADMIN_EMAIL)}</p>`); }
-    function deleteAccount() { VeloceBackendBridge.deleteUserAccount(currentUser.id); location.reload(); }
-    function renderAdminPanel() {
-      if (!currentUser || currentUser.role!=="admin") return; renderAdminCampaignsList();
-      const cfg=VeloceBackendBridge.getBridgeConfig(); document.getElementById("bridgeUrlInput").value=cfg.url; document.getElementById("bridgeKeyInput").value=cfg.apiKey;
-      const users=VeloceBackendBridge.adminGetAllUsers(currentUser); document.getElementById("adminUserSelect").innerHTML=users.map(u=>`<option value="${escapeHtml(u.id)}">${escapeHtml(u.email)} (${u.coins} · ${escapeHtml(u.referralCode||"-")})</option>`).join("");
+    function openWithdrawModal(){openModal(`<div class="modal-head"><h3>Withdraw</h3><button class="link-muted" onclick="closeModal()">Close</button></div><div class="field"><label>Amount (INR)</label><input id="withdrawAmtInput" class="input" type="number" min="100" value="100" /></div><button class="btn-primary" onclick="submitWithdraw()">Submit</button>`);}
+    function submitWithdraw(){try{currentUser=VeloceBackendBridge.requestWithdraw(currentUser.id,document.getElementById("withdrawAmtInput").value);closeModal();renderAuthenticatedApp();showToast("Submitted");}catch(e){showToast(e.message);}}
+    function openBankModal(){const b=currentUser.bankAccount||{method:"bank",holder:"",accountNo:"",ifsc:""};openModal(`<div class="modal-head"><h3>Payout Method</h3><button class="link-muted" onclick="closeModal()">Close</button></div><div class="field"><label>Method</label><select id="payoutMethodSelect" class="select"><option value="bank">Bank Account</option><option value="upi">UPI</option><option value="phonepe">PhonePe</option><option value="paytm">Paytm</option><option value="gpay">Google Pay</option></select></div><div class="field"><label>Name</label><input id="bankHolderInput" class="input" value="${escapeHtml(b.holder)}" /></div><div class="field"><label>Account / UPI</label><input id="bankAccInput" class="input" value="${escapeHtml(b.accountNo)}" /></div><div class="field"><label>IFSC</label><input id="bankIfscInput" class="input" value="${escapeHtml(b.ifsc)}" /></div><button class="btn-primary" onclick="saveBankDetails()">Save</button>`);}
+    function saveBankDetails(){try{currentUser=VeloceBackendBridge.setBankAccount(currentUser.id,{method:document.getElementById("payoutMethodSelect").value,holder:document.getElementById("bankHolderInput").value,accountNo:document.getElementById("bankAccInput").value,ifsc:document.getElementById("bankIfscInput").value});closeModal();renderAuthenticatedApp();showToast("Saved");}catch(e){showToast(e.message);}}
+    function openLocationModal(){openModal(`<div class="modal-head"><h3>Location</h3><button class="link-muted" onclick="closeModal()">Close</button></div><div class="field"><input id="locInput" class="input" value="${escapeHtml(currentUser.location)}" /></div><button class="btn-primary" onclick="saveLocation()">Save</button>`);}
+    function saveLocation(){try{currentUser=VeloceBackendBridge.setLocation(currentUser.id,document.getElementById("locInput").value);closeModal();renderAuthenticatedApp();}catch(e){showToast(e.message);}}
+    function openSupportModal(){openModal(`<div class="modal-head"><h3>Support</h3><button class="link-muted" onclick="closeModal()">Close</button></div><p>${escapeHtml(VeloceBackendBridge.ADMIN_EMAIL)}</p>`);}
+    function deleteAccount(){VeloceBackendBridge.deleteUserAccount(currentUser.id);location.reload();}
+
+    function renderAdminPanel(){
+      if(!currentUser||currentUser.role!=="admin")return;renderAdminCampaignsList();onCampCategoryChange();
+      const cfg=VeloceBackendBridge.getBridgeConfig();document.getElementById("bridgeUrlInput").value=cfg.url;document.getElementById("bridgeKeyInput").value=cfg.apiKey;
+      const users=VeloceBackendBridge.adminGetAllUsers(currentUser);document.getElementById("adminUserSelect").innerHTML=users.map(u=>`<option value="${escapeHtml(u.id)}">${escapeHtml(u.email)} (${u.coins} · ${escapeHtml(u.referralCode||"-")})</option>`).join("");
       document.getElementById("adminUsersList").innerHTML=users.map(u=>`<div style="padding:6px 0;">${escapeHtml(u.email)} · ${escapeHtml(u.referralCode||"-")} · ${u.coins} coins · lock:${u.boundDeviceId?"ON":"OFF"}</div>`).join("");
-      const payouts=[]; users.forEach(u=>(u.payouts||[]).forEach(p=>payouts.push({...p,userId:u.id,userEmail:u.email})));
+      const payouts=[];users.forEach(u=>(u.payouts||[]).forEach(p=>payouts.push({...p,userId:u.id,userEmail:u.email})));
       document.getElementById("adminPayoutsList").innerHTML=payouts.length?payouts.map(p=>`<div style="padding:8px 0;">₹${p.amountInr} · ${escapeHtml(p.status)} ${p.status==="pending"?`<button class="captcha-refresh" onclick="decidePayout('${p.userId}','${p.id}','approved')">Approve</button><button class="captcha-refresh" onclick="decidePayout('${p.userId}','${p.id}','rejected')">Reject</button>`:""}</div>`).join(""):"No payout requests yet.";
     }
-    function adminResetUserDeviceLock() {
-      try {
-        const uid = document.getElementById("adminUserSelect").value;
-        VeloceBackendBridge.adminResetDeviceLock(currentUser, uid);
-        renderAdminPanel();
-        showToast("Device lock reset");
-      } catch (e) { showToast(e.message); }
-    }
-    function saveBridgeConfig() { try { VeloceBackendBridge.saveBridgeConfig(currentUser,document.getElementById("bridgeUrlInput").value,document.getElementById("bridgeKeyInput").value); renderAdminPanel(); showToast("Saved"); } catch (e) { showToast(e.message); } }
-    async function syncNowToSupabase() { try { const c=await VeloceBackendBridge.syncAllLocalUsersToSupabase(); showToast(`Synced ${c}`); } catch (e) { showToast(e.message); } }
-    async function pullFromSupabase() { try { const c=await VeloceBackendBridge.pullWalletsFromSupabase(); renderAuthenticatedApp(); showToast(`Pulled ${c}`); } catch (e) { showToast(e.message); } }
-    function adminAdjustCoins() { try { VeloceBackendBridge.adminAdjustUserCoins(currentUser,document.getElementById("adminUserSelect").value,parseInt(document.getElementById("adminCoinDelta").value,10),document.getElementById("adminCoinReason").value); renderAuthenticatedApp(); showToast("Updated"); } catch (e) { showToast(e.message); } }
-    function decidePayout(uid,pid,dec) { VeloceBackendBridge.adminDecidePayout(currentUser,uid,pid,dec); renderAuthenticatedApp(); }
-    window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); deferredInstallPrompt=e; document.getElementById("installAppBtn")?.classList.remove("hidden"); });
-    async function installVeloceApp() { if(deferredInstallPrompt){ deferredInstallPrompt.prompt(); await deferredInstallPrompt.userChoice; } }
-    if("serviceWorker" in navigator) window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(()=>{}));
+    function adminResetUserDeviceLock(){try{VeloceBackendBridge.adminResetDeviceLock(currentUser,document.getElementById("adminUserSelect").value);renderAdminPanel();showToast("Device lock reset");}catch(e){showToast(e.message);}}
+    function saveBridgeConfig(){try{VeloceBackendBridge.saveBridgeConfig(currentUser,document.getElementById("bridgeUrlInput").value,document.getElementById("bridgeKeyInput").value);renderAdminPanel();showToast("Saved");}catch(e){showToast(e.message);}}
+    async function syncNowToSupabase(){try{const c=await VeloceBackendBridge.syncAllLocalUsersToSupabase();showToast(`Synced ${c}`);}catch(e){showToast(e.message);}}
+    async function pullFromSupabase(){try{const c=await VeloceBackendBridge.pullWalletsFromSupabase();renderAuthenticatedApp();showToast(`Pulled ${c}`);}catch(e){showToast(e.message);}}
+    function adminAdjustCoins(){try{VeloceBackendBridge.adminAdjustUserCoins(currentUser,document.getElementById("adminUserSelect").value,parseInt(document.getElementById("adminCoinDelta").value,10),document.getElementById("adminCoinReason").value);renderAuthenticatedApp();showToast("Updated");}catch(e){showToast(e.message);}}
+    function decidePayout(uid,pid,dec){VeloceBackendBridge.adminDecidePayout(currentUser,uid,pid,dec);renderAuthenticatedApp();}
+    window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredInstallPrompt=e;document.getElementById("installAppBtn")?.classList.remove("hidden");});
+    async function installVeloceApp(){if(deferredInstallPrompt){deferredInstallPrompt.prompt();await deferredInstallPrompt.userChoice;}}
+    if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 
-    (function veloceAdLinkLocalPatch() {
-      try {
-        const rewardInput = document.getElementById("campRewardInput");
-        if (rewardInput && !document.getElementById("campUrlInput")) {
-          const field = document.createElement("div");
-          field.className = "field";
-          field.innerHTML = '<label>Ad / Target URL (Optional, https://...)</label><input id="campUrlInput" class="input" type="url" placeholder="https://example.com" />';
-          rewardInput.parentElement.insertAdjacentElement("afterend", field);
-        }
-
-        const modBody = document.getElementById("moduleBody");
-        if (modBody) {
-          const obs = new MutationObserver(() => {
-            const title = document.getElementById("moduleTitle")?.textContent?.trim();
-            if (!title || title === "Refer & earn") return;
-            const campaigns = readCampaigns();
-            const active = campaigns.find(c => c && c.category === title && c.is_active === true);
-            const form = modBody.querySelector("form");
-            if (active && active.target_url && /^https?:\/\//i.test(active.target_url) && form && !document.getElementById("veloceOpenAdBtn")) {
-              const linkBtn = document.createElement("a");
-              linkBtn.id = "veloceOpenAdBtn";
-              linkBtn.className = "btn-secondary";
-              linkBtn.style.display = "block";
-              linkBtn.style.textAlign = "center";
-              linkBtn.style.textDecoration = "none";
-              linkBtn.style.marginBottom = "10px";
-              linkBtn.href = active.target_url;
-              linkBtn.target = "_blank";
-              linkBtn.rel = "noopener noreferrer";
-              linkBtn.textContent = "Open Ad Link";
-              form.prepend(linkBtn);
-            }
-          });
-          obs.observe(modBody, { childList: true, subtree: true });
-        }
-      } catch (e) {
-        console.warn("VELOCE ad link patch skipped:", e);
-      }
+    (function veloceAdLinkLocalPatch(){
+      const rewardInput=document.getElementById("campRewardInput");
+      if(rewardInput&&!document.getElementById("campUrlInput")){const f=document.createElement("div");f.className="field";f.innerHTML='<label>Ad / Target URL (Optional, https://...)</label><input id="campUrlInput" class="input" type="url" placeholder="https://example.com" />';rewardInput.parentElement.insertAdjacentElement("afterend",f);}
     })();
 
     (function init(){
-      refreshAuthCaptcha();
-      const params = new URLSearchParams(location.search);
-      const refParam = (params.get("ref") || "").trim().toUpperCase();
-      if (/^VL_\d{4}$/.test(refParam)) {
-        const authRef = document.getElementById("authRefCode");
-        if (authRef) authRef.value = refParam;
-      }
-      const ex = VeloceBackendBridge.getVerifiedSession();
-      if (ex) {
-        currentUser = ex;
-        renderAuthenticatedApp();
-        if (/^VL_\d{4}$/.test(refParam)) {
-          const claimRef = document.getElementById("claimRefInput");
-          if (claimRef && !claimRef.disabled) claimRef.value = refParam;
-        }
-      }
+      refreshAuthCaptcha();onCampCategoryChange();
+      const refParam=(new URLSearchParams(location.search).get("ref")||"").trim().toUpperCase();
+      if(/^VL_\d{4}$/.test(refParam)){const authRef=document.getElementById("authRefCode");if(authRef)authRef.value=refParam;}
+      const ex=VeloceBackendBridge.getVerifiedSession();
+      if(ex){currentUser=ex;renderAuthenticatedApp();if(/^VL_\d{4}$/.test(refParam)){const claimRef=document.getElementById("claimRefInput");if(claimRef&&!claimRef.disabled)claimRef.value=refParam;}}
     })();
   </script>
 </body>
