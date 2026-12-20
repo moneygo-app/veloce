@@ -60,6 +60,9 @@
     .section-title { font-size:18px; font-weight:700; }
     .link-muted { font-size:13px; color:var(--text-secondary); background:none; border:none; cursor:pointer; }
     .empty-box { background:var(--bg-card); border:1px solid var(--border-subtle); border-radius:var(--radius-lg); padding:20px 16px; text-align:center; color:var(--text-secondary); font-size:13px; margin-bottom:12px; }
+    .task-list-box { display:flex; flex-direction:column; gap:8px; margin-bottom:12px; }
+    .task-row-card { background:var(--bg-card); border:1px solid var(--border-subtle); border-radius:var(--radius-lg); padding:12px 14px; display:flex; align-items:center; justify-content:space-between; gap:10px; cursor:pointer; }
+    .task-row-card:hover { background:var(--bg-card-hover); border-color:var(--border-strong); }
     .refer-card { background:var(--bg-card); border:1px solid var(--border-subtle); border-radius:var(--radius-lg); padding:14px 16px; display:flex; align-items:center; justify-content:space-between; gap:12px; cursor:pointer; }
     .refer-left { display:flex; align-items:center; gap:12px; }
     .refer-icon-box { width:44px; height:44px; border-radius:12px; background:var(--bg-elevated); display:flex; align-items:center; justify-content:center; flex-shrink:0; }
@@ -168,7 +171,7 @@
           <div id="homeTasksBox" class="empty-box">No active tasks right now. Check Earn tab or Admin campaigns.</div>
           <div class="refer-card" onclick="openCategoryInterface('Refer & earn')">
             <div class="refer-left"><div class="refer-icon-box"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/></svg></div><div><div class="refer-title">Refer VELOCE</div><div class="refer-desc">Open referral program · No self-referral</div></div></div>
-            <div class="refer-amt">₹1.00</div>
+            <div class="refer-amt">50 coins</div>
           </div>
         </div>
       </section>
@@ -214,7 +217,7 @@
         <div class="page-sub">Publish &amp; control all earn campaigns, polls, users, device locks &amp; payouts</div>
         <div class="card" style="margin-bottom:14px;">
           <div style="font-size:14px;font-weight:700;margin-bottom:10px;">Campaign Manager (All Earn Modules)</div>
-          <div class="field"><label>Category</label><select id="campCategorySelect" class="select" onchange="onCampCategoryChange()"><option value="Poll">Poll (10 coins)</option><option value="Videos">Videos (10 coins)</option><option value="Banner">Banner (10 coins)</option><option value="Survey">Survey (10 coins)</option><option value="Review">Review (10 coins)</option><option value="Download">Download (Admin set)</option><option value="Offers">Offers (10 coins)</option><option value="Refer & earn">Refer &amp; earn (10 coins)</option></select></div>
+          <div class="field"><label>Category</label><select id="campCategorySelect" class="select" onchange="onCampCategoryChange()"><option value="Poll">Poll (10 coins)</option><option value="Videos">Videos (10 coins)</option><option value="Banner">Banner (10 coins)</option><option value="Survey">Survey (10 coins)</option><option value="Review">Review (10 coins)</option><option value="Download">Download (Admin set)</option><option value="Offers">Offers (10 coins)</option><option value="Refer & earn">Refer &amp; earn (50 coins)</option></select></div>
           <div class="field"><label>Title</label><input id="campTitleInput" class="input" type="text" placeholder="Campaign title" /></div>
           <div class="field"><label>Question / Description</label><input id="campDescInput" class="input" type="text" placeholder="Instructions or question" /></div>
           <div class="field"><label>Poll Options (comma separated)</label><input id="campOptionsInput" class="input" type="text" placeholder="Option A, Option B" /></div>
@@ -255,7 +258,7 @@
 
   <script>
     const VeloceBackendBridge = (() => {
-      const ADMIN_EMAIL = "adheeb064@gmail.com", DEFAULT_BRIDGE_URL = "https://cjhpveyectfenlmutooy.supabase.co", COINS_PER_INR = 10, MIN_WITHDRAW_INR = 100, MAX_FAILED_ATTEMPTS = 5, LOCKOUT_MS = 300000, SESSION_TTL_MS = 86400000, REFERRAL_REWARD_COINS = 10;
+      const ADMIN_EMAIL = "adheeb064@gmail.com", DEFAULT_BRIDGE_URL = "https://cjhpveyectfenlmutooy.supabase.co", COINS_PER_INR = 10, MIN_WITHDRAW_INR = 100, MAX_FAILED_ATTEMPTS = 5, LOCKOUT_MS = 300000, SESSION_TTL_MS = 86400000, REFERRAL_REWARD_COINS = 50;
       const KEYS = { users:"veloce_bridge_users_v1", session:"veloce_bridge_session_v1", lockouts:"veloce_bridge_lockouts_v1", bridgeCfg:"veloce_bridge_config_v1", deviceId:"veloce_device_id_v1" };
       const readJson=(k,f)=>{try{const r=localStorage.getItem(k);return r?JSON.parse(r):f;}catch{return f;}};
       const writeJson=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
@@ -327,10 +330,18 @@
     const getLiveNotifications=u=>!u?[]:readCampaigns().filter(c=>c.is_active===true&&!hasClaimedCampaign(c.id,u.id)).map(c=>({category:c.category,title:c.title,detail:`+${c.category==="Download"?c.reward_coins:10} coins live`}));
     function updateNotificationBadge(){const b=document.getElementById("notifBadge");if(!b)return;const items=getLiveNotifications(currentUser);if(items.length>0){b.textContent=String(items.length);b.classList.remove("hidden");}else b.classList.add("hidden");}
 
+    function renderHomeTasks(user){
+      const box=document.getElementById("homeTasksBox");if(!box)return;
+      const activeList=readCampaigns().filter(c=>c&&c.is_active===true&&(!user||!hasClaimedCampaign(c.id,user.id)));
+      if(!activeList.length){box.className="empty-box";box.textContent="No active tasks right now. Check Earn tab or Admin campaigns.";return;}
+      box.className="task-list-box";
+      box.innerHTML=activeList.map(c=>{const coins=c.category==="Download"?Math.max(1,Number(c.reward_coins||10)):10;return `<div class="task-row-card" onclick="openCategoryInterface('${escapeHtml(c.category)}')"><div style="min-width:0;"><div style="font-size:11px;color:var(--accent-gold);font-weight:700;">${escapeHtml(c.category)}</div><div style="font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(c.title)}</div></div><div style="color:#4ade80;font-weight:700;font-size:13px;white-space:nowrap;">+${coins} coins</div></div>`;}).join("");
+    }
+
     function openNotifications(){const items=getLiveNotifications(currentUser);if(!items.length)return openModal(`<div class="modal-head"><h3>Notifications</h3><button class="link-muted" onclick="closeModal()">Close</button></div><div style="text-align:center;padding:24px 8px;color:var(--text-secondary);font-size:13px;">No notifications right now</div>`);openModal(`<div class="modal-head"><h3>Notifications</h3><button class="link-muted" onclick="closeModal()">Close</button></div>${items.map(it=>`<div onclick="closeModal();openCategoryInterface('${escapeHtml(it.category)}');" style="background:var(--bg-elevated);border:1px solid var(--border-subtle);border-radius:12px;padding:12px;margin-bottom:8px;cursor:pointer;"><div style="font-size:11px;color:var(--accent-gold);font-weight:700;">${escapeHtml(it.category)}</div><div style="font-size:14px;font-weight:700;margin-top:2px;">${escapeHtml(it.title)}</div><div style="font-size:12px;color:var(--text-secondary);margin-top:2px;">${escapeHtml(it.detail)}</div></div>`).join("")}`);}
 
     const buildInviteUrl=code=>`${location.origin}${location.pathname}?ref=${encodeURIComponent(code)}`;
-    function shareVeloceInvite(code,url){const text=`Join VELOCE using my referral code ${code} (+10 coins): ${url}`;if(navigator.share)navigator.share({title:"VELOCE Invite",text,url}).catch(()=>{});else window.open(`https://wa.me/?text=${encodeURIComponent(text)}`,"_blank","noopener");}
+    function shareVeloceInvite(code,url){const text=`Join VELOCE using my referral code ${code} (+50 coins): ${url}`;if(navigator.share)navigator.share({title:"VELOCE Invite",text,url}).catch(()=>{});else window.open(`https://wa.me/?text=${encodeURIComponent(text)}`,"_blank","noopener");}
     const copyInviteUrl=code=>{const url=buildInviteUrl(code);navigator.clipboard?.writeText(url).then(()=>showToast("Invite link copied")).catch(()=>showToast(url));};
     function renderInviteShareCardHtml(code){const safeCode=escapeHtml(code||"VL_0000"),inviteUrl=buildInviteUrl(code||"VL_0000"),safeUrl=escapeHtml(inviteUrl);return `<div id="veloceInviteShareCard" class="card" style="margin-top:12px;"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;"><span class="badge badge-ok">ALWAYS ON</span><span style="color:#4ade80;font-weight:700;font-size:12px;">+${VeloceBackendBridge.REFERRAL_REWARD_COINS} coins / invite</span></div><div style="font-size:16px;font-weight:800;margin-bottom:6px;">Invite Friends to VELOCE</div><div style="font-size:12px;color:var(--text-secondary);margin-bottom:10px;">App ID: <strong style="color:#fff;">veloce-pwa</strong> · Code: <strong style="color:#facc15;">${safeCode}</strong></div><div class="field" style="margin-bottom:10px;"><label>Invite URL</label><input id="veloceInviteUrlInput" class="input" type="text" readonly value="${safeUrl}" /></div><div class="mini-row" style="margin-top:0;flex-wrap:wrap;"><button type="button" class="btn-secondary" style="flex:1;" onclick="copyInviteUrl('${safeCode}')">Copy Link</button><button type="button" class="btn-secondary" style="flex:1;" onclick="navigator.clipboard?.writeText('${safeCode}').then(()=>showToast('Code ${safeCode} copied'))">Copy Code</button><button type="button" class="btn-primary" style="flex:1;" onclick="shareVeloceInvite('${safeCode}','${safeUrl}')">Share</button></div></div>`;}
 
@@ -377,12 +388,12 @@
       renderAuthenticatedApp();openCategoryInterface(camp.category);showToast(`+${coins} coins credited!`);
     }
 
-    function onCampCategoryChange(){const cat=document.getElementById("campCategorySelect")?.value,inp=document.getElementById("campRewardInput");if(!inp)return;if(cat==="Download"){inp.readOnly=false;}else{inp.readOnly=true;inp.value="10";}}
+    function onCampCategoryChange(){const cat=document.getElementById("campCategorySelect")?.value,inp=document.getElementById("campRewardInput");if(!inp)return;if(cat==="Download"){inp.readOnly=false;}else{inp.readOnly=true;inp.value=cat==="Refer & earn"?"50":"10";}}
 
     function adminPublishCampaign(){
       if(!currentUser||currentUser.role!=="admin")return showToast("Admin only");
       const category=document.getElementById("campCategorySelect").value,title=(document.getElementById("campTitleInput").value||"").trim(),description=(document.getElementById("campDescInput").value||"").trim(),options=(document.getElementById("campOptionsInput").value||"").split(",").map(s=>s.trim()).filter(Boolean);
-      const reward_coins=category==="Download"?Math.max(1,parseInt(document.getElementById("campRewardInput").value,10)||10):10;
+      const reward_coins=category==="Download"?Math.max(1,parseInt(document.getElementById("campRewardInput").value,10)||10):(category==="Refer & earn"?50:10);
       const rawUrl=(document.getElementById("campUrlInput")?.value||"").trim(),target_url=/^https?:\/\//i.test(rawUrl)?rawUrl:"";
       if(!title||!description)return showToast("Title and description required");
       const updated=readCampaigns().map(c=>c.category===category?{...c,is_active:false}:c);
@@ -394,7 +405,7 @@
     }
 
     function toggleCampaignActive(id,activate){if(!currentUser||currentUser.role!=="admin")return;const target=readCampaigns().find(c=>c.id===id);writeCampaigns(readCampaigns().map(c=>activate&&target&&c.category===target.category?{...c,is_active:c.id===id}:(c.id===id?{...c,is_active:Boolean(activate)}:c)));renderAdminCampaignsList();renderAuthenticatedApp();showToast(activate?"Activated":"Stopped");}
-    function renderAdminCampaignsList(){const el=document.getElementById("adminCampaignsList");if(!el)return;const list=readCampaigns();el.innerHTML=list.length?list.map(c=>`<div style="padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.06);display:flex;justify-content:space-between;align-items:center;gap:8px;"><div><strong>${escapeHtml(c.category)}</strong>: ${escapeHtml(c.title)} <span style="color:var(--text-secondary);">(${c.is_active?"LIVE":"OFF"} · +${c.category==="Download"?c.reward_coins:10}${c.target_url?" · LINK":""})</span></div><button class="captcha-refresh" onclick="toggleCampaignActive('${escapeHtml(c.id)}',${!c.is_active})">${c.is_active?"Stop":"Activate"}</button></div>`).join(""):`<div style="color:var(--text-secondary);">No campaigns yet.</div>`;}
+    function renderAdminCampaignsList(){const el=document.getElementById("adminCampaignsList");if(!el)return;const list=readCampaigns();el.innerHTML=list.length?list.map(c=>`<div style="padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.06);display:flex;justify-content:space-between;align-items:center;gap:8px;"><div><strong>${escapeHtml(c.category)}</strong>: ${escapeHtml(c.title)} <span style="color:var(--text-secondary);">(${c.is_active?"LIVE":"OFF"} · +${c.category==="Download"?c.reward_coins:(c.category==="Refer & earn"?50:10)}${c.target_url?" · LINK":""})</span></div><button class="captcha-refresh" onclick="toggleCampaignActive('${escapeHtml(c.id)}',${!c.is_active})">${c.is_active?"Stop":"Activate"}</button></div>`).join(""):`<div style="color:var(--text-secondary);">No campaigns yet.</div>`;}
 
     const generateNumberCaptcha=(len=6)=>{const a=new Uint32Array(len);crypto.getRandomValues(a);return Array.from(a,n=>String(n%10)).join("");};
     function refreshAuthCaptcha(){currentAuthCaptcha=generateNumberCaptcha(6);const c=document.getElementById("authCaptchaCode"),i=document.getElementById("authCaptchaInput");if(c)c.textContent=currentAuthCaptcha;if(i)i.value="";}
@@ -421,6 +432,7 @@
       document.getElementById("authView").classList.add("hidden");document.getElementById("mainAppView").classList.remove("hidden");startHeroPhotoRotator();
       const isAdmin=currentUser.role==="admin";document.getElementById("nav-admin").classList.toggle("hidden",!isAdmin);document.getElementById("openAdminBtn").classList.toggle("hidden",!isAdmin);
       document.getElementById("roleBadge").textContent=isAdmin?"ADMIN":"MEMBER";document.getElementById("homeCoins").textContent=`${currentUser.coins} coins`;document.getElementById("homeInr").textContent=`≈ ${formatInr(currentUser.coins)}`;
+      renderHomeTasks(currentUser);
       document.getElementById("earnGrid").innerHTML=EARN_CATEGORIES.map(cat=>{
         if(cat.key==="Refer & earn")return `<div class="earn-tile" onclick="openCategoryInterface('Refer & earn')">${cat.svg}<div class="earn-tile-title">Refer &amp; earn</div><div class="earn-tile-status">${currentUser.claimedRef?"Claimed":`+${VeloceBackendBridge.REFERRAL_REWARD_COINS} coins open`}</div></div>`;
         const active=getActiveCampaignForCategory(cat.key),done=active?hasClaimedCampaign(active.id,currentUser.id):false,coins=cat.key==="Download"?(active?.reward_coins||10):10;
