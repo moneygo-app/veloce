@@ -124,6 +124,7 @@
     .badge-admin { background:rgba(250,204,21,0.16); color:var(--accent-gold); }
     .badge-ok { background:rgba(34,197,94,0.15); color:#4ade80; }
     .badge-pend { background:rgba(245,158,11,0.15); color:#fbbf24; }
+    .badge-err { background:rgba(239,68,68,0.16); color:#f87171; }
     .hidden { display:none !important; }
     .mini-row { display:flex; gap:8px; margin-top:8px; }
     .warn-note { font-size:12px; color:#fbbf24; background:rgba(245,158,11,0.1); border:1px solid rgba(245,158,11,0.25); border-radius:10px; padding:9px 11px; margin-bottom:12px; line-height:1.45; }
@@ -134,6 +135,8 @@
     .camp-actions { display:flex; align-items:center; gap:6px; flex-shrink:0; }
     .notif-card { background:var(--bg-card); border:1px solid var(--border-subtle); border-radius:var(--radius-lg); padding:14px; margin-bottom:10px; cursor:pointer; }
     .notif-card:hover { background:var(--bg-card-hover); border-color:var(--border-strong); }
+    .notif-alert-banner { background:rgba(250,204,21,0.08); border:1px solid rgba(250,204,21,0.28); border-radius:14px; padding:12px 14px; margin-bottom:12px; font-size:13px; }
+    .filter-bar { display:flex; gap:8px; margin-bottom:10px; flex-wrap:wrap; }
   </style>
 </head>
 <body>
@@ -285,7 +288,21 @@
         <div class="section-title" style="margin-bottom:10px;">Payout method</div>
         <div class="method-row"><div><div id="payoutMethodLabel" style="font-size:15px;font-weight:700;">Payout method</div><div id="bankSummary" style="font-size:12px;color:var(--text-secondary);">Not added yet</div></div><button class="add-link" onclick="openBankModal()">Add</button></div>
         <div class="auth-tabs" style="margin-bottom:12px;"><button id="walletTabActivity" class="auth-tab active" onclick="switchWalletTab('activity')">Activity</button><button id="walletTabPayouts" class="auth-tab" onclick="switchWalletTab('payouts')">Payouts</button></div>
-        <div class="card"><div id="activityList"></div><div id="payoutHistoryList" class="hidden"></div></div>
+        <div class="card">
+          <div class="filter-bar">
+            <input id="walletSearchInput" class="input" style="flex:1;padding:9px 12px;font-size:13px;" type="text" placeholder="Search activity / payout..." oninput="renderWalletLists()" />
+            <select id="walletFilterSelect" class="select" style="width:128px;padding:9px 10px;font-size:13px;" onchange="renderWalletLists()">
+              <option value="all">All</option>
+              <option value="credit">Credits (+)</option>
+              <option value="debit">Debits (-)</option>
+              <option value="pending">Pending</option>
+              <option value="approved">Approved</option>
+              <option value="rejected">Rejected</option>
+            </select>
+          </div>
+          <div id="activityList"></div>
+          <div id="payoutHistoryList" class="hidden"></div>
+        </div>
       </section>
 
       <section id="tab-profile" class="page-pad hidden">
@@ -327,6 +344,10 @@
           <div class="field"><label>Question / Description</label><input id="campDescInput" class="input" type="text" placeholder="Instructions or question" /></div>
           <div class="field"><label>Poll Options (comma separated)</label><input id="campOptionsInput" class="input" type="text" placeholder="Option A, Option B" /></div>
           <div class="field"><label id="campRewardLabel">Reward Coins (Fixed 10 except Download)</label><input id="campRewardInput" class="input" type="number" value="10" min="1" readonly /></div>
+          <div class="withdraw-grid-2" style="margin-bottom:12px;">
+            <div class="field" style="margin-bottom:0;"><label>Expiry Date (Optional)</label><input id="campExpiryInput" class="input" type="datetime-local" /></div>
+            <div class="field" style="margin-bottom:0;"><label>Max Claims (Optional)</label><input id="campMaxClaimsInput" class="input" type="number" min="1" placeholder="Unlimited" /></div>
+          </div>
           <button class="btn-primary" onclick="adminPublishCampaign()">Publish Live Campaign</button>
           <div id="adminCampaignsList" style="margin-top:12px;font-size:12px;"></div>
         </div>
@@ -350,7 +371,17 @@
           <div class="mini-row"><button class="btn-secondary" onclick="adminResetUserDeviceLock()">Reset Selected User Device Lock</button></div>
         </div>
         <div class="card" style="margin-bottom:14px;"><div style="font-size:14px;font-weight:700;margin-bottom:10px;">Payout Requests</div><div id="adminPayoutsList" style="font-size:13px;color:var(--text-secondary);">No payout requests yet.</div></div>
-        <div class="card"><div style="font-size:14px;font-weight:700;margin-bottom:10px;">Registered Users</div><div id="adminUsersList" style="font-size:12px;"></div></div>
+        <div class="card" style="margin-bottom:14px;"><div style="font-size:14px;font-weight:700;margin-bottom:10px;">Registered Users</div><div id="adminUsersList" style="font-size:12px;"></div></div>
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
+            <div style="font-size:14px;font-weight:700;">Audit Log &amp; Export</div>
+            <div style="display:flex;gap:6px;">
+              <button type="button" class="captcha-refresh" onclick="exportAuditData('csv')">CSV</button>
+              <button type="button" class="captcha-refresh" onclick="exportAuditData('json')">JSON</button>
+            </div>
+          </div>
+          <div id="adminAuditLogList" style="font-size:12px;color:var(--text-secondary);">No audit entries yet.</div>
+        </div>
       </section>
 
       <nav class="bottom-nav">
@@ -414,6 +445,10 @@
     const SUPPORT_EMAIL="veloce.support.help@gmail.com";
     const VELOCE_CAMPAIGNS_KEY="veloce_admin_campaigns_v1",VELOCE_CLAIMS_KEY="veloce_campaign_claims_v1",VELOCE_TASK_PROGRESS_KEY="veloce_task_progress_v1",PHOTO_USAGE_KEY="veloce_hero_photo_usage_v1",PHOTO_ROTATE_INTERVAL_MS=1200000;
     const DAILY_CHECKIN_KEY="veloce_daily_checkin_v1",DAILY_CHECKIN_AD_KEY="veloce_daily_checkin_ad_v1",DAILY_CHECKIN_COINS=10;
+    const AD_COOLDOWN_SEC=15;
+    const readNotifState=()=>currentUser?.notifState||{readIds:[],clearedAt:0};
+    const writeNotifState=st=>{if(!currentUser)return;const users=JSON.parse(localStorage.getItem("veloce_bridge_users_v1")||"[]");const i=users.findIndex(u=>u.id===currentUser.id);if(i===-1)return;users[i]={...users[i],notifState:st};localStorage.setItem("veloce_bridge_users_v1",JSON.stringify(users));currentUser=users[i];};
+    const pushAuditLog=(action,detail)=>{if(!currentUser||currentUser.role!=="admin")return;const users=JSON.parse(localStorage.getItem("veloce_bridge_users_v1")||"[]");const i=users.findIndex(u=>u.id===currentUser.id);if(i===-1)return;const logs=[{ts:new Date().toISOString(),action:String(action).slice(0,50),detail:String(detail).slice(0,120)},...(users[i].auditLogs||[])].slice(0,40);users[i]={...users[i],auditLogs:logs};localStorage.setItem("veloce_bridge_users_v1",JSON.stringify(users));currentUser=users[i];};
     const HERO_PHOTOS=["https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=900&q=80","https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=900&q=80","https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=900&q=80"];
     const EARN_CATEGORIES=[
       {key:"Videos",svg:`<svg width="34" height="34" viewBox="0 0 36 36" fill="none"><rect x="4" y="8" width="28" height="20" rx="5" fill="#27272a" stroke="#a1a1aa" stroke-width="1.6"/><polygon points="15,13 23,18 15,23" fill="#facc15"/></svg>`},
@@ -447,6 +482,7 @@
       const raw=(document.getElementById("adminCheckinAdUrl")?.value||"").trim();
       if(raw&&!/^https?:\/\//i.test(raw))return showToast("Enter valid https:// URL");
       localStorage.setItem(DAILY_CHECKIN_AD_KEY,raw);
+      pushAuditLog("CHECKIN_AD",raw||"cleared");
       showToast(raw?"Daily Check-in Ad saved":"Daily Check-in Ad cleared");
     }
 
@@ -458,23 +494,62 @@
     const writeProgress=p=>localStorage.setItem(VELOCE_TASK_PROGRESS_KEY,JSON.stringify(p));
     const progressKey=(uid,cid)=>`${uid}_${cid}`;
     const isTaskVisited=(uid,cid)=>Boolean(readProgress()[progressKey(uid,cid)]);
-    function markTaskVisited(uid,cid){const p=readProgress();p[progressKey(uid,cid)]=Date.now();writeProgress(p);const btn=document.getElementById("veloceClaimBtn");if(btn){btn.disabled=false;btn.style.opacity="1";btn.textContent=btn.dataset.label||"Complete & Claim";}const hint=document.getElementById("veloceTaskHint");if(hint)hint.textContent="Task opened. Now you can claim your coins.";}
+    let cooldownInterval=null;
+    function markTaskVisited(uid,cid){
+      const p=readProgress();
+      const startedAt=Date.now();
+      p[progressKey(uid,cid)]=startedAt;
+      writeProgress(p);
+      startTaskCooldownTimer(cid,startedAt);
+    }
+    function getRemainingCooldown(cid){
+      if(!currentUser)return 0;
+      const startedAt=Number(readProgress()[progressKey(currentUser.id,cid)]||0);
+      if(!startedAt)return 0;
+      return Math.max(0,AD_COOLDOWN_SEC-Math.floor((Date.now()-startedAt)/1000));
+    }
+    function startTaskCooldownTimer(cid,startedAt){
+      if(cooldownInterval){clearInterval(cooldownInterval);cooldownInterval=null;}
+      const tick=()=>{
+        const rem=Math.max(0,AD_COOLDOWN_SEC-Math.floor((Date.now()-startedAt)/1000));
+        const btn=document.getElementById("veloceClaimBtn");
+        const hint=document.getElementById("veloceTaskHint");
+        if(rem>0){
+          if(btn){btn.disabled=true;btn.style.opacity="0.55";btn.textContent=`Wait ${rem}s to Claim`;}
+          if(hint)hint.textContent=`Ad cooldown active: ${rem}s remaining.`;
+        }else{
+          if(btn){btn.disabled=false;btn.style.opacity="1";btn.textContent=btn.dataset.label||"Complete & Claim";}
+          if(hint)hint.textContent="Cooldown complete. Ready to claim.";
+          clearInterval(cooldownInterval);cooldownInterval=null;
+        }
+      };
+      tick();
+      cooldownInterval=setInterval(tick,500);
+    }
 
-    const getActiveCampaignForCategory=cat=>readCampaigns().find(c=>c&&c.category===cat&&c.is_active===true)||null;
+    const isCampaignExpired=c=>Boolean(c?.expires_at&&Date.now()>Date.parse(c.expires_at));
+    const getCampaignClaimCount=cid=>readClaims().filter(cl=>cl.campaign_id===cid).length;
+    const isCampaignCapReached=c=>Boolean(c?.max_claims&&getCampaignClaimCount(c.id)>=Number(c.max_claims));
+    const getActiveCampaignForCategory=cat=>readCampaigns().find(c=>c&&c.category===cat&&c.is_active===true&&!isCampaignExpired(c)&&!isCampaignCapReached(c))||null;
     const hasClaimedCampaign=(cid,uid)=>readClaims().some(cl=>cl.campaign_id===cid&&cl.user_id===uid);
     const getLiveNotifications=u=>{
       if(!u)return[];
+      const st=u.notifState||{readIds:[],clearedAt:0};
+      const readSet=new Set(st.readIds||[]);
       const list=[];
-      if(!hasClaimedDailyCheckin(u.id))list.push({category:"Daily Check-in",title:"Daily check-in available",detail:`+${DAILY_CHECKIN_COINS} coins today`,isCheckin:true});
-      readCampaigns().filter(c=>c.is_active===true&&!hasClaimedCampaign(c.id,u.id)).forEach(c=>list.push({category:c.category,title:c.title,detail:`+${c.category==="Download"?c.reward_coins:10} coins live`,isCheckin:false}));
+      if(!hasClaimedDailyCheckin(u.id)){const id=`checkin_${todayKey()}`;list.push({id,category:"Daily Check-in",title:"Daily check-in available",detail:`+${DAILY_CHECKIN_COINS} coins today`,isCheckin:true,unread:!readSet.has(id)});}
+      readCampaigns().filter(c=>c.is_active===true&&!isCampaignExpired(c)&&!isCampaignCapReached(c)&&!hasClaimedCampaign(c.id,u.id)).forEach(c=>{const id=`camp_${c.id}`;list.push({id,category:c.category,title:c.title,detail:`+${c.category==="Download"?c.reward_coins:10} coins live`,isCheckin:false,unread:!readSet.has(id)});});
+      (u.payouts||[]).filter(p=>p.status==="approved"||p.status==="rejected").slice(0,3).forEach(p=>{const id=`po_${p.id}_${p.status}`;const ts=Date.parse(p.createdAt||0)||0;if(ts>(st.clearedAt||0)){list.push({id,category:"Payout Status",title:`Withdrawal ${p.status.toUpperCase()} (₹${Number(p.amountInr||0).toFixed(2)})`,detail:p.status==="approved"?"Amount credited to your payout method":"Coins refunded to balance",isCheckin:false,unread:!readSet.has(id)});}});
       return list;
     };
-    function updateNotificationBadge(){const b=document.getElementById("notifBadge");if(!b)return;const items=getLiveNotifications(currentUser);if(items.length>0){b.textContent=String(items.length);b.classList.remove("hidden");}else b.classList.add("hidden");}
+    function updateNotificationBadge(){const b=document.getElementById("notifBadge");if(!b)return;const count=getLiveNotifications(currentUser).filter(x=>x.unread).length;if(count>0){b.textContent=String(count);b.classList.remove("hidden");}else b.classList.add("hidden");}
+    function markAllNotificationsRead(){const items=getLiveNotifications(currentUser);const st=readNotifState();writeNotifState({...st,readIds:Array.from(new Set([...(st.readIds||[]),...items.map(x=>x.id)]))});renderNotificationsPage();updateNotificationBadge();showToast("Marked as read");}
+    function clearAllNotifications(){const items=getLiveNotifications(currentUser);const st=readNotifState();writeNotifState({readIds:Array.from(new Set([...(st.readIds||[]),...items.map(x=>x.id)])),clearedAt:Date.now()});renderNotificationsPage();updateNotificationBadge();showToast("Notifications cleared");}
 
     function renderHomeTasks(user){
       const box=document.getElementById("homeTasksBox");if(!box)return;
       const canCheckin=user&&!hasClaimedDailyCheckin(user.id);
-      const activeList=readCampaigns().filter(c=>c&&c.is_active===true&&(!user||!hasClaimedCampaign(c.id,user.id)));
+      const activeList=readCampaigns().filter(c=>c&&c.is_active===true&&!isCampaignExpired(c)&&!isCampaignCapReached(c)&&(!user||!hasClaimedCampaign(c.id,user.id)));
       const parts=[];
       if(canCheckin){
         parts.push(`<div class="checkin-card" onclick="claimDailyCheckin()"><div><div style="font-size:11px;color:var(--accent-gold);font-weight:700;">DAILY CHECK-IN</div><div style="font-size:15px;font-weight:700;margin-top:2px;">Claim today's check-in</div></div><div style="color:#4ade80;font-weight:800;font-size:14px;white-space:nowrap;">+10 coins</div></div>`);
@@ -488,12 +563,15 @@
     function renderNotificationsPage(){
       const body=document.getElementById("notificationsBody");
       if(!body)return;
+      const latestDecided=(currentUser?.payouts||[]).find(p=>p.status==="approved"||p.status==="rejected");
+      const alertHtml=latestDecided?`<div class="notif-alert-banner"><strong>Payout Alert:</strong> Last request of ₹${Number(latestDecided.amountInr||0).toFixed(2)} is <span class="badge ${latestDecided.status==="approved"?"badge-ok":"badge-err"}">${escapeHtml(latestDecided.status.toUpperCase())}</span></div>`:"";
       const items=getLiveNotifications(currentUser);
+      const actionsHtml=`<div class="filter-bar"><button type="button" class="btn-secondary" style="flex:1;" onclick="markAllNotificationsRead()">Mark all read</button><button type="button" class="btn-danger-outline" style="flex:1;padding:11px 14px;font-size:13px;" onclick="clearAllNotifications()">Clear all</button></div>`;
       if(!items.length){
-        body.innerHTML=`<div class="state-hero-card"><div style="font-size:18px;font-weight:800;margin-bottom:6px;">No notifications right now</div><div style="font-size:13px;color:var(--text-secondary);">You are all caught up.</div></div>`;
+        body.innerHTML=`${alertHtml}${actionsHtml}<div class="state-hero-card"><div style="font-size:18px;font-weight:800;margin-bottom:6px;">No notifications right now</div><div style="font-size:13px;color:var(--text-secondary);">You are all caught up.</div></div>`;
         return;
       }
-      body.innerHTML=items.map(it=>`<div class="notif-card" onclick="${it.isCheckin?"claimDailyCheckin()":`openCategoryInterface('${escapeHtml(it.category)}')`};"><div style="font-size:11px;color:var(--accent-gold);font-weight:700;">${escapeHtml(it.category)}</div><div style="font-size:15px;font-weight:700;margin-top:4px;">${escapeHtml(it.title)}</div><div style="font-size:12px;color:var(--text-secondary);margin-top:4px;">${escapeHtml(it.detail)}</div></div>`).join("");
+      body.innerHTML=`${alertHtml}${actionsHtml}`+items.map(it=>`<div class="notif-card" style="${it.unread?"border-color:rgba(250,204,21,0.35);":"opacity:0.72;"}" onclick="${it.isCheckin?"claimDailyCheckin()":(it.category==="Payout Status"?"navigateTab('wallet')":`openCategoryInterface('${escapeHtml(it.category)}')`)};"><div style="display:flex;justify-content:space-between;align-items:center;"><span style="font-size:11px;color:var(--accent-gold);font-weight:700;">${escapeHtml(it.category)}</span><span class="badge ${it.unread?"badge-admin":"badge-ok"}">${it.unread?"NEW":"READ"}</span></div><div style="font-size:15px;font-weight:700;margin-top:4px;">${escapeHtml(it.title)}</div><div style="font-size:12px;color:var(--text-secondary);margin-top:4px;">${escapeHtml(it.detail)}</div></div>`).join("");
     }
 
     function openNotifications(){
@@ -507,6 +585,7 @@
     function renderInviteShareCardHtml(code){const safeCode=escapeHtml(code||"VL_0000"),inviteUrl=buildInviteUrl(code||"VL_0000"),safeUrl=escapeHtml(inviteUrl);return `<div id="veloceInviteShareCard" class="card" style="margin-top:12px;"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;"><span class="badge badge-ok">ALWAYS ON</span><span style="color:#4ade80;font-weight:700;font-size:12px;">+${VeloceBackendBridge.REFERRAL_REWARD_COINS} coins / invite</span></div><div style="font-size:16px;font-weight:800;margin-bottom:6px;">Invite Friends to VELOCE</div><div style="font-size:12px;color:var(--text-secondary);margin-bottom:10px;">App ID: <strong style="color:#fff;">veloce-pwa</strong> · Code: <strong style="color:#facc15;">${safeCode}</strong></div><div class="field" style="margin-bottom:10px;"><label>Invite URL</label><input id="veloceInviteUrlInput" class="input" type="text" readonly value="${safeUrl}" /></div><div class="mini-row" style="margin-top:0;flex-wrap:wrap;"><button type="button" class="btn-secondary" style="flex:1;" onclick="copyInviteUrl('${safeCode}')">Copy Link</button><button type="button" class="btn-secondary" style="flex:1;" onclick="navigator.clipboard?.writeText('${safeCode}').then(()=>showToast('Code ${safeCode} copied'))">Copy Code</button><button type="button" class="btn-primary" style="flex:1;" onclick="shareVeloceInvite('${safeCode}','${safeUrl}')">Share</button></div></div>`;}
 
     function openCategoryInterface(category){
+      if(cooldownInterval){clearInterval(cooldownInterval);cooldownInterval=null;}
       document.getElementById("moduleTitle").textContent=category;
       const body=document.getElementById("moduleBody");
       if(category==="Refer & earn"){
@@ -520,14 +599,17 @@
       const coins=category==="Download"?Math.max(1,Number(camp.reward_coins||10)):10;
       const hasUrl=Boolean(camp.target_url&&/^https?:\/\//i.test(camp.target_url));
       const visited=!hasUrl||(currentUser&&isTaskVisited(currentUser.id,camp.id));
-      const linkBtn=hasUrl?`<a class="btn-secondary" style="display:block;text-align:center;text-decoration:none;margin-bottom:10px;" href="${escapeHtml(camp.target_url)}" target="_blank" rel="noopener noreferrer" onclick="markTaskVisited('${escapeHtml(currentUser?.id||"")}','${escapeHtml(camp.id)}')">Open Task / Ad Link</a>`:"";
-      const hint=!visited?`<div id="veloceTaskHint" style="font-size:12px;color:#fbbf24;margin-bottom:10px;">Open the link first to unlock claim.</div>`:`<div id="veloceTaskHint" style="font-size:12px;color:#4ade80;margin-bottom:10px;">Ready to claim.</div>`;
-      const btnAttr=visited?"":`disabled style="opacity:0.55;"`;
+      const remCd=hasUrl&&visited?getRemainingCooldown(camp.id):0;
+      const ready=!hasUrl||(visited&&remCd===0);
+      const linkBtn=hasUrl?`<a class="btn-secondary" style="display:block;text-align:center;text-decoration:none;margin-bottom:10px;" href="${escapeHtml(camp.target_url)}" target="_blank" rel="noopener noreferrer" onclick="markTaskVisited('${escapeHtml(currentUser?.id||"")}','${escapeHtml(camp.id)}')">Open Task / Ad Link (${AD_COOLDOWN_SEC}s timer)</a>`:"";
+      const hint=!visited?`<div id="veloceTaskHint" style="font-size:12px;color:#fbbf24;margin-bottom:10px;">Open the link first (${AD_COOLDOWN_SEC}s cooldown).</div>`:(remCd>0?`<div id="veloceTaskHint" style="font-size:12px;color:#fbbf24;margin-bottom:10px;">Ad cooldown active: ${remCd}s remaining.</div>`:`<div id="veloceTaskHint" style="font-size:12px;color:#4ade80;margin-bottom:10px;">Ready to claim.</div>`);
+      const btnAttr=ready?"":`disabled style="opacity:0.55;"`;
       if(category==="Poll"&&Array.isArray(camp.options)&&camp.options.length>=2){
-        body.innerHTML=`<div class="card"><div style="display:flex;justify-content:space-between;margin-bottom:8px;"><span class="badge badge-admin">LIVE POLL</span><span style="color:#4ade80;font-weight:700;">+${coins} coins</span></div><div style="font-size:18px;font-weight:800;margin-bottom:6px;">${escapeHtml(camp.title)}</div><div style="font-size:13px;color:var(--text-secondary);margin-bottom:12px;">${escapeHtml(camp.description)}</div><form onsubmit="submitCampaignClaim(event,'${escapeHtml(camp.id)}',true)">${linkBtn}${camp.options.map((o,i)=>`<label class="poll-option-card ${i===0?"selected":""}" onclick="document.querySelectorAll('.poll-option-card').forEach(x=>x.classList.remove('selected'));this.classList.add('selected');"><input type="radio" name="campPollOpt" value="${escapeHtml(o)}" ${i===0?"checked":""}/><span>${escapeHtml(o)}</span></label>`).join("")}${hint}<button id="veloceClaimBtn" data-label="Submit Poll &amp; Claim +${coins} Coins" type="submit" class="btn-primary" ${btnAttr}>${visited?`Submit Poll &amp; Claim +${coins} Coins`:"Open Task First"}</button></form></div>`;
+        body.innerHTML=`<div class="card"><div style="display:flex;justify-content:space-between;margin-bottom:8px;"><span class="badge badge-admin">LIVE POLL</span><span style="color:#4ade80;font-weight:700;">+${coins} coins</span></div><div style="font-size:18px;font-weight:800;margin-bottom:6px;">${escapeHtml(camp.title)}</div><div style="font-size:13px;color:var(--text-secondary);margin-bottom:12px;">${escapeHtml(camp.description)}</div><form onsubmit="submitCampaignClaim(event,'${escapeHtml(camp.id)}',true)">${linkBtn}${camp.options.map((o,i)=>`<label class="poll-option-card ${i===0?"selected":""}" onclick="document.querySelectorAll('.poll-option-card').forEach(x=>x.classList.remove('selected'));this.classList.add('selected');"><input type="radio" name="campPollOpt" value="${escapeHtml(o)}" ${i===0?"checked":""}/><span>${escapeHtml(o)}</span></label>`).join("")}${hint}<button id="veloceClaimBtn" data-label="Submit Poll &amp; Claim +${coins} Coins" type="submit" class="btn-primary" ${btnAttr}>${ready?`Submit Poll &amp; Claim +${coins} Coins`:(!visited?"Open Task First":`Wait ${remCd}s to Claim`)}</button></form></div>`;
       }else{
-        body.innerHTML=`<div class="card"><div style="display:flex;justify-content:space-between;margin-bottom:8px;"><span class="badge badge-ok">LIVE</span><span style="color:#4ade80;font-weight:700;">+${coins} coins</span></div><div style="font-size:18px;font-weight:800;margin-bottom:6px;">${escapeHtml(camp.title)}</div><div style="font-size:13px;color:var(--text-secondary);margin-bottom:14px;">${escapeHtml(camp.description)}</div><form onsubmit="submitCampaignClaim(event,'${escapeHtml(camp.id)}',false)">${linkBtn}${hint}<button id="veloceClaimBtn" data-label="Complete &amp; Claim +${coins} Coins" type="submit" class="btn-primary" ${btnAttr}>${visited?`Complete &amp; Claim +${coins} Coins`:"Open Task First"}</button></form></div>`;
+        body.innerHTML=`<div class="card"><div style="display:flex;justify-content:space-between;margin-bottom:8px;"><span class="badge badge-ok">LIVE</span><span style="color:#4ade80;font-weight:700;">+${coins} coins</span></div><div style="font-size:18px;font-weight:800;margin-bottom:6px;">${escapeHtml(camp.title)}</div><div style="font-size:13px;color:var(--text-secondary);margin-bottom:14px;">${escapeHtml(camp.description)}</div><form onsubmit="submitCampaignClaim(event,'${escapeHtml(camp.id)}',false)">${linkBtn}${hint}<button id="veloceClaimBtn" data-label="Complete &amp; Claim +${coins} Coins" type="submit" class="btn-primary" ${btnAttr}>${ready?`Complete &amp; Claim +${coins} Coins`:(!visited?"Open Task First":`Wait ${remCd}s to Claim`)}</button></form></div>`;
       }
+      if(hasUrl&&visited&&remCd>0){const startedAt=Number(readProgress()[progressKey(currentUser.id,camp.id)]||Date.now());startTaskCooldownTimer(camp.id,startedAt);}
       navigateTab("module");
     }
 
@@ -538,10 +620,11 @@
     function submitCampaignClaim(e,campaignId,isPoll){
       e.preventDefault();if(!currentUser)return;
       const camp=readCampaigns().find(c=>c.id===campaignId&&c.is_active===true);
-      if(!camp)return showToast("Not available right now");
+      if(!camp||isCampaignExpired(camp)||isCampaignCapReached(camp))return showToast("Not available right now");
       if(hasClaimedCampaign(camp.id,currentUser.id))return showToast("Already completed");
       const hasUrl=Boolean(camp.target_url&&/^https?:\/\//i.test(camp.target_url));
       if(hasUrl&&!isTaskVisited(currentUser.id,camp.id))return showToast("Open the task link first!");
+      if(hasUrl&&getRemainingCooldown(camp.id)>0)return showToast(`Wait ${getRemainingCooldown(camp.id)}s cooldown`);
       if(isPoll&&!document.querySelector('input[name="campPollOpt"]:checked'))return showToast("Select an option");
       const coins=camp.category==="Download"?Math.max(1,Number(camp.reward_coins||10)):10;
       writeClaims([...readClaims(),{campaign_id:camp.id,user_id:currentUser.id,at:new Date().toISOString()}]);
@@ -556,18 +639,24 @@
       const category=document.getElementById("campCategorySelect").value,title=(document.getElementById("campTitleInput").value||"").trim(),description=(document.getElementById("campDescInput").value||"").trim(),options=(document.getElementById("campOptionsInput").value||"").split(",").map(s=>s.trim()).filter(Boolean);
       const reward_coins=category==="Download"?Math.max(1,parseInt(document.getElementById("campRewardInput").value,10)||10):(category==="Refer & earn"?50:10);
       const rawUrl=(document.getElementById("campUrlInput")?.value||"").trim(),target_url=/^https?:\/\//i.test(rawUrl)?rawUrl:"";
+      const expires_at=(document.getElementById("campExpiryInput")?.value||"").trim()||null;
+      const maxRaw=parseInt(document.getElementById("campMaxClaimsInput")?.value||"",10);
+      const max_claims=Number.isFinite(maxRaw)&&maxRaw>0?maxRaw:null;
       if(!title||!description)return showToast("Title and description required");
       const updated=readCampaigns().map(c=>c.category===category?{...c,is_active:false}:c);
-      updated.unshift({id:"camp_"+Date.now(),category,title,description,options,reward_coins,target_url,is_active:true});
+      updated.unshift({id:"camp_"+Date.now(),category,title,description,options,reward_coins,target_url,expires_at,max_claims,is_active:true});
       writeCampaigns(updated);
+      pushAuditLog("CAMPAIGN_PUBLISH",`${category}: ${title}`);
       document.getElementById("campTitleInput").value="";document.getElementById("campDescInput").value="";document.getElementById("campOptionsInput").value="";
       if(document.getElementById("campUrlInput"))document.getElementById("campUrlInput").value="";
+      if(document.getElementById("campExpiryInput"))document.getElementById("campExpiryInput").value="";
+      if(document.getElementById("campMaxClaimsInput"))document.getElementById("campMaxClaimsInput").value="";
       renderAdminCampaignsList();renderAuthenticatedApp();showToast(`${category} published live!`);
     }
 
-    function toggleCampaignActive(id,activate){if(!currentUser||currentUser.role!=="admin")return;const target=readCampaigns().find(c=>c.id===id);writeCampaigns(readCampaigns().map(c=>activate&&target&&c.category===target.category?{...c,is_active:c.id===id}:(c.id===id?{...c,is_active:Boolean(activate)}:c)));renderAdminCampaignsList();renderAuthenticatedApp();showToast(activate?"Activated":"Stopped");}
-    function deleteCampaign(id){if(!currentUser||currentUser.role!=="admin")return;writeCampaigns(readCampaigns().filter(c=>c.id!==id));renderAdminCampaignsList();renderAuthenticatedApp();showToast("Campaign deleted");}
-    function renderAdminCampaignsList(){const el=document.getElementById("adminCampaignsList");if(!el)return;const list=readCampaigns();el.innerHTML=list.length?list.map(c=>`<div class="camp-item-row"><div style="min-width:0;"><strong>${escapeHtml(c.category)}</strong>: ${escapeHtml(c.title)} <span style="color:var(--text-secondary);">(${c.is_active?"LIVE":"OFF"} · +${c.category==="Download"?c.reward_coins:(c.category==="Refer & earn"?50:10)}${c.target_url?" · LINK":""})</span></div><div class="camp-actions"><button class="captcha-refresh" onclick="toggleCampaignActive('${escapeHtml(c.id)}',${!c.is_active})">${c.is_active?"Stop":"Activate"}</button><button class="btn-delete-mini" onclick="deleteCampaign('${escapeHtml(c.id)}')">Delete</button></div></div>`).join(""):`<div style="color:var(--text-secondary);">No campaigns yet.</div>`;}
+    function toggleCampaignActive(id,activate){if(!currentUser||currentUser.role!=="admin")return;const target=readCampaigns().find(c=>c.id===id);writeCampaigns(readCampaigns().map(c=>activate&&target&&c.category===target.category?{...c,is_active:c.id===id}:(c.id===id?{...c,is_active:Boolean(activate)}:c)));pushAuditLog("CAMPAIGN_TOGGLE",`${id} -> ${activate?"LIVE":"OFF"}`);renderAdminCampaignsList();renderAuthenticatedApp();showToast(activate?"Activated":"Stopped");}
+    function deleteCampaign(id){if(!currentUser||currentUser.role!=="admin")return;writeCampaigns(readCampaigns().filter(c=>c.id!==id));pushAuditLog("CAMPAIGN_DELETE",id);renderAdminCampaignsList();renderAuthenticatedApp();showToast("Campaign deleted");}
+    function renderAdminCampaignsList(){const el=document.getElementById("adminCampaignsList");if(!el)return;const list=readCampaigns();el.innerHTML=list.length?list.map(c=>{const exp=isCampaignExpired(c);const cap=isCampaignCapReached(c);const claimsCnt=getCampaignClaimCount(c.id);const st=exp?"EXPIRED":(cap?"CAP FULL":(c.is_active?"LIVE":"OFF"));return `<div class="camp-item-row"><div style="min-width:0;"><strong>${escapeHtml(c.category)}</strong>: ${escapeHtml(c.title)} <span style="color:var(--text-secondary);">(${st} · +${c.category==="Download"?c.reward_coins:(c.category==="Refer & earn"?50:10)}${c.max_claims?` · ${claimsCnt}/${c.max_claims}`:""}${c.expires_at?` · exp ${escapeHtml(c.expires_at.slice(0,10))}`:""}${c.target_url?" · LINK":""})</span></div><div class="camp-actions"><button class="captcha-refresh" onclick="toggleCampaignActive('${escapeHtml(c.id)}',${!c.is_active})">${c.is_active?"Stop":"Activate"}</button><button class="btn-delete-mini" onclick="deleteCampaign('${escapeHtml(c.id)}')">Delete</button></div></div>`;}).join(""):`<div style="color:var(--text-secondary);">No campaigns yet.</div>`;}
 
     const generateNumberCaptcha=(len=6)=>{const a=new Uint32Array(len);crypto.getRandomValues(a);return Array.from(a,n=>String(n%10)).join("");};
     function refreshAuthCaptcha(){currentAuthCaptcha=generateNumberCaptcha(6);const c=document.getElementById("authCaptchaCode"),i=document.getElementById("authCaptchaInput");if(c)c.textContent=currentAuthCaptcha;if(i)i.value="";}
@@ -610,6 +699,25 @@
       document.getElementById("payoutHistoryList")?.classList.toggle("hidden",isAct);
     }
 
+    function renderWalletLists(){
+      if(!currentUser)return;
+      const q=(document.getElementById("walletSearchInput")?.value||"").trim().toLowerCase();
+      const f=document.getElementById("walletFilterSelect")?.value||"all";
+      const acts=(currentUser.activity||[]).filter(item=>{
+        if(f==="credit"&&item.deltaCoins<0)return false;
+        if(f==="debit"&&item.deltaCoins>=0)return false;
+        if(q&&!String(item.title||"").toLowerCase().includes(q)&&!String(item.dateLabel||"").toLowerCase().includes(q))return false;
+        return true;
+      });
+      document.getElementById("activityList").innerHTML=acts.map(item=>`<div class="activity-item"><div><div class="activity-title">${escapeHtml(item.title)}</div><div class="activity-date">${escapeHtml(item.dateLabel)}</div></div><div class="${item.deltaCoins>=0?"activity-plus":"activity-minus"}">${item.deltaCoins>=0?"+":"-"}₹${(Math.abs(item.deltaCoins)/10).toFixed(2)}</div></div>`).join("")||`<div style="font-size:13px;color:var(--text-secondary);">No matching activity.</div>`;
+      const payouts=(currentUser.payouts||[]).filter(p=>{
+        if(["pending","approved","rejected"].includes(f)&&p.status!==f)return false;
+        if(q&&!String(p.methodLabel||"").toLowerCase().includes(q)&&!String(p.status||"").toLowerCase().includes(q)&&!String(p.amountInr||"").includes(q))return false;
+        return true;
+      });
+      document.getElementById("payoutHistoryList").innerHTML=payouts.length?payouts.map(p=>{const cls=p.status==="approved"?"badge-ok":(p.status==="rejected"?"badge-err":"badge-pend");return `<div class="activity-item"><div><div class="activity-title">₹${Number(p.amountInr||0).toFixed(2)} · ${escapeHtml(p.methodLabel||"Payout")}</div><div class="activity-date">${escapeHtml((p.createdAt||"").slice(0,10))}</div></div><span class="badge ${cls}">${escapeHtml(p.status||"pending")}</span></div>`;}).join(""):`<div style="font-size:13px;color:var(--text-secondary);">No matching payouts.</div>`;
+    }
+
     function updateWithdrawCoinsNeeded(){
       const amt=Math.max(0,Number(document.getElementById("withdrawAmtInput")?.value||0));
       const el=document.getElementById("withdrawCoinsNeeded");
@@ -640,9 +748,7 @@
       }).join("");
       document.getElementById("walletInr").textContent=formatInr(currentUser.coins);document.getElementById("walletCoinsSub").textContent=`${currentUser.coins} coins · minimum ₹${VeloceBackendBridge.MIN_WITHDRAW_INR}`;
       if(currentUser.bankAccount)document.getElementById("bankSummary").textContent=`${currentUser.bankAccount.holder} (••••${String(currentUser.bankAccount.accountNo).slice(-4)})`;
-      document.getElementById("activityList").innerHTML=(currentUser.activity||[]).map(item=>`<div class="activity-item"><div><div class="activity-title">${escapeHtml(item.title)}</div><div class="activity-date">${escapeHtml(item.dateLabel)}</div></div><div class="${item.deltaCoins>=0?"activity-plus":"activity-minus"}">${item.deltaCoins>=0?"+":"-"}₹${(Math.abs(item.deltaCoins)/10).toFixed(2)}</div></div>`).join("")||`<div style="font-size:13px;color:var(--text-secondary);">No activity yet.</div>`;
-      const payouts=currentUser.payouts||[];
-      document.getElementById("payoutHistoryList").innerHTML=payouts.length?payouts.map(p=>{const cls=p.status==="approved"?"badge-ok":(p.status==="rejected"?"badge-pend":"badge-admin");return `<div class="activity-item"><div><div class="activity-title">₹${Number(p.amountInr||0).toFixed(2)} · ${escapeHtml(p.methodLabel||"Payout")}</div><div class="activity-date">${escapeHtml((p.createdAt||"").slice(0,10))}</div></div><span class="badge ${cls}">${escapeHtml(p.status||"pending")}</span></div>`;}).join(""):`<div style="font-size:13px;color:var(--text-secondary);">No payouts yet.</div>`;
+      renderWalletLists();
       document.getElementById("profName").textContent=currentUser.name;document.getElementById("profEmail").textContent=currentUser.email;document.getElementById("profPhone").textContent=currentUser.phone;document.getElementById("profLocation").textContent=currentUser.location;document.getElementById("profRefCode").textContent=currentUser.referralCode||"-";document.getElementById("profPublicId").textContent=currentUser.publicId;
       const claimInput=document.getElementById("claimRefInput"),refStatus=document.getElementById("refStatusText");
       if(claimInput){claimInput.disabled=Boolean(currentUser.claimedRef);if(currentUser.claimedRef)claimInput.value=currentUser.referredBy||"Claimed";}
@@ -659,7 +765,15 @@
     }
     function submitWithdraw(){try{currentUser=VeloceBackendBridge.requestWithdraw(currentUser.id,document.getElementById("withdrawAmtInput").value);renderAuthenticatedApp();showToast("Submitted");}catch(e){showToast(e.message);}}
     function openBankModal(){const b=currentUser.bankAccount||{method:"bank",holder:"",accountNo:"",ifsc:""};openModal(`<div class="modal-head"><h3>Payout Method</h3><button class="link-muted" onclick="closeModal()">Close</button></div><div class="field"><label>Method</label><select id="payoutMethodSelect" class="select"><option value="bank">Bank Account</option><option value="upi">UPI</option><option value="phonepe">PhonePe</option><option value="paytm">Paytm</option><option value="gpay">Google Pay</option></select></div><div class="field"><label>Name</label><input id="bankHolderInput" class="input" value="${escapeHtml(b.holder)}" /></div><div class="field"><label>Account / UPI</label><input id="bankAccInput" class="input" value="${escapeHtml(b.accountNo)}" /></div><div class="field"><label>IFSC</label><input id="bankIfscInput" class="input" value="${escapeHtml(b.ifsc)}" /></div><button class="btn-primary" onclick="saveBankDetails()">Save</button>`);}
-    function saveBankDetails(){try{currentUser=VeloceBackendBridge.setBankAccount(currentUser.id,{method:document.getElementById("payoutMethodSelect").value,holder:document.getElementById("bankHolderInput").value,accountNo:document.getElementById("bankAccInput").value,ifsc:document.getElementById("bankIfscInput").value});closeModal();renderAuthenticatedApp();showToast("Saved");}catch(e){showToast(e.message);}}
+    function saveBankDetails(){
+      const method=document.getElementById("payoutMethodSelect").value;
+      const holder=(document.getElementById("bankHolderInput").value||"").trim();
+      const accountNo=(document.getElementById("bankAccInput").value||"").trim();
+      const ifsc=(document.getElementById("bankIfscInput").value||"").trim().toUpperCase();
+      if(["upi","phonepe","paytm","gpay"].includes(method)&&!/^[a-zA-Z0-9._-]{2,}@[a-zA-Z]{2,}$/.test(accountNo))return showToast("Enter valid UPI ID (e.g. name@okaxis)");
+      if(method==="bank"&&!/^[A-Z]{4}0[A-Z0-9]{6}$/.test(ifsc))return showToast("Enter valid 11-char IFSC (e.g. SBIN0001234)");
+      try{currentUser=VeloceBackendBridge.setBankAccount(currentUser.id,{method,holder,accountNo,ifsc});closeModal();renderAuthenticatedApp();showToast("Saved");}catch(e){showToast(e.message);}
+    }
     function openLocationModal(){openModal(`<div class="modal-head"><h3>Location</h3><button class="link-muted" onclick="closeModal()">Close</button></div><div class="field"><input id="locInput" class="input" value="${escapeHtml(currentUser.location)}" /></div><button class="btn-primary" onclick="saveLocation()">Save</button>`);}
     function saveLocation(){try{currentUser=VeloceBackendBridge.setLocation(currentUser.id,document.getElementById("locInput").value);closeModal();renderAuthenticatedApp();}catch(e){showToast(e.message);}}
 
@@ -691,6 +805,20 @@
 
     function deleteAccount(){VeloceBackendBridge.deleteUserAccount(currentUser.id);location.reload();}
 
+    function exportAuditData(fmt){
+      if(!currentUser||currentUser.role!=="admin")return;
+      const users=VeloceBackendBridge.adminGetAllUsers(currentUser);
+      const rows=[];
+      users.forEach(u=>{
+        (u.payouts||[]).forEach(p=>rows.push({type:"payout",user:u.email,id:p.id,amountInr:p.amountInr,status:p.status,at:p.createdAt||""}));
+        (u.auditLogs||[]).forEach(a=>rows.push({type:"audit",user:u.email,id:a.action,amountInr:"",status:a.detail,at:a.ts||""}));
+      });
+      const content=fmt==="json"?JSON.stringify(rows,null,2):"type,user,id,amountInr,status,at\n"+rows.map(r=>[r.type,r.user,r.id,r.amountInr,r.status,r.at].map(v=>`"${String(v).replace(/"/g,'""')}"`).join(",")).join("\n");
+      const blob=new Blob([content],{type:fmt==="json"?"application/json":"text/csv"});
+      const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=`veloce-audit.${fmt}`;a.click();URL.revokeObjectURL(a.href);
+      showToast(`Exported ${fmt.toUpperCase()}`);
+    }
+
     function renderAdminPanel(){
       if(!currentUser||currentUser.role!=="admin")return;renderAdminCampaignsList();onCampCategoryChange();
       const adInp=document.getElementById("adminCheckinAdUrl");if(adInp&&document.activeElement!==adInp)adInp.value=localStorage.getItem(DAILY_CHECKIN_AD_KEY)||"";
@@ -702,13 +830,15 @@
       document.getElementById("adminUsersList").innerHTML=users.map(u=>`<div style="padding:6px 0;">${escapeHtml(u.email)} · ${escapeHtml(u.phone||"-")} · ${escapeHtml(u.referralCode||"-")} · ${u.coins} coins · lock:${u.boundDeviceId?"ON":"OFF"}</div>`).join("")||`<div style="color:var(--text-secondary);">No matching users.</div>`;
       const payouts=[];users.forEach(u=>(u.payouts||[]).forEach(p=>payouts.push({...p,userId:u.id,userEmail:u.email})));
       document.getElementById("adminPayoutsList").innerHTML=payouts.length?payouts.map(p=>`<div style="padding:8px 0;">${escapeHtml(p.userEmail)} · ₹${p.amountInr} · ${escapeHtml(p.status)} ${p.status==="pending"?`<button class="captcha-refresh" onclick="decidePayout('${p.userId}','${p.id}','approved')">Approve</button><button class="captcha-refresh" onclick="decidePayout('${p.userId}','${p.id}','rejected')">Reject</button>`:""}</div>`).join(""):"No payout requests yet.";
+      const logs=(currentUser.auditLogs||[]);
+      document.getElementById("adminAuditLogList").innerHTML=logs.length?logs.map(l=>`<div style="padding:5px 0;border-bottom:1px solid rgba(255,255,255,0.05);"><strong>${escapeHtml(l.action)}</strong> · ${escapeHtml(l.detail)} <span style="opacity:0.7;">(${escapeHtml((l.ts||"").slice(0,16).replace("T"," "))})</span></div>`).join(""):"No audit entries yet.";
     }
-    function adminResetUserDeviceLock(){try{VeloceBackendBridge.adminResetDeviceLock(currentUser,document.getElementById("adminUserSelect").value);renderAdminPanel();showToast("Device lock reset");}catch(e){showToast(e.message);}}
-    function saveBridgeConfig(){try{VeloceBackendBridge.saveBridgeConfig(currentUser,document.getElementById("bridgeUrlInput").value,document.getElementById("bridgeKeyInput").value);renderAdminPanel();showToast("Saved");}catch(e){showToast(e.message);}}
-    async function syncNowToSupabase(){try{const c=await VeloceBackendBridge.syncAllLocalUsersToSupabase();showToast(`Synced ${c}`);}catch(e){showToast(e.message);}}
-    async function pullFromSupabase(){try{const c=await VeloceBackendBridge.pullWalletsFromSupabase();renderAuthenticatedApp();showToast(`Pulled ${c}`);}catch(e){showToast(e.message);}}
-    function adminAdjustCoins(){try{VeloceBackendBridge.adminAdjustUserCoins(currentUser,document.getElementById("adminUserSelect").value,parseInt(document.getElementById("adminCoinDelta").value,10),document.getElementById("adminCoinReason").value);renderAuthenticatedApp();showToast("Updated");}catch(e){showToast(e.message);}}
-    function decidePayout(uid,pid,dec){VeloceBackendBridge.adminDecidePayout(currentUser,uid,pid,dec);renderAuthenticatedApp();}
+    function adminResetUserDeviceLock(){try{VeloceBackendBridge.adminResetDeviceLock(currentUser,document.getElementById("adminUserSelect").value);pushAuditLog("DEVICE_RESET",document.getElementById("adminUserSelect").value);renderAdminPanel();showToast("Device lock reset");}catch(e){showToast(e.message);}}
+    function saveBridgeConfig(){try{VeloceBackendBridge.saveBridgeConfig(currentUser,document.getElementById("bridgeUrlInput").value,document.getElementById("bridgeKeyInput").value);pushAuditLog("BRIDGE_SAVE","updated");renderAdminPanel();showToast("Saved");}catch(e){showToast(e.message);}}
+    async function syncNowToSupabase(){try{const c=await VeloceBackendBridge.syncAllLocalUsersToSupabase();pushAuditLog("SB_SYNC",`${c} users`);showToast(`Synced ${c}`);}catch(e){showToast(e.message);}}
+    async function pullFromSupabase(){try{const c=await VeloceBackendBridge.pullWalletsFromSupabase();pushAuditLog("SB_PULL",`${c} wallets`);renderAuthenticatedApp();showToast(`Pulled ${c}`);}catch(e){showToast(e.message);}}
+    function adminAdjustCoins(){try{const uid=document.getElementById("adminUserSelect").value;const d=parseInt(document.getElementById("adminCoinDelta").value,10);currentUser=VeloceBackendBridge.adminAdjustUserCoins(currentUser,uid,d,document.getElementById("adminCoinReason").value);pushAuditLog("COIN_ADJ",`${uid}: ${d}`);renderAuthenticatedApp();showToast("Updated");}catch(e){showToast(e.message);}}
+    function decidePayout(uid,pid,dec){VeloceBackendBridge.adminDecidePayout(currentUser,uid,pid,dec);pushAuditLog("PAYOUT_DECIDE",`${pid} -> ${dec}`);renderAuthenticatedApp();}
     window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredInstallPrompt=e;document.getElementById("installAppBtn")?.classList.remove("hidden");});
     async function installVeloceApp(){if(deferredInstallPrompt){deferredInstallPrompt.prompt();await deferredInstallPrompt.userChoice;}}
     if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
@@ -728,4 +858,3 @@
   </script>
 </body>
 </html>
-
