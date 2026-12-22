@@ -15,7 +15,7 @@
     :root { --bg-main:#09090b; --bg-card:#141418; --bg-card-hover:#1b1b21; --bg-elevated:#1f1f26; --border-subtle:rgba(255,255,255,0.09); --border-strong:rgba(255,255,255,0.18); --text-primary:#ffffff; --text-secondary:#a1a1aa; --accent-white:#ffffff; --accent-dark:#09090b; --accent-gold:#facc15; --success:#22c55e; --danger:#ef4444; --radius-xl:24px; --radius-lg:18px; --radius-md:14px; --radius-pill:999px; }
     * { box-sizing:border-box; margin:0; padding:0; -webkit-tap-highlight-color:transparent; }
     body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,sans-serif; background:#050507; color:var(--text-primary); min-height:100vh; display:flex; justify-content:center; }
-    .app-shell { width:100%; max-width:440px; min-height:100vh; background:var(--bg-main); position:relative; display:flex; flex-direction:column; border-left:1px solid rgba(255,255,255,0.04); border-right:1px solid rgba(255,255,255,0.04); padding-bottom:84px; }
+    .app-shell { width:100%; max-width:440px; min-height:calc(100vh + 120px); background:var(--bg-main); position:relative; display:flex; flex-direction:column; border-left:1px solid rgba(255,255,255,0.04); border-right:1px solid rgba(255,255,255,0.04); padding-bottom:110px; }
     .auth-wrap { padding:28px 20px 40px; min-height:100vh; display:flex; flex-direction:column; justify-content:center; gap:18px; }
     .brand-mark { display:flex; align-items:center; gap:12px; }
     .brand-title { font-size:28px; font-weight:800; letter-spacing:0.06em; }
@@ -40,7 +40,7 @@
     .btn-pill-light { background:var(--accent-white); color:var(--accent-dark); border:none; border-radius:var(--radius-pill); padding:12px 24px; font-weight:700; font-size:14px; cursor:pointer; }
     .btn-secondary { width:100%; background:var(--bg-elevated); color:var(--text-primary); border:1px solid var(--border-subtle); border-radius:12px; padding:11px 14px; font-weight:600; font-size:13px; cursor:pointer; }
     .btn-danger-outline { width:100%; background:rgba(239,68,68,0.08); color:#f87171; border:1px solid rgba(239,68,68,0.25); border-radius:12px; padding:12px 14px; font-weight:600; font-size:14px; cursor:pointer; }
-    .hero-banner { position:relative; min-height:360px; padding:18px 18px 24px; display:flex; flex-direction:column; justify-content:space-between; overflow:hidden; border-bottom-left-radius:var(--radius-xl); border-bottom-right-radius:var(--radius-xl); background:#111115; }
+    .hero-banner { position:relative; min-height:415px; padding:18px 18px 30px; display:flex; flex-direction:column; justify-content:space-between; overflow:hidden; border-bottom-left-radius:var(--radius-xl); border-bottom-right-radius:var(--radius-xl); background:#111115; }
     .hero-bg-fallback { position:absolute; inset:0; width:100%; height:100%; z-index:0; }
     .hero-bg-img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:1; filter:grayscale(100%) contrast(1.12) brightness(0.85); transition:opacity 0.65s ease, transform 1.2s ease; }
     .hero-bg-img.is-fading { opacity:0; transform:scale(1.03); }
@@ -51,18 +51,19 @@
     .top-logo-text { font-size:24px; font-weight:800; letter-spacing:0.04em; }
     .icon-btn { width:40px; height:40px; border-radius:50%; background:rgba(255,255,255,0.14); backdrop-filter:blur(8px); border:1px solid rgba(255,255,255,0.16); color:#fff; display:flex; align-items:center; justify-content:center; cursor:pointer; position:relative; flex-shrink:0; }
     .notif-badge { position:absolute; top:-3px; right:-3px; min-width:17px; height:17px; border-radius:999px; background:var(--accent-gold); color:var(--accent-dark); font-size:10px; font-weight:800; display:flex; align-items:center; justify-content:center; padding:0 4px; }
-    .balance-row { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top:12px; }
-    .balance-kicker { font-size:11px; letter-spacing:0.12em; text-transform:uppercase; color:rgba(255,255,255,0.8); font-weight:600; margin-bottom:6px; }
+    .balance-row { display:flex; align-items:flex-end; justify-content:space-between; gap:12px; margin-top:44px; }
+    .balance-kicker { font-size:11px; letter-spacing:0.12em; text-transform:uppercase; color:rgba(255,255,255,0.8); font-weight:600; margin-bottom:8px; }
     .coins-big { font-size:40px; font-weight:800; line-height:1.05; }
-    .inr-sub { font-size:20px; font-weight:600; color:rgba(255,255,255,0.88); margin-top:6px; }
-    .section { padding:18px 16px 0; }
+    .inr-sub { font-size:20px; font-weight:600; color:rgba(255,255,255,0.88); margin-top:10px; }
+    .section { padding:24px 16px 0; }
     .section-head { display:flex; align-items:center; justify-content:space-between; margin-bottom:12px; }
     .section-title { font-size:18px; font-weight:700; }
     .link-muted { font-size:13px; color:var(--text-secondary); background:none; border:none; cursor:pointer; }
     .empty-box { background:var(--bg-card); border:1px solid var(--border-subtle); border-radius:var(--radius-lg); padding:20px 16px; text-align:center; color:var(--text-secondary); font-size:13px; margin-bottom:12px; }
     .task-list-box { display:flex; flex-direction:column; gap:8px; margin-bottom:12px; }
-    .task-row-card { background:var(--bg-card); border:1px solid var(--border-subtle); border-radius:var(--radius-lg); padding:12px 14px; display:flex; align-items:center; justify-content:space-between; gap:10px; cursor:pointer; }
+    .task-row-card { background:var(--bg-card); border:1px solid var(--border-subtle); border-radius:var(--radius-lg); padding:13px 14px; display:flex; align-items:center; justify-content:space-between; gap:10px; cursor:pointer; }
     .task-row-card:hover { background:var(--bg-card-hover); border-color:var(--border-strong); }
+    .checkin-card { background:var(--bg-card); border:1px solid rgba(250,204,21,0.32); border-radius:var(--radius-lg); padding:14px 16px; display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:10px; cursor:pointer; }
     .refer-card { background:var(--bg-card); border:1px solid var(--border-subtle); border-radius:var(--radius-lg); padding:14px 16px; display:flex; align-items:center; justify-content:space-between; gap:12px; cursor:pointer; }
     .refer-left { display:flex; align-items:center; gap:12px; }
     .refer-icon-box { width:44px; height:44px; border-radius:12px; background:var(--bg-elevated); display:flex; align-items:center; justify-content:center; flex-shrink:0; }
@@ -119,6 +120,7 @@
     .badge-pend { background:rgba(245,158,11,0.15); color:#fbbf24; }
     .hidden { display:none !important; }
     .mini-row { display:flex; gap:8px; margin-top:8px; }
+    .warn-note { font-size:12px; color:#fbbf24; background:rgba(245,158,11,0.1); border:1px solid rgba(245,158,11,0.25); border-radius:10px; padding:9px 11px; margin-bottom:12px; line-height:1.45; }
   </style>
 </head>
 <body>
@@ -132,6 +134,7 @@
         <div id="signupExtra" class="hidden">
           <div class="field"><label>Full Name</label><input id="authName" class="input" type="text" placeholder="Your name" maxlength="60" /></div>
           <div class="field"><label>Phone (+91...)</label><input id="authPhone" class="input" type="tel" placeholder="+919876543210" maxlength="20" /></div>
+          <div class="warn-note">തെറ്റായ അല്ലെങ്കിൽ ഫേക്ക് ഫോൺ നമ്പർ നൽകരുത്. തെറ്റായ നമ്പർ ആണെങ്കിൽ ട്രാൻസാക്ഷൻസും പേ-ഔട്ട് പൈസയും വരില്ല.</div>
           <div class="field"><label>Referral Code (Optional, VL_XXXX)</label><input id="authRefCode" class="input" type="text" placeholder="VL_0048" maxlength="12" /></div>
         </div>
         <div class="field"><label>Email</label><input id="authEmail" class="input" type="email" required placeholder="you@example.com" /></div>
@@ -184,8 +187,8 @@
         <div class="wallet-card"><div class="wallet-kicker">AVAILABLE TO WITHDRAW</div><div id="walletInr" class="wallet-inr">₹0.00</div><div id="walletCoinsSub" class="wallet-meta">0 coins · minimum ₹100</div><button class="btn-primary" onclick="openWithdrawModal()">Withdraw</button></div>
         <div class="section-title" style="margin-bottom:10px;">Payout method</div>
         <div class="method-row"><div><div id="payoutMethodLabel" style="font-size:15px;font-weight:700;">Payout method</div><div id="bankSummary" style="font-size:12px;color:var(--text-secondary);">Not added yet</div></div><button class="add-link" onclick="openBankModal()">Add</button></div>
-        <div class="section-title" style="margin-bottom:6px;">Activity</div>
-        <div class="card"><div id="activityList"></div></div>
+        <div class="auth-tabs" style="margin-bottom:12px;"><button id="walletTabActivity" class="auth-tab active" onclick="switchWalletTab('activity')">Activity</button><button id="walletTabPayouts" class="auth-tab" onclick="switchWalletTab('payouts')">Payouts</button></div>
+        <div class="card"><div id="activityList"></div><div id="payoutHistoryList" class="hidden"></div></div>
       </section>
 
       <section id="tab-profile" class="page-pad hidden">
@@ -216,6 +219,11 @@
         <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px;"><div class="page-title" style="margin-bottom:0;">Admin Panel</div><span class="badge badge-admin">ADMIN ONLY</span></div>
         <div class="page-sub">Publish &amp; control all earn campaigns, polls, users, device locks &amp; payouts</div>
         <div class="card" style="margin-bottom:14px;">
+          <div style="font-size:14px;font-weight:700;margin-bottom:10px;">Daily Check-in Ad Link (Auto Daily · 10 Coins)</div>
+          <div class="field"><label>Ad / Target URL (Optional, runs only if set)</label><input id="adminCheckinAdUrl" class="input" type="url" placeholder="https://example.com/ad" /></div>
+          <button class="btn-secondary" onclick="saveAdminCheckinAd()">Save Daily Check-in Ad</button>
+        </div>
+        <div class="card" style="margin-bottom:14px;">
           <div style="font-size:14px;font-weight:700;margin-bottom:10px;">Campaign Manager (All Earn Modules)</div>
           <div class="field"><label>Category</label><select id="campCategorySelect" class="select" onchange="onCampCategoryChange()"><option value="Poll">Poll (10 coins)</option><option value="Videos">Videos (10 coins)</option><option value="Banner">Banner (10 coins)</option><option value="Survey">Survey (10 coins)</option><option value="Review">Review (10 coins)</option><option value="Download">Download (Admin set)</option><option value="Offers">Offers (10 coins)</option><option value="Refer & earn">Refer &amp; earn (50 coins)</option></select></div>
           <div class="field"><label>Title</label><input id="campTitleInput" class="input" type="text" placeholder="Campaign title" /></div>
@@ -231,6 +239,10 @@
           <div class="field"><label>Bridge Public Key</label><input id="bridgeKeyInput" class="input" type="password" /></div>
           <button class="btn-primary" onclick="saveBridgeConfig()">Save Bridge Config</button>
           <div class="mini-row"><button class="btn-secondary" onclick="syncNowToSupabase()">Sync to Supabase Now</button><button class="btn-secondary" onclick="pullFromSupabase()">Pull from Supabase</button></div>
+        </div>
+        <div class="card" style="margin-bottom:14px;">
+          <div style="font-size:14px;font-weight:700;margin-bottom:10px;">Search Users &amp; Payouts</div>
+          <input id="adminSearchInput" class="input" type="text" placeholder="Search email, phone, VL_XXXX..." oninput="renderAdminPanel()" />
         </div>
         <div class="card" style="margin-bottom:14px;">
           <div style="font-size:14px;font-weight:700;margin-bottom:10px;">Adjust User Coins &amp; Device Lock</div>
@@ -303,6 +315,7 @@
 
     let currentUser=null,currentTab="home",authMode="login",currentAuthCaptcha="",currentLogoutCaptcha="",photoRotatorTimer=null,deferredInstallPrompt=null;
     const VELOCE_CAMPAIGNS_KEY="veloce_admin_campaigns_v1",VELOCE_CLAIMS_KEY="veloce_campaign_claims_v1",VELOCE_TASK_PROGRESS_KEY="veloce_task_progress_v1",PHOTO_USAGE_KEY="veloce_hero_photo_usage_v1",PHOTO_ROTATE_INTERVAL_MS=1200000;
+    const DAILY_CHECKIN_KEY="veloce_daily_checkin_v1",DAILY_CHECKIN_AD_KEY="veloce_daily_checkin_ad_v1",DAILY_CHECKIN_COINS=10;
     const HERO_PHOTOS=["https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=900&q=80","https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=900&q=80","https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=900&q=80"];
     const EARN_CATEGORIES=[
       {key:"Videos",svg:`<svg width="34" height="34" viewBox="0 0 36 36" fill="none"><rect x="4" y="8" width="28" height="20" rx="5" fill="#27272a" stroke="#a1a1aa" stroke-width="1.6"/><polygon points="15,13 23,18 15,23" fill="#facc15"/></svg>`},
@@ -314,6 +327,27 @@
       {key:"Offers",svg:`<svg width="34" height="34" viewBox="0 0 36 36" fill="none"><rect x="7" y="8" width="22" height="20" rx="5" fill="#312e81" fill-opacity="0.55" stroke="#a5b4fc" stroke-width="1.6"/></svg>`},
       {key:"Refer & earn",svg:`<svg width="34" height="34" viewBox="0 0 36 36" fill="none"><rect x="11" y="9" width="14" height="19" rx="5" fill="#422006" fill-opacity="0.65" stroke="#facc15" stroke-width="1.6"/></svg>`}
     ];
+
+    const todayKey=()=>new Date().toISOString().slice(0,10);
+    const getCheckinAdUrl=()=>{const u=(localStorage.getItem(DAILY_CHECKIN_AD_KEY)||"").trim();return /^https?:\/\//i.test(u)?u:"";};
+    const hasClaimedDailyCheckin=uid=>{if(!uid)return true;try{const d=JSON.parse(localStorage.getItem(DAILY_CHECKIN_KEY)||"{}");return d[`${uid}_${todayKey()}`]===true;}catch{return false;}};
+    function claimDailyCheckin(){
+      if(!currentUser)return;
+      if(hasClaimedDailyCheckin(currentUser.id))return showToast("Today's check-in already claimed");
+      const adUrl=getCheckinAdUrl();
+      if(adUrl)window.open(adUrl,"_blank","noopener noreferrer");
+      try{const d=JSON.parse(localStorage.getItem(DAILY_CHECKIN_KEY)||"{}");d[`${currentUser.id}_${todayKey()}`]=true;localStorage.setItem(DAILY_CHECKIN_KEY,JSON.stringify(d));}catch{}
+      currentUser=VeloceBackendBridge.mutateCoins(currentUser.id,DAILY_CHECKIN_COINS,"Daily check-in");
+      renderAuthenticatedApp();
+      showToast(`+${DAILY_CHECKIN_COINS} coins credited!`);
+    }
+    function saveAdminCheckinAd(){
+      if(!currentUser||currentUser.role!=="admin")return showToast("Admin only");
+      const raw=(document.getElementById("adminCheckinAdUrl")?.value||"").trim();
+      if(raw&&!/^https?:\/\//i.test(raw))return showToast("Enter valid https:// URL");
+      localStorage.setItem(DAILY_CHECKIN_AD_KEY,raw);
+      showToast(raw?"Daily Check-in Ad saved":"Daily Check-in Ad cleared");
+    }
 
     const readCampaigns=()=>{try{return JSON.parse(localStorage.getItem(VELOCE_CAMPAIGNS_KEY)||"[]");}catch{return[];}};
     const writeCampaigns=l=>localStorage.setItem(VELOCE_CAMPAIGNS_KEY,JSON.stringify(l));
@@ -327,18 +361,30 @@
 
     const getActiveCampaignForCategory=cat=>readCampaigns().find(c=>c&&c.category===cat&&c.is_active===true)||null;
     const hasClaimedCampaign=(cid,uid)=>readClaims().some(cl=>cl.campaign_id===cid&&cl.user_id===uid);
-    const getLiveNotifications=u=>!u?[]:readCampaigns().filter(c=>c.is_active===true&&!hasClaimedCampaign(c.id,u.id)).map(c=>({category:c.category,title:c.title,detail:`+${c.category==="Download"?c.reward_coins:10} coins live`}));
+    const getLiveNotifications=u=>{
+      if(!u)return[];
+      const list=[];
+      if(!hasClaimedDailyCheckin(u.id))list.push({category:"Daily Check-in",title:"Daily check-in available",detail:`+${DAILY_CHECKIN_COINS} coins today`,isCheckin:true});
+      readCampaigns().filter(c=>c.is_active===true&&!hasClaimedCampaign(c.id,u.id)).forEach(c=>list.push({category:c.category,title:c.title,detail:`+${c.category==="Download"?c.reward_coins:10} coins live`,isCheckin:false}));
+      return list;
+    };
     function updateNotificationBadge(){const b=document.getElementById("notifBadge");if(!b)return;const items=getLiveNotifications(currentUser);if(items.length>0){b.textContent=String(items.length);b.classList.remove("hidden");}else b.classList.add("hidden");}
 
     function renderHomeTasks(user){
       const box=document.getElementById("homeTasksBox");if(!box)return;
+      const canCheckin=user&&!hasClaimedDailyCheckin(user.id);
       const activeList=readCampaigns().filter(c=>c&&c.is_active===true&&(!user||!hasClaimedCampaign(c.id,user.id)));
-      if(!activeList.length){box.className="empty-box";box.textContent="No active tasks right now. Check Earn tab or Admin campaigns.";return;}
+      const parts=[];
+      if(canCheckin){
+        parts.push(`<div class="checkin-card" onclick="claimDailyCheckin()"><div><div style="font-size:11px;color:var(--accent-gold);font-weight:700;">DAILY CHECK-IN</div><div style="font-size:15px;font-weight:700;margin-top:2px;">Claim today's check-in</div></div><div style="color:#4ade80;font-weight:800;font-size:14px;white-space:nowrap;">+10 coins</div></div>`);
+      }
+      activeList.forEach(c=>{const coins=c.category==="Download"?Math.max(1,Number(c.reward_coins||10)):10;parts.push(`<div class="task-row-card" onclick="openCategoryInterface('${escapeHtml(c.category)}')"><div style="min-width:0;"><div style="font-size:11px;color:var(--accent-gold);font-weight:700;">${escapeHtml(c.category)}</div><div style="font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(c.title)}</div></div><div style="color:#4ade80;font-weight:700;font-size:13px;white-space:nowrap;">+${coins} coins</div></div>`);});
+      if(!parts.length){box.className="empty-box";box.textContent="No active tasks right now. Check Earn tab or Admin campaigns.";return;}
       box.className="task-list-box";
-      box.innerHTML=activeList.map(c=>{const coins=c.category==="Download"?Math.max(1,Number(c.reward_coins||10)):10;return `<div class="task-row-card" onclick="openCategoryInterface('${escapeHtml(c.category)}')"><div style="min-width:0;"><div style="font-size:11px;color:var(--accent-gold);font-weight:700;">${escapeHtml(c.category)}</div><div style="font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(c.title)}</div></div><div style="color:#4ade80;font-weight:700;font-size:13px;white-space:nowrap;">+${coins} coins</div></div>`;}).join("");
+      box.innerHTML=parts.join("");
     }
 
-    function openNotifications(){const items=getLiveNotifications(currentUser);if(!items.length)return openModal(`<div class="modal-head"><h3>Notifications</h3><button class="link-muted" onclick="closeModal()">Close</button></div><div style="text-align:center;padding:24px 8px;color:var(--text-secondary);font-size:13px;">No notifications right now</div>`);openModal(`<div class="modal-head"><h3>Notifications</h3><button class="link-muted" onclick="closeModal()">Close</button></div>${items.map(it=>`<div onclick="closeModal();openCategoryInterface('${escapeHtml(it.category)}');" style="background:var(--bg-elevated);border:1px solid var(--border-subtle);border-radius:12px;padding:12px;margin-bottom:8px;cursor:pointer;"><div style="font-size:11px;color:var(--accent-gold);font-weight:700;">${escapeHtml(it.category)}</div><div style="font-size:14px;font-weight:700;margin-top:2px;">${escapeHtml(it.title)}</div><div style="font-size:12px;color:var(--text-secondary);margin-top:2px;">${escapeHtml(it.detail)}</div></div>`).join("")}`);}
+    function openNotifications(){const items=getLiveNotifications(currentUser);if(!items.length)return openModal(`<div class="modal-head"><h3>Notifications</h3><button class="link-muted" onclick="closeModal()">Close</button></div><div style="text-align:center;padding:24px 8px;color:var(--text-secondary);font-size:13px;">No notifications right now</div>`);openModal(`<div class="modal-head"><h3>Notifications</h3><button class="link-muted" onclick="closeModal()">Close</button></div>${items.map(it=>`<div onclick="closeModal();${it.isCheckin?"claimDailyCheckin()":`openCategoryInterface('${escapeHtml(it.category)}')`};" style="background:var(--bg-elevated);border:1px solid var(--border-subtle);border-radius:12px;padding:12px;margin-bottom:8px;cursor:pointer;"><div style="font-size:11px;color:var(--accent-gold);font-weight:700;">${escapeHtml(it.category)}</div><div style="font-size:14px;font-weight:700;margin-top:2px;">${escapeHtml(it.title)}</div><div style="font-size:12px;color:var(--text-secondary);margin-top:2px;">${escapeHtml(it.detail)}</div></div>`).join("")}`);}
 
     const buildInviteUrl=code=>`${location.origin}${location.pathname}?ref=${encodeURIComponent(code)}`;
     function shareVeloceInvite(code,url){const text=`Join VELOCE using my referral code ${code} (+50 coins): ${url}`;if(navigator.share)navigator.share({title:"VELOCE Invite",text,url}).catch(()=>{});else window.open(`https://wa.me/?text=${encodeURIComponent(text)}`,"_blank","noopener");}
@@ -427,6 +473,14 @@
     function navigateTab(tabName){if(tabName==="admin"&&currentUser?.role!=="admin")return showToast("Admin only");currentTab=tabName;["home","earn","module","wallet","profile","admin"].forEach(t=>{document.getElementById("tab-"+t).classList.toggle("hidden",t!==tabName);const n=document.getElementById("nav-"+t);if(n)n.classList.toggle("active",t===(tabName==="module"?"earn":tabName));});if(tabName==="admin")renderAdminPanel();}
     const formatInr=c=>"₹"+(Number(c||0)/VeloceBackendBridge.COINS_PER_INR).toFixed(2);
 
+    function switchWalletTab(mode){
+      const isAct=mode==="activity";
+      document.getElementById("walletTabActivity")?.classList.toggle("active",isAct);
+      document.getElementById("walletTabPayouts")?.classList.toggle("active",!isAct);
+      document.getElementById("activityList")?.classList.toggle("hidden",!isAct);
+      document.getElementById("payoutHistoryList")?.classList.toggle("hidden",isAct);
+    }
+
     function renderAuthenticatedApp(){
       currentUser=VeloceBackendBridge.getVerifiedSession();if(!currentUser)return;
       document.getElementById("authView").classList.add("hidden");document.getElementById("mainAppView").classList.remove("hidden");startHeroPhotoRotator();
@@ -441,6 +495,8 @@
       document.getElementById("walletInr").textContent=formatInr(currentUser.coins);document.getElementById("walletCoinsSub").textContent=`${currentUser.coins} coins · minimum ₹${VeloceBackendBridge.MIN_WITHDRAW_INR}`;
       if(currentUser.bankAccount)document.getElementById("bankSummary").textContent=`${currentUser.bankAccount.holder} (••••${String(currentUser.bankAccount.accountNo).slice(-4)})`;
       document.getElementById("activityList").innerHTML=(currentUser.activity||[]).map(item=>`<div class="activity-item"><div><div class="activity-title">${escapeHtml(item.title)}</div><div class="activity-date">${escapeHtml(item.dateLabel)}</div></div><div class="${item.deltaCoins>=0?"activity-plus":"activity-minus"}">${item.deltaCoins>=0?"+":"-"}₹${(Math.abs(item.deltaCoins)/10).toFixed(2)}</div></div>`).join("")||`<div style="font-size:13px;color:var(--text-secondary);">No activity yet.</div>`;
+      const payouts=currentUser.payouts||[];
+      document.getElementById("payoutHistoryList").innerHTML=payouts.length?payouts.map(p=>{const cls=p.status==="approved"?"badge-ok":(p.status==="rejected"?"badge-pend":"badge-admin");return `<div class="activity-item"><div><div class="activity-title">₹${Number(p.amountInr||0).toFixed(2)} · ${escapeHtml(p.methodLabel||"Payout")}</div><div class="activity-date">${escapeHtml((p.createdAt||"").slice(0,10))}</div></div><span class="badge ${cls}">${escapeHtml(p.status||"pending")}</span></div>`;}).join(""):`<div style="font-size:13px;color:var(--text-secondary);">No payouts yet.</div>`;
       document.getElementById("profName").textContent=currentUser.name;document.getElementById("profEmail").textContent=currentUser.email;document.getElementById("profPhone").textContent=currentUser.phone;document.getElementById("profLocation").textContent=currentUser.location;document.getElementById("profRefCode").textContent=currentUser.referralCode||"-";document.getElementById("profPublicId").textContent=currentUser.publicId;
       const claimInput=document.getElementById("claimRefInput"),refStatus=document.getElementById("refStatusText");
       if(claimInput){claimInput.disabled=Boolean(currentUser.claimedRef);if(currentUser.claimedRef)claimInput.value=currentUser.referredBy||"Claimed";}
@@ -459,11 +515,15 @@
 
     function renderAdminPanel(){
       if(!currentUser||currentUser.role!=="admin")return;renderAdminCampaignsList();onCampCategoryChange();
+      const adInp=document.getElementById("adminCheckinAdUrl");if(adInp&&document.activeElement!==adInp)adInp.value=localStorage.getItem(DAILY_CHECKIN_AD_KEY)||"";
       const cfg=VeloceBackendBridge.getBridgeConfig();document.getElementById("bridgeUrlInput").value=cfg.url;document.getElementById("bridgeKeyInput").value=cfg.apiKey;
-      const users=VeloceBackendBridge.adminGetAllUsers(currentUser);document.getElementById("adminUserSelect").innerHTML=users.map(u=>`<option value="${escapeHtml(u.id)}">${escapeHtml(u.email)} (${u.coins} · ${escapeHtml(u.referralCode||"-")})</option>`).join("");
-      document.getElementById("adminUsersList").innerHTML=users.map(u=>`<div style="padding:6px 0;">${escapeHtml(u.email)} · ${escapeHtml(u.referralCode||"-")} · ${u.coins} coins · lock:${u.boundDeviceId?"ON":"OFF"}</div>`).join("");
+      const q=(document.getElementById("adminSearchInput")?.value||"").trim().toLowerCase();
+      const allUsers=VeloceBackendBridge.adminGetAllUsers(currentUser);
+      const users=q?allUsers.filter(u=>String(u.email||"").toLowerCase().includes(q)||String(u.phone||"").toLowerCase().includes(q)||String(u.referralCode||"").toLowerCase().includes(q)):allUsers;
+      document.getElementById("adminUserSelect").innerHTML=allUsers.map(u=>`<option value="${escapeHtml(u.id)}">${escapeHtml(u.email)} (${u.coins} · ${escapeHtml(u.referralCode||"-")})</option>`).join("");
+      document.getElementById("adminUsersList").innerHTML=users.map(u=>`<div style="padding:6px 0;">${escapeHtml(u.email)} · ${escapeHtml(u.phone||"-")} · ${escapeHtml(u.referralCode||"-")} · ${u.coins} coins · lock:${u.boundDeviceId?"ON":"OFF"}</div>`).join("")||`<div style="color:var(--text-secondary);">No matching users.</div>`;
       const payouts=[];users.forEach(u=>(u.payouts||[]).forEach(p=>payouts.push({...p,userId:u.id,userEmail:u.email})));
-      document.getElementById("adminPayoutsList").innerHTML=payouts.length?payouts.map(p=>`<div style="padding:8px 0;">₹${p.amountInr} · ${escapeHtml(p.status)} ${p.status==="pending"?`<button class="captcha-refresh" onclick="decidePayout('${p.userId}','${p.id}','approved')">Approve</button><button class="captcha-refresh" onclick="decidePayout('${p.userId}','${p.id}','rejected')">Reject</button>`:""}</div>`).join(""):"No payout requests yet.";
+      document.getElementById("adminPayoutsList").innerHTML=payouts.length?payouts.map(p=>`<div style="padding:8px 0;">${escapeHtml(p.userEmail)} · ₹${p.amountInr} · ${escapeHtml(p.status)} ${p.status==="pending"?`<button class="captcha-refresh" onclick="decidePayout('${p.userId}','${p.id}','approved')">Approve</button><button class="captcha-refresh" onclick="decidePayout('${p.userId}','${p.id}','rejected')">Reject</button>`:""}</div>`).join(""):"No payout requests yet.";
     }
     function adminResetUserDeviceLock(){try{VeloceBackendBridge.adminResetDeviceLock(currentUser,document.getElementById("adminUserSelect").value);renderAdminPanel();showToast("Device lock reset");}catch(e){showToast(e.message);}}
     function saveBridgeConfig(){try{VeloceBackendBridge.saveBridgeConfig(currentUser,document.getElementById("bridgeUrlInput").value,document.getElementById("bridgeKeyInput").value);renderAdminPanel();showToast("Saved");}catch(e){showToast(e.message);}}
