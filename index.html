@@ -26,7 +26,8 @@
     .card { background:var(--bg-card); border:1px solid var(--border-subtle); border-radius:var(--radius-lg); padding:16px; }
     .field { display:flex; flex-direction:column; gap:6px; margin-bottom:12px; }
     .field label { font-size:12px; color:var(--text-secondary); font-weight:500; }
-    .input, .select { width:100%; background:var(--bg-elevated); border:1px solid var(--border-subtle); color:var(--text-primary); padding:12px 14px; border-radius:12px; font-size:14px; outline:none; }
+    .input, .select, .textarea { width:100%; background:var(--bg-elevated); border:1px solid var(--border-subtle); color:var(--text-primary); padding:12px 14px; border-radius:12px; font-size:14px; outline:none; font-family:inherit; }
+    .textarea { min-height:92px; resize:vertical; }
     .phone-row { display:grid; grid-template-columns:112px 1fr; gap:8px; }
     .input.phone-error { border-color:var(--danger); animation:phoneBlink 0.35s ease 3; }
     @keyframes phoneBlink { 0%,100%{box-shadow:0 0 0 0 rgba(239,68,68,0);} 50%{box-shadow:0 0 0 4px rgba(239,68,68,0.45);background:rgba(239,68,68,0.14);} }
@@ -353,6 +354,7 @@
     })();
 
     let currentUser=null,currentTab="home",authMode="login",currentAuthCaptcha="",currentLogoutCaptcha="",photoRotatorTimer=null,deferredInstallPrompt=null;
+    const SUPPORT_EMAIL="veloce.support.help@gmail.com";
     const VELOCE_CAMPAIGNS_KEY="veloce_admin_campaigns_v1",VELOCE_CLAIMS_KEY="veloce_campaign_claims_v1",VELOCE_TASK_PROGRESS_KEY="veloce_task_progress_v1",PHOTO_USAGE_KEY="veloce_hero_photo_usage_v1",PHOTO_ROTATE_INTERVAL_MS=1200000;
     const DAILY_CHECKIN_KEY="veloce_daily_checkin_v1",DAILY_CHECKIN_AD_KEY="veloce_daily_checkin_ad_v1",DAILY_CHECKIN_COINS=10;
     const HERO_PHOTOS=["https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=900&q=80","https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=900&q=80","https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=900&q=80"];
@@ -506,7 +508,7 @@
     function openModal(html){document.getElementById("modalBox").innerHTML=html;document.getElementById("modalBackdrop").classList.add("open");}
     function closeModal(){document.getElementById("modalBackdrop").classList.remove("open");}
 
-    function openLegalModal(docKey){const docs={privacy:{title:"Privacy Policy",body:`<p><strong>1. Information We Store:</strong> VELOCE stores account details, referral code (VL_XXXX), coin ledger, and payout requests.</p><p><strong>2. Security &amp; Device Binding:</strong> Passwords use PBKDF2-SHA256. Device binding blocks duplicate accounts on one phone.</p><p><strong>3. Backend Sync:</strong> Admin-enabled Supabase sync updates wallets, ledger, and payouts.</p>`},terms:{title:"Terms & Conditions",body:`<p><strong>1. Coins &amp; Withdrawals:</strong> 10 coins = ₹1.00. Minimum withdrawal ₹100.00.</p><p><strong>2. Referral Rules:</strong> Self-referrals and same-device referrals are blocked.</p><p><strong>3. Tasks:</strong> Open required links before claiming rewards.</p>`},about:{title:"About Us",body:`<p><strong>VELOCE</strong> PWA rewards platform. Support: <strong>${escapeHtml(VeloceBackendBridge.ADMIN_EMAIL)}</strong>.</p>`}};const d=docs[docKey]||docs.about;openModal(`<div class="modal-head"><h3>${d.title}</h3><button class="link-muted" onclick="closeModal()">Close</button></div><div class="legal-copy">${d.body}</div>`);}
+    function openLegalModal(docKey){const docs={privacy:{title:"Privacy Policy",body:`<p><strong>1. Information We Store:</strong> VELOCE stores account details, referral code (VL_XXXX), coin ledger, and payout requests.</p><p><strong>2. Security &amp; Device Binding:</strong> Passwords use PBKDF2-SHA256. Device binding blocks duplicate accounts on one phone.</p><p><strong>3. Backend Sync:</strong> Admin-enabled Supabase sync updates wallets, ledger, and payouts.</p>`},terms:{title:"Terms & Conditions",body:`<p><strong>1. Coins &amp; Withdrawals:</strong> 10 coins = ₹1.00. Minimum withdrawal ₹100.00.</p><p><strong>2. Referral Rules:</strong> Self-referrals and same-device referrals are blocked.</p><p><strong>3. Tasks:</strong> Open required links before claiming rewards.</p>`},about:{title:"About Us",body:`<p><strong>VELOCE</strong> PWA rewards platform. Support: <strong>${escapeHtml(SUPPORT_EMAIL)}</strong>.</p>`}};const d=docs[docKey]||docs.about;openModal(`<div class="modal-head"><h3>${d.title}</h3><button class="link-muted" onclick="closeModal()">Close</button></div><div class="legal-copy">${d.body}</div>`);}
 
     function switchAuthMode(mode){authMode=mode;document.getElementById("tabLogin").classList.toggle("active",mode==="login");document.getElementById("tabSignup").classList.toggle("active",mode==="signup");document.getElementById("signupExtra").classList.toggle("hidden",mode!=="signup");document.getElementById("authSubmitBtn").textContent=mode==="login"?"Sign In":"Create Account";clearPhoneError();refreshAuthCaptcha();}
     async function handleAuthSubmit(e){
@@ -565,7 +567,33 @@
     function saveBankDetails(){try{currentUser=VeloceBackendBridge.setBankAccount(currentUser.id,{method:document.getElementById("payoutMethodSelect").value,holder:document.getElementById("bankHolderInput").value,accountNo:document.getElementById("bankAccInput").value,ifsc:document.getElementById("bankIfscInput").value});closeModal();renderAuthenticatedApp();showToast("Saved");}catch(e){showToast(e.message);}}
     function openLocationModal(){openModal(`<div class="modal-head"><h3>Location</h3><button class="link-muted" onclick="closeModal()">Close</button></div><div class="field"><input id="locInput" class="input" value="${escapeHtml(currentUser.location)}" /></div><button class="btn-primary" onclick="saveLocation()">Save</button>`);}
     function saveLocation(){try{currentUser=VeloceBackendBridge.setLocation(currentUser.id,document.getElementById("locInput").value);closeModal();renderAuthenticatedApp();}catch(e){showToast(e.message);}}
-    function openSupportModal(){openModal(`<div class="modal-head"><h3>Support</h3><button class="link-muted" onclick="closeModal()">Close</button></div><p>${escapeHtml(VeloceBackendBridge.ADMIN_EMAIL)}</p>`);}
+
+    function openSupportModal(){
+      openModal(`
+        <div class="modal-head"><h3>Help &amp; Support</h3><button class="link-muted" onclick="closeModal()">Close</button></div>
+        <div style="font-size:12px;color:var(--text-secondary);margin-bottom:10px;">Send a message directly to <strong style="color:#fff;">${escapeHtml(SUPPORT_EMAIL)}</strong></div>
+        <div class="field"><label>Subject</label><input id="supSubjectInput" class="input" type="text" placeholder="Payout / Account / Task issue" maxlength="100" /></div>
+        <div class="field"><label>Message</label><textarea id="supMessageInput" class="textarea" placeholder="Write your issue here..." maxlength="1000"></textarea></div>
+        <button type="button" class="btn-primary" onclick="sendSupportEmail()">Send to Support</button>
+        <div class="mini-row">
+          <button type="button" class="btn-secondary" onclick="copySupportEmail()">Copy Email ID</button>
+        </div>
+      `);
+    }
+    function copySupportEmail(){
+      navigator.clipboard?.writeText(SUPPORT_EMAIL).then(()=>showToast(`Copied ${SUPPORT_EMAIL}`)).catch(()=>showToast(SUPPORT_EMAIL));
+    }
+    function sendSupportEmail(){
+      const subj=(document.getElementById("supSubjectInput")?.value||"").trim()||"VELOCE Support Request";
+      const msg=(document.getElementById("supMessageInput")?.value||"").trim();
+      if(!msg)return showToast("Please type your message");
+      const meta=currentUser?`\n\n---\nUser: ${currentUser.name} (${currentUser.email})\nPublic ID: ${currentUser.publicId}\nRef Code: ${currentUser.referralCode||"-"}`:"";
+      const mailto=`mailto:${encodeURIComponent(SUPPORT_EMAIL)}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(msg+meta)}`;
+      window.location.href=mailto;
+      closeModal();
+      showToast("Opening email composer...");
+    }
+
     function deleteAccount(){VeloceBackendBridge.deleteUserAccount(currentUser.id);location.reload();}
 
     function renderAdminPanel(){
