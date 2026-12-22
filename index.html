@@ -27,6 +27,10 @@
     .field { display:flex; flex-direction:column; gap:6px; margin-bottom:12px; }
     .field label { font-size:12px; color:var(--text-secondary); font-weight:500; }
     .input, .select { width:100%; background:var(--bg-elevated); border:1px solid var(--border-subtle); color:var(--text-primary); padding:12px 14px; border-radius:12px; font-size:14px; outline:none; }
+    .phone-row { display:grid; grid-template-columns:112px 1fr; gap:8px; }
+    .input.phone-error { border-color:var(--danger); animation:phoneBlink 0.35s ease 3; }
+    @keyframes phoneBlink { 0%,100%{box-shadow:0 0 0 0 rgba(239,68,68,0);} 50%{box-shadow:0 0 0 4px rgba(239,68,68,0.45);background:rgba(239,68,68,0.14);} }
+    .phone-err-text { font-size:12px; color:#f87171; font-weight:600; margin-top:2px; }
     .captcha-box { background:var(--bg-elevated); border:1px solid var(--border-subtle); border-radius:12px; padding:12px; margin-bottom:12px; }
     .captcha-top { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:8px; }
     .captcha-code { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:18px; font-weight:800; letter-spacing:0.28em; color:var(--accent-gold); background:#0d0d11; border:1px dashed rgba(250,204,21,0.45); padding:7px 12px; border-radius:10px; }
@@ -133,8 +137,43 @@
       <form id="authForm" class="card" onsubmit="handleAuthSubmit(event)">
         <div id="signupExtra" class="hidden">
           <div class="field"><label>Full Name</label><input id="authName" class="input" type="text" placeholder="Your name" maxlength="60" /></div>
-          <div class="field"><label>Phone (+91...)</label><input id="authPhone" class="input" type="tel" placeholder="+919876543210" maxlength="20" /></div>
-          <div class="warn-note">തെറ്റായ അല്ലെങ്കിൽ ഫേക്ക് ഫോൺ നമ്പർ നൽകരുത്. തെറ്റായ നമ്പർ ആണെങ്കിൽ ട്രാൻസാക്ഷൻസും പേ-ഔട്ട് പൈസയും വരില്ല.</div>
+          <div class="field">
+            <label>Phone</label>
+            <div class="phone-row">
+              <select id="authCountryCode" class="select" aria-label="Country code">
+                <option value="+91">🇮🇳 +91</option>
+                <option value="+1">🇺🇸 +1</option>
+                <option value="+44">🇬🇧 +44</option>
+                <option value="+971">🇦🇪 +971</option>
+                <option value="+966">🇸🇦 +966</option>
+                <option value="+974">🇶🇦 +974</option>
+                <option value="+965">🇰🇼 +965</option>
+                <option value="+968">🇴🇲 +968</option>
+                <option value="+973">🇧🇭 +973</option>
+                <option value="+65">🇸🇬 +65</option>
+                <option value="+60">🇲🇾 +60</option>
+                <option value="+61">🇦🇺 +61</option>
+                <option value="+49">🇩🇪 +49</option>
+                <option value="+33">🇫🇷 +33</option>
+                <option value="+39">🇮🇹 +39</option>
+                <option value="+34">🇪🇸 +34</option>
+                <option value="+81">🇯🇵 +81</option>
+                <option value="+82">🇰🇷 +82</option>
+                <option value="+86">🇨🇳 +86</option>
+                <option value="+880">🇧🇩 +880</option>
+                <option value="+94">🇱🇰 +94</option>
+                <option value="+977">🇳🇵 +977</option>
+                <option value="+92">🇵🇰 +92</option>
+                <option value="+27">🇿🇦 +27</option>
+                <option value="+55">🇧🇷 +55</option>
+                <option value="+52">🇲🇽 +52</option>
+                <option value="+7">🇷🇺 +7</option>
+              </select>
+              <input id="authPhone" class="input" type="tel" placeholder="9876543210" maxlength="20" oninput="clearPhoneError()" />
+            </div>
+            <div id="authPhoneError" class="phone-err-text hidden">Error: Enter a valid phone number.</div>
+          </div>
+          <div class="warn-note">Do not enter a wrong or fake phone number. Incorrect numbers will not receive transactions or payout funds.</div>
           <div class="field"><label>Referral Code (Optional, VL_XXXX)</label><input id="authRefCode" class="input" type="text" placeholder="VL_0048" maxlength="12" /></div>
         </div>
         <div class="field"><label>Email</label><input id="authEmail" class="input" type="email" required placeholder="you@example.com" /></div>
@@ -328,6 +367,9 @@
       {key:"Refer & earn",svg:`<svg width="34" height="34" viewBox="0 0 36 36" fill="none"><rect x="11" y="9" width="14" height="19" rx="5" fill="#422006" fill-opacity="0.65" stroke="#facc15" stroke-width="1.6"/></svg>`}
     ];
 
+    function clearPhoneError(){const inp=document.getElementById("authPhone"),err=document.getElementById("authPhoneError");if(inp)inp.classList.remove("phone-error");if(err)err.classList.add("hidden");}
+    function triggerPhoneError(msg){const inp=document.getElementById("authPhone"),err=document.getElementById("authPhoneError");if(inp){inp.classList.remove("phone-error");void inp.offsetWidth;inp.classList.add("phone-error");}if(err){err.textContent=msg||"Error: Enter a valid phone number.";err.classList.remove("hidden");}}
+
     const todayKey=()=>new Date().toISOString().slice(0,10);
     const getCheckinAdUrl=()=>{const u=(localStorage.getItem(DAILY_CHECKIN_AD_KEY)||"").trim();return /^https?:\/\//i.test(u)?u:"";};
     const hasClaimedDailyCheckin=uid=>{if(!uid)return true;try{const d=JSON.parse(localStorage.getItem(DAILY_CHECKIN_KEY)||"{}");return d[`${uid}_${todayKey()}`]===true;}catch{return false;}};
@@ -466,8 +508,21 @@
 
     function openLegalModal(docKey){const docs={privacy:{title:"Privacy Policy",body:`<p><strong>1. Information We Store:</strong> VELOCE stores account details, referral code (VL_XXXX), coin ledger, and payout requests.</p><p><strong>2. Security &amp; Device Binding:</strong> Passwords use PBKDF2-SHA256. Device binding blocks duplicate accounts on one phone.</p><p><strong>3. Backend Sync:</strong> Admin-enabled Supabase sync updates wallets, ledger, and payouts.</p>`},terms:{title:"Terms & Conditions",body:`<p><strong>1. Coins &amp; Withdrawals:</strong> 10 coins = ₹1.00. Minimum withdrawal ₹100.00.</p><p><strong>2. Referral Rules:</strong> Self-referrals and same-device referrals are blocked.</p><p><strong>3. Tasks:</strong> Open required links before claiming rewards.</p>`},about:{title:"About Us",body:`<p><strong>VELOCE</strong> PWA rewards platform. Support: <strong>${escapeHtml(VeloceBackendBridge.ADMIN_EMAIL)}</strong>.</p>`}};const d=docs[docKey]||docs.about;openModal(`<div class="modal-head"><h3>${d.title}</h3><button class="link-muted" onclick="closeModal()">Close</button></div><div class="legal-copy">${d.body}</div>`);}
 
-    function switchAuthMode(mode){authMode=mode;document.getElementById("tabLogin").classList.toggle("active",mode==="login");document.getElementById("tabSignup").classList.toggle("active",mode==="signup");document.getElementById("signupExtra").classList.toggle("hidden",mode!=="signup");document.getElementById("authSubmitBtn").textContent=mode==="login"?"Sign In":"Create Account";refreshAuthCaptcha();}
-    async function handleAuthSubmit(e){e.preventDefault();if(document.getElementById("authCaptchaInput").value.trim()!==currentAuthCaptcha){refreshAuthCaptcha();return showToast("Incorrect captcha.");}try{currentUser=authMode==="signup"?await VeloceBackendBridge.signUp({name:document.getElementById("authName").value,phone:document.getElementById("authPhone").value,email:document.getElementById("authEmail").value,password:document.getElementById("authPassword").value,referralCode:document.getElementById("authRefCode")?.value||""}):await VeloceBackendBridge.login({email:document.getElementById("authEmail").value,password:document.getElementById("authPassword").value});renderAuthenticatedApp();}catch(err){refreshAuthCaptcha();showToast(err.message);}}
+    function switchAuthMode(mode){authMode=mode;document.getElementById("tabLogin").classList.toggle("active",mode==="login");document.getElementById("tabSignup").classList.toggle("active",mode==="signup");document.getElementById("signupExtra").classList.toggle("hidden",mode!=="signup");document.getElementById("authSubmitBtn").textContent=mode==="login"?"Sign In":"Create Account";clearPhoneError();refreshAuthCaptcha();}
+    async function handleAuthSubmit(e){
+      e.preventDefault();
+      if(document.getElementById("authCaptchaInput").value.trim()!==currentAuthCaptcha){refreshAuthCaptcha();return showToast("Incorrect captcha.");}
+      let fullPhone="";
+      if(authMode==="signup"){
+        const code=(document.getElementById("authCountryCode")?.value||"+91").trim();
+        const rawPhone=(document.getElementById("authPhone")?.value||"").trim();
+        const digits=rawPhone.replace(/[^\d]/g,"");
+        if(digits.length<7||digits.length>15){triggerPhoneError("Error: Invalid phone number (7-15 digits required).");return showToast("Invalid phone number.");}
+        clearPhoneError();
+        fullPhone=rawPhone.startsWith("+")?rawPhone:`${code}${digits}`;
+      }
+      try{currentUser=authMode==="signup"?await VeloceBackendBridge.signUp({name:document.getElementById("authName").value,phone:fullPhone,email:document.getElementById("authEmail").value,password:document.getElementById("authPassword").value,referralCode:document.getElementById("authRefCode")?.value||""}):await VeloceBackendBridge.login({email:document.getElementById("authEmail").value,password:document.getElementById("authPassword").value});renderAuthenticatedApp();}catch(err){refreshAuthCaptcha();showToast(err.message);}
+    }
     function openLogoutCaptchaModal(){refreshLogoutCaptcha();openModal(`<div class="modal-head"><h3>Confirm Logout</h3><button class="link-muted" onclick="closeModal()">Cancel</button></div><div class="captcha-box"><div class="captcha-top"><span>Captcha</span><span id="logoutCaptchaCode" class="captcha-code">${currentLogoutCaptcha}</span></div><input id="logoutCaptchaInput" class="input" type="text" inputmode="numeric" /></div><button class="btn-danger-outline" onclick="confirmLogoutWithCaptcha()">Logout</button>`);}
     function confirmLogoutWithCaptcha(){if((document.getElementById("logoutCaptchaInput")?.value||"").trim()!==currentLogoutCaptcha)return showToast("Mismatch");closeModal();VeloceBackendBridge.logout();currentUser=null;document.getElementById("mainAppView").classList.add("hidden");document.getElementById("authView").classList.remove("hidden");refreshAuthCaptcha();}
     function navigateTab(tabName){if(tabName==="admin"&&currentUser?.role!=="admin")return showToast("Admin only");currentTab=tabName;["home","earn","module","wallet","profile","admin"].forEach(t=>{document.getElementById("tab-"+t).classList.toggle("hidden",t!==tabName);const n=document.getElementById("nav-"+t);if(n)n.classList.toggle("active",t===(tabName==="module"?"earn":tabName));});if(tabName==="admin")renderAdminPanel();}
