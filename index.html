@@ -35,7 +35,8 @@
     .captcha-box { background:var(--bg-elevated); border:1px solid var(--border-subtle); border-radius:12px; padding:12px; margin-bottom:12px; }
     .captcha-top { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:8px; }
     .captcha-code { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:18px; font-weight:800; letter-spacing:0.28em; color:var(--accent-gold); background:#0d0d11; border:1px dashed rgba(250,204,21,0.45); padding:7px 12px; border-radius:10px; }
-    .captcha-refresh { background:var(--bg-card); color:var(--text-primary); border:1px solid var(--border-subtle); border-radius:9px; padding:7px 11px; font-size:12px; font-weight:600; cursor:pointer; }
+    .captcha-refresh { background:var(--bg-card); color:var(--text-primary); border:1px solid var(--border-subtle); border-radius:9px; padding:7px 11px; font-size:12px; font-weight:600; cursor:pointer; white-space:nowrap; }
+    .btn-delete-mini { background:rgba(239,68,68,0.14); color:#f87171; border:1px solid rgba(239,68,68,0.32); border-radius:9px; padding:7px 10px; font-size:12px; font-weight:700; cursor:pointer; white-space:nowrap; }
     .consent-group { display:flex; flex-direction:column; gap:9px; margin-bottom:14px; }
     .consent-item { display:flex; align-items:flex-start; gap:9px; font-size:12px; color:var(--text-secondary); line-height:1.45; cursor:pointer; }
     .consent-item input[type="checkbox"] { margin-top:2px; accent-color:#fff; width:15px; height:15px; flex-shrink:0; }
@@ -126,6 +127,13 @@
     .hidden { display:none !important; }
     .mini-row { display:flex; gap:8px; margin-top:8px; }
     .warn-note { font-size:12px; color:#fbbf24; background:rgba(245,158,11,0.1); border:1px solid rgba(245,158,11,0.25); border-radius:10px; padding:9px 11px; margin-bottom:12px; line-height:1.45; }
+    .withdraw-hero-box { background:var(--bg-elevated); border:1px solid var(--border-subtle); border-radius:16px; padding:16px; margin-bottom:14px; }
+    .withdraw-grid-2 { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:14px; }
+    .withdraw-stat { background:var(--bg-elevated); border:1px solid var(--border-subtle); border-radius:14px; padding:12px; }
+    .camp-item-row { padding:10px 0; border-bottom:1px solid rgba(255,255,255,0.06); display:flex; justify-content:space-between; align-items:center; gap:8px; }
+    .camp-actions { display:flex; align-items:center; gap:6px; flex-shrink:0; }
+    .notif-card { background:var(--bg-card); border:1px solid var(--border-subtle); border-radius:var(--radius-lg); padding:14px; margin-bottom:10px; cursor:pointer; }
+    .notif-card:hover { background:var(--bg-card-hover); border-color:var(--border-strong); }
   </style>
 </head>
 <body>
@@ -219,8 +227,57 @@
         </div>
       </section>
 
+      <section id="tab-notifications" class="hidden">
+        <div class="sub-topbar">
+          <button type="button" class="back-btn" onclick="navigateTab('home')">← Back</button>
+          <div class="sub-title">Notifications</div>
+        </div>
+        <div id="notificationsBody" class="page-pad"></div>
+      </section>
+
       <section id="tab-earn" class="page-pad hidden"><div class="page-title">Earn</div><div class="page-sub">Every way to earn, all in one place.</div><div id="earnGrid" class="earn-grid"></div></section>
       <section id="tab-module" class="hidden"><div class="sub-topbar"><button type="button" class="back-btn" onclick="navigateTab('earn')">← Back</button><div id="moduleTitle" class="sub-title">Module</div></div><div id="moduleBody" class="page-pad"></div></section>
+
+      <section id="tab-withdraw" class="hidden">
+        <div class="sub-topbar">
+          <button type="button" class="back-btn" onclick="navigateTab(withdrawReturnTab || 'wallet')">← Back</button>
+          <div class="sub-title">Withdraw</div>
+        </div>
+        <div class="page-pad">
+          <div class="withdraw-hero-box">
+            <div class="wallet-kicker">AVAILABLE TO WITHDRAW</div>
+            <div id="withdrawPageInr" class="wallet-inr" style="margin:6px 0 4px;">₹0.00</div>
+            <div id="withdrawPageCoins" class="wallet-meta" style="margin-bottom:0;">0 coins · minimum ₹100</div>
+          </div>
+
+          <div class="withdraw-grid-2">
+            <div class="withdraw-stat">
+              <div class="info-label">Rate</div>
+              <div class="info-val" style="font-size:14px;">10 coins = ₹1.00</div>
+            </div>
+            <div class="withdraw-stat">
+              <div class="info-label">Coins Needed</div>
+              <div id="withdrawCoinsNeeded" class="info-val" style="font-size:14px;color:#facc15;">1000 coins</div>
+            </div>
+          </div>
+
+          <div class="card" style="margin-bottom:14px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;">
+              <div style="font-size:14px;font-weight:700;">Payout Details (Bank / UPI / IFSC)</div>
+              <button type="button" class="add-link" onclick="openBankModal()">Edit</button>
+            </div>
+            <div id="withdrawPayoutInfo" style="font-size:13px;color:var(--text-secondary);line-height:1.6;">Not added yet</div>
+          </div>
+
+          <div class="card">
+            <div class="field">
+              <label>Amount (INR)</label>
+              <input id="withdrawAmtInput" class="input" type="number" min="100" value="100" oninput="updateWithdrawCoinsNeeded()" />
+            </div>
+            <button type="button" class="btn-primary" onclick="submitWithdraw()">Submit Withdrawal Request</button>
+          </div>
+        </div>
+      </section>
 
       <section id="tab-wallet" class="page-pad hidden">
         <div class="page-title">Wallet</div>
@@ -353,7 +410,7 @@
       return {ADMIN_EMAIL,COINS_PER_INR,MIN_WITHDRAW_INR,REFERRAL_REWARD_COINS,signUp,login,claimReferral,logout,getVerifiedSession,mutateCoins,requestWithdraw,setBankAccount,setLocation,deleteUserAccount,adminGetAllUsers,adminAdjustUserCoins,adminResetDeviceLock,adminDecidePayout,saveBridgeConfig,getBridgeConfig,hasSupabaseReady,syncAllLocalUsersToSupabase,pullWalletsFromSupabase,sbRequest};
     })();
 
-    let currentUser=null,currentTab="home",authMode="login",currentAuthCaptcha="",currentLogoutCaptcha="",photoRotatorTimer=null,deferredInstallPrompt=null;
+    let currentUser=null,currentTab="home",withdrawReturnTab="wallet",authMode="login",currentAuthCaptcha="",currentLogoutCaptcha="",photoRotatorTimer=null,deferredInstallPrompt=null;
     const SUPPORT_EMAIL="veloce.support.help@gmail.com";
     const VELOCE_CAMPAIGNS_KEY="veloce_admin_campaigns_v1",VELOCE_CLAIMS_KEY="veloce_campaign_claims_v1",VELOCE_TASK_PROGRESS_KEY="veloce_task_progress_v1",PHOTO_USAGE_KEY="veloce_hero_photo_usage_v1",PHOTO_ROTATE_INTERVAL_MS=1200000;
     const DAILY_CHECKIN_KEY="veloce_daily_checkin_v1",DAILY_CHECKIN_AD_KEY="veloce_daily_checkin_ad_v1",DAILY_CHECKIN_COINS=10;
@@ -428,7 +485,21 @@
       box.innerHTML=parts.join("");
     }
 
-    function openNotifications(){const items=getLiveNotifications(currentUser);if(!items.length)return openModal(`<div class="modal-head"><h3>Notifications</h3><button class="link-muted" onclick="closeModal()">Close</button></div><div style="text-align:center;padding:24px 8px;color:var(--text-secondary);font-size:13px;">No notifications right now</div>`);openModal(`<div class="modal-head"><h3>Notifications</h3><button class="link-muted" onclick="closeModal()">Close</button></div>${items.map(it=>`<div onclick="closeModal();${it.isCheckin?"claimDailyCheckin()":`openCategoryInterface('${escapeHtml(it.category)}')`};" style="background:var(--bg-elevated);border:1px solid var(--border-subtle);border-radius:12px;padding:12px;margin-bottom:8px;cursor:pointer;"><div style="font-size:11px;color:var(--accent-gold);font-weight:700;">${escapeHtml(it.category)}</div><div style="font-size:14px;font-weight:700;margin-top:2px;">${escapeHtml(it.title)}</div><div style="font-size:12px;color:var(--text-secondary);margin-top:2px;">${escapeHtml(it.detail)}</div></div>`).join("")}`);}
+    function renderNotificationsPage(){
+      const body=document.getElementById("notificationsBody");
+      if(!body)return;
+      const items=getLiveNotifications(currentUser);
+      if(!items.length){
+        body.innerHTML=`<div class="state-hero-card"><div style="font-size:18px;font-weight:800;margin-bottom:6px;">No notifications right now</div><div style="font-size:13px;color:var(--text-secondary);">You are all caught up.</div></div>`;
+        return;
+      }
+      body.innerHTML=items.map(it=>`<div class="notif-card" onclick="${it.isCheckin?"claimDailyCheckin()":`openCategoryInterface('${escapeHtml(it.category)}')`};"><div style="font-size:11px;color:var(--accent-gold);font-weight:700;">${escapeHtml(it.category)}</div><div style="font-size:15px;font-weight:700;margin-top:4px;">${escapeHtml(it.title)}</div><div style="font-size:12px;color:var(--text-secondary);margin-top:4px;">${escapeHtml(it.detail)}</div></div>`).join("");
+    }
+
+    function openNotifications(){
+      renderNotificationsPage();
+      navigateTab("notifications");
+    }
 
     const buildInviteUrl=code=>`${location.origin}${location.pathname}?ref=${encodeURIComponent(code)}`;
     function shareVeloceInvite(code,url){const text=`Join VELOCE using my referral code ${code} (+50 coins): ${url}`;if(navigator.share)navigator.share({title:"VELOCE Invite",text,url}).catch(()=>{});else window.open(`https://wa.me/?text=${encodeURIComponent(text)}`,"_blank","noopener");}
@@ -495,7 +566,8 @@
     }
 
     function toggleCampaignActive(id,activate){if(!currentUser||currentUser.role!=="admin")return;const target=readCampaigns().find(c=>c.id===id);writeCampaigns(readCampaigns().map(c=>activate&&target&&c.category===target.category?{...c,is_active:c.id===id}:(c.id===id?{...c,is_active:Boolean(activate)}:c)));renderAdminCampaignsList();renderAuthenticatedApp();showToast(activate?"Activated":"Stopped");}
-    function renderAdminCampaignsList(){const el=document.getElementById("adminCampaignsList");if(!el)return;const list=readCampaigns();el.innerHTML=list.length?list.map(c=>`<div style="padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.06);display:flex;justify-content:space-between;align-items:center;gap:8px;"><div><strong>${escapeHtml(c.category)}</strong>: ${escapeHtml(c.title)} <span style="color:var(--text-secondary);">(${c.is_active?"LIVE":"OFF"} · +${c.category==="Download"?c.reward_coins:(c.category==="Refer & earn"?50:10)}${c.target_url?" · LINK":""})</span></div><button class="captcha-refresh" onclick="toggleCampaignActive('${escapeHtml(c.id)}',${!c.is_active})">${c.is_active?"Stop":"Activate"}</button></div>`).join(""):`<div style="color:var(--text-secondary);">No campaigns yet.</div>`;}
+    function deleteCampaign(id){if(!currentUser||currentUser.role!=="admin")return;writeCampaigns(readCampaigns().filter(c=>c.id!==id));renderAdminCampaignsList();renderAuthenticatedApp();showToast("Campaign deleted");}
+    function renderAdminCampaignsList(){const el=document.getElementById("adminCampaignsList");if(!el)return;const list=readCampaigns();el.innerHTML=list.length?list.map(c=>`<div class="camp-item-row"><div style="min-width:0;"><strong>${escapeHtml(c.category)}</strong>: ${escapeHtml(c.title)} <span style="color:var(--text-secondary);">(${c.is_active?"LIVE":"OFF"} · +${c.category==="Download"?c.reward_coins:(c.category==="Refer & earn"?50:10)}${c.target_url?" · LINK":""})</span></div><div class="camp-actions"><button class="captcha-refresh" onclick="toggleCampaignActive('${escapeHtml(c.id)}',${!c.is_active})">${c.is_active?"Stop":"Activate"}</button><button class="btn-delete-mini" onclick="deleteCampaign('${escapeHtml(c.id)}')">Delete</button></div></div>`).join(""):`<div style="color:var(--text-secondary);">No campaigns yet.</div>`;}
 
     const generateNumberCaptcha=(len=6)=>{const a=new Uint32Array(len);crypto.getRandomValues(a);return Array.from(a,n=>String(n%10)).join("");};
     function refreshAuthCaptcha(){currentAuthCaptcha=generateNumberCaptcha(6);const c=document.getElementById("authCaptchaCode"),i=document.getElementById("authCaptchaInput");if(c)c.textContent=currentAuthCaptcha;if(i)i.value="";}
@@ -527,7 +599,7 @@
     }
     function openLogoutCaptchaModal(){refreshLogoutCaptcha();openModal(`<div class="modal-head"><h3>Confirm Logout</h3><button class="link-muted" onclick="closeModal()">Cancel</button></div><div class="captcha-box"><div class="captcha-top"><span>Captcha</span><span id="logoutCaptchaCode" class="captcha-code">${currentLogoutCaptcha}</span></div><input id="logoutCaptchaInput" class="input" type="text" inputmode="numeric" /></div><button class="btn-danger-outline" onclick="confirmLogoutWithCaptcha()">Logout</button>`);}
     function confirmLogoutWithCaptcha(){if((document.getElementById("logoutCaptchaInput")?.value||"").trim()!==currentLogoutCaptcha)return showToast("Mismatch");closeModal();VeloceBackendBridge.logout();currentUser=null;document.getElementById("mainAppView").classList.add("hidden");document.getElementById("authView").classList.remove("hidden");refreshAuthCaptcha();}
-    function navigateTab(tabName){if(tabName==="admin"&&currentUser?.role!=="admin")return showToast("Admin only");currentTab=tabName;["home","earn","module","wallet","profile","admin"].forEach(t=>{document.getElementById("tab-"+t).classList.toggle("hidden",t!==tabName);const n=document.getElementById("nav-"+t);if(n)n.classList.toggle("active",t===(tabName==="module"?"earn":tabName));});if(tabName==="admin")renderAdminPanel();}
+    function navigateTab(tabName){if(tabName==="admin"&&currentUser?.role!=="admin")return showToast("Admin only");currentTab=tabName;["home","notifications","earn","module","withdraw","wallet","profile","admin"].forEach(t=>{document.getElementById("tab-"+t).classList.toggle("hidden",t!==tabName);const n=document.getElementById("nav-"+t);if(n)n.classList.toggle("active",t===(tabName==="module"?"earn":(tabName==="withdraw"?withdrawReturnTab:(tabName==="notifications"?"home":tabName))));});if(tabName==="notifications")renderNotificationsPage();if(tabName==="admin")renderAdminPanel();if(tabName==="withdraw")renderWithdrawPage();}
     const formatInr=c=>"₹"+(Number(c||0)/VeloceBackendBridge.COINS_PER_INR).toFixed(2);
 
     function switchWalletTab(mode){
@@ -536,6 +608,23 @@
       document.getElementById("walletTabPayouts")?.classList.toggle("active",!isAct);
       document.getElementById("activityList")?.classList.toggle("hidden",!isAct);
       document.getElementById("payoutHistoryList")?.classList.toggle("hidden",isAct);
+    }
+
+    function updateWithdrawCoinsNeeded(){
+      const amt=Math.max(0,Number(document.getElementById("withdrawAmtInput")?.value||0));
+      const el=document.getElementById("withdrawCoinsNeeded");
+      if(el)el.textContent=`${Math.round(amt*VeloceBackendBridge.COINS_PER_INR)} coins`;
+    }
+
+    function renderWithdrawPage(){
+      if(!currentUser)return;
+      document.getElementById("withdrawPageInr").textContent=formatInr(currentUser.coins);
+      document.getElementById("withdrawPageCoins").textContent=`${currentUser.coins} coins · minimum ₹${VeloceBackendBridge.MIN_WITHDRAW_INR}`;
+      const pm=currentUser.bankAccount;
+      document.getElementById("withdrawPayoutInfo").innerHTML=pm&&pm.accountNo
+        ?`<strong>${escapeHtml(pm.methodLabel||"Payout")}</strong> · ${escapeHtml(pm.holder)}<br/>Account / UPI: <strong>${escapeHtml(pm.accountNo)}</strong><br/>IFSC / Code: <strong>${escapeHtml(pm.ifsc||"-")}</strong>`
+        :`Not added yet. Tap <strong>Edit</strong> to add Bank / UPI / IFSC details.`;
+      updateWithdrawCoinsNeeded();
     }
 
     function renderAuthenticatedApp(){
@@ -558,11 +647,17 @@
       const claimInput=document.getElementById("claimRefInput"),refStatus=document.getElementById("refStatusText");
       if(claimInput){claimInput.disabled=Boolean(currentUser.claimedRef);if(currentUser.claimedRef)claimInput.value=currentUser.referredBy||"Claimed";}
       if(refStatus)refStatus.textContent=currentUser.claimedRef?`Referral claimed (${currentUser.referredBy||"done"}).`:"Self-referral and same-device referrals are blocked.";
-      updateNotificationBadge();if(currentTab==="admin"&&isAdmin)renderAdminPanel();
+      updateNotificationBadge();
+      if(currentTab==="notifications")renderNotificationsPage();
+      if(currentTab==="withdraw")renderWithdrawPage();
+      if(currentTab==="admin"&&isAdmin)renderAdminPanel();
     }
 
-    function openWithdrawModal(){openModal(`<div class="modal-head"><h3>Withdraw</h3><button class="link-muted" onclick="closeModal()">Close</button></div><div class="field"><label>Amount (INR)</label><input id="withdrawAmtInput" class="input" type="number" min="100" value="100" /></div><button class="btn-primary" onclick="submitWithdraw()">Submit</button>`);}
-    function submitWithdraw(){try{currentUser=VeloceBackendBridge.requestWithdraw(currentUser.id,document.getElementById("withdrawAmtInput").value);closeModal();renderAuthenticatedApp();showToast("Submitted");}catch(e){showToast(e.message);}}
+    function openWithdrawModal(){
+      withdrawReturnTab=(currentTab==="home"||currentTab==="wallet")?currentTab:"wallet";
+      navigateTab("withdraw");
+    }
+    function submitWithdraw(){try{currentUser=VeloceBackendBridge.requestWithdraw(currentUser.id,document.getElementById("withdrawAmtInput").value);renderAuthenticatedApp();showToast("Submitted");}catch(e){showToast(e.message);}}
     function openBankModal(){const b=currentUser.bankAccount||{method:"bank",holder:"",accountNo:"",ifsc:""};openModal(`<div class="modal-head"><h3>Payout Method</h3><button class="link-muted" onclick="closeModal()">Close</button></div><div class="field"><label>Method</label><select id="payoutMethodSelect" class="select"><option value="bank">Bank Account</option><option value="upi">UPI</option><option value="phonepe">PhonePe</option><option value="paytm">Paytm</option><option value="gpay">Google Pay</option></select></div><div class="field"><label>Name</label><input id="bankHolderInput" class="input" value="${escapeHtml(b.holder)}" /></div><div class="field"><label>Account / UPI</label><input id="bankAccInput" class="input" value="${escapeHtml(b.accountNo)}" /></div><div class="field"><label>IFSC</label><input id="bankIfscInput" class="input" value="${escapeHtml(b.ifsc)}" /></div><button class="btn-primary" onclick="saveBankDetails()">Save</button>`);}
     function saveBankDetails(){try{currentUser=VeloceBackendBridge.setBankAccount(currentUser.id,{method:document.getElementById("payoutMethodSelect").value,holder:document.getElementById("bankHolderInput").value,accountNo:document.getElementById("bankAccInput").value,ifsc:document.getElementById("bankIfscInput").value});closeModal();renderAuthenticatedApp();showToast("Saved");}catch(e){showToast(e.message);}}
     function openLocationModal(){openModal(`<div class="modal-head"><h3>Location</h3><button class="link-muted" onclick="closeModal()">Close</button></div><div class="field"><input id="locInput" class="input" value="${escapeHtml(currentUser.location)}" /></div><button class="btn-primary" onclick="saveLocation()">Save</button>`);}
@@ -633,3 +728,4 @@
   </script>
 </body>
 </html>
+
